@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { canonicalPath } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { OG_IMAGE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Bioregulator Peptides for Research | Vials, Capsules & Creams",
@@ -14,6 +14,14 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/shop/bioregulators`,
     siteName: "BioLongevity Labs",
     type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bioregulator Peptides for Research | BioLongevity Labs",
+    description:
+      "Browse bioregulator vials, capsules, and creams for in vitro and cell-model research with documented purity.",
+    images: [OG_IMAGE.url],
   },
 };
 

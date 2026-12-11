@@ -1,5 +1,4 @@
 import React from "react";
-import Script from "next/script";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
@@ -17,6 +16,7 @@ import LivePulse from "@/components/LivePulse";
 import ScrollToTop from "@/components/ScrollToTop";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { SITE_URL, OG_IMAGE } from "@/lib/site";
+import { buildOrganizationGraph } from "@/lib/seo";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -100,42 +100,11 @@ export default function RootLayout({
         <BackToTopButton />
         <GoogleAnalytics />
 
-        {/* Global JSON-LD Schema */}
-        <Script
-          id="organization-schema"
+        {/* Global JSON-LD Entity Graph (SSR) */}
+        <script
           type="application/ld+json"
-          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              "name": "BioLongevity Labs",
-              "url": SITE_URL,
-              "logo": `${SITE_URL}/logo.png`,
-              "sameAs": [
-                "https://twitter.com/biolongevitylabs",
-                "https://facebook.com/biolongevitylabs"
-              ]
-            })
-          }}
-        />
-
-        <Script
-          id="website-schema"
-          type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              "name": "BioLongevity Labs",
-              "url": SITE_URL,
-              "potentialAction": {
-                "@type": "SearchAction",
-                "target": `${SITE_URL}/shop?search={search_term_string}`,
-                "query-input": "required name=search_term_string"
-              }
-            })
+            __html: JSON.stringify(buildOrganizationGraph()),
           }}
         />
       </body>

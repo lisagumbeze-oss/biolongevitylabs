@@ -74,9 +74,9 @@ const TOP_PRODUCT_LINKS = [
   { href: "/product/follistatin-flgr242-10mg", label: "How much for Follistatin in USA" },
 ];
 
-export default function HomePage() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+export default function HomePage({ initialProducts = [] }: { initialProducts?: Product[] }) {
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [isLoading, setIsLoading] = useState(initialProducts.length === 0);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const settings = useSettings((state) => state.settings);
@@ -92,6 +92,7 @@ export default function HomePage() {
   const visibleCount = 4;
 
   useEffect(() => {
+    if (initialProducts.length > 0) return;
     const fetchProducts = async () => {
       try {
         const response = await fetch("/api/products");
@@ -105,7 +106,7 @@ export default function HomePage() {
       }
     };
     fetchProducts();
-  }, []);
+  }, [initialProducts.length]);
 
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % totalProducts);

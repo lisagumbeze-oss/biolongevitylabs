@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { canonicalPath } from '@/lib/seo';
-import { SITE_URL } from '@/lib/site';
+import { OG_IMAGE, SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'How to Buy Research Peptides in USA — Shop Catalog',
@@ -13,11 +13,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/shop`,
     siteName: 'BioLongevity Labs',
     type: 'website',
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'How to Buy Research Peptides in USA | BioLongevity Labs',
     description: 'Where can I buy research peptides in USA? How much for catalog SKUs? Batch COA, USA fulfillment. Research use only.',
+    images: [OG_IMAGE.url],
   },
 };
 

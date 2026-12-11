@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import HomePage from "@/components/HomePage";
 import HomeLcpPreload from "@/components/HomeLcpPreload";
+import { getAllProducts } from "@/lib/catalog-product";
 import { SITE_URL, OG_IMAGE } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "How to Buy Research Peptides in USA | BioLongevity Labs",
@@ -26,11 +29,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() {
+export default async function Page() {
+  const initialProducts = await getAllProducts().catch(() => []);
+
   return (
     <>
       <HomeLcpPreload />
-      <HomePage />
+      <HomePage initialProducts={initialProducts} />
     </>
   );
 }

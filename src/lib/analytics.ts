@@ -137,6 +137,40 @@ export function trackWholesaleNavClick(location: string) {
   });
 }
 
+const AI_REFERRER_SOURCES: Array<{ pattern: RegExp; source: string }> = [
+  { pattern: /(^|\.)chatgpt\.com$/i, source: "chatgpt" },
+  { pattern: /(^|\.)chat\.openai\.com$/i, source: "chatgpt" },
+  { pattern: /(^|\.)perplexity\.ai$/i, source: "perplexity" },
+  { pattern: /(^|\.)gemini\.google\.com$/i, source: "gemini" },
+  { pattern: /(^|\.)copilot\.microsoft\.com$/i, source: "copilot" },
+  { pattern: /(^|\.)claude\.ai$/i, source: "claude" },
+  { pattern: /(^|\.)you\.com$/i, source: "you" },
+];
+
+const AI_REFERRAL_SENT_KEY = "biolongevity_ai_referral_tracked";
+
+/** Track landing sessions referred from AI answer/search engines once per session. */
+export function trackAiReferralLanding() {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  if (!document.referrer) return;
+  if (sessionStorage.getItem(AI_REFERRAL_SENT_KEY)) return;
+
+  try {
+    const refHost = new URL(document.referrer).hostname;
+    const matched = AI_REFERRER_SOURCES.find((entry) => entry.pattern.test(refHost));
+    if (!matched) return;
+
+    gtag("event", "ai_referral_landing", {
+      ai_source: matched.source,
+      referrer_host: refHost,
+      landing_path: window.location.pathname,
+    });
+    sessionStorage.setItem(AI_REFERRAL_SENT_KEY, matched.source);
+  } catch {
+    // Ignore malformed referrer URLs
+  }
+}
+
 export type PurchasePayload = {
   transactionId: string;
   value: number;

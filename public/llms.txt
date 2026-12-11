@@ -1,13 +1,14 @@
 # BioLongevity Labs
 > USA-made, third-party tested research-grade peptides and bioregulators for laboratory and scientific investigation.
 
-BioLongevity Labs supplies high-purity research compounds including BPC-157, TB-500, epitalon, thymulin, and bioregulator capsules with certificates of analysis. Products are for research use only (RUO), not for human or veterinary administration.
+BioLongevity Labs supplies high-purity research compounds including BPC-157, TB-500, epitalon, thymulin, and bioregulator capsules with certificates of analysis. Products are for research use only (RUO), not for human or veterinary administration. Public bulk and wholesale volume pricing is available starting at 10 units with no account approval gate.
 
 ## Key Pages
-- /: Homepage — research peptide catalog overview and trust signals
-- /shop: Full product catalog with filters by form and category
+- /: Homepage — research peptide catalog overview, wholesale summary, and trust signals
+- /shop: Full product catalog with filters by form, category, and wholesale eligibility
 - /shop/bioregulators: Bioregulator vials, capsules, and creams
-- /product/{slug}: Individual research compound pages with COA and specifications
+- /wholesale: Public wholesale & bulk ordering tiers (10+ units), interactive multi-SKU order builder, and quote requests
+- /product/{slug}: Individual research compound pages with COA, specifications, and volume tier pricing
 - /research: Research articles, guides, and industry reports
 - /research/is-biolongevity-labs-legit: How to verify the supplier; no jobs board
 - /research/biolongevity-labs-reviews: What is published versus third-party reviews
@@ -20,12 +21,15 @@ BioLongevity Labs supplies high-purity research compounds including BPC-157, TB-
 - /resources/peptide-calculator: Peptide calculator for laboratory reconstitution
 - /research/where-to-buy-bpc-157: BPC-157 is listed only inside Regeno Blend, not as a 10mg vial
 - /research/bioregulator-peptides-catalog: Bronchogen, Cartalax, Vesugen, Testagen, Vilon, Endoluten, FLGR242, and related SKUs
-- /support: Customer support and policies
+- /support: Customer support and contact details
 - /support/faq: Ordering, COA, storage, and RUO questions
 - /shipping-and-payments: Shipping methods and payment information
+- /refunds: Replacement and return policy for research compounds
+- /terms: Terms and conditions of laboratory research supply
 
 ## Primary Topics
 - Research grade peptides for sale (USA)
+- Bulk and wholesale research peptide procurement (10+ unit volume tiers)
 - BPC-157 and TB-500 research compounds
 - Bioregulator peptides and capsules
 - Peptide reconstitution and handling for laboratory use
@@ -35,3 +39,4 @@ BioLongevity Labs supplies high-purity research compounds including BPC-157, TB-
 ## Contact
 - Website: https://www.biolongevitylabss.com
 - Support: https://www.biolongevitylabss.com/support
+- Email: support@biolongevitylabss.com

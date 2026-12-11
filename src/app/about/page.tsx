@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Microscope, Activity, Shield, CheckCircle2, FlaskConical, Award } from 'lucide-react';
 import AnswerCapsule from '@/components/AnswerCapsule';
 import { SITE_URL } from '@/lib/site';
+import { ORG_ID, WEBSITE_ID } from '@/lib/seo';
 import { motion } from 'framer-motion';
 
 const fadeInUp = {
@@ -47,6 +48,20 @@ export default function AboutPage() {
                                 "item": `${SITE_URL}/about`
                             }
                         ]
+                    })
+                }}
+            />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "AboutPage",
+                        "@id": `${SITE_URL}/about#webpage`,
+                        "url": `${SITE_URL}/about`,
+                        "name": "About BioLongevity Labs — USA Peptide Synthesis for Research Labs",
+                        "isPartOf": { "@id": WEBSITE_ID },
+                        "about": { "@id": ORG_ID },
                     })
                 }}
             />

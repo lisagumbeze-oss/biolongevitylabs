@@ -10,6 +10,7 @@ import { researchPosts } from "@/data/researchPosts";
 import AnswerCapsule from "@/components/AnswerCapsule";
 import { productPath } from "@/lib/product-slug";
 import { SITE_URL } from "@/lib/site";
+import { ORG_ID, WEBSITE_ID } from "@/lib/seo";
 import { motion } from "framer-motion";
 
 // Very simple markdown parser for the included data
@@ -120,6 +121,12 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
                         "@type": "BlogPosting",
+                        "@id": `${SITE_URL}/research/${post.slug}#article`,
+                        "mainEntityOfPage": {
+                            "@type": "WebPage",
+                            "@id": `${SITE_URL}/research/${post.slug}`
+                        },
+                        "isPartOf": { "@id": WEBSITE_ID },
                         "headline": post.title,
                         "image": [
                             post.imageUrl.startsWith("http") ? post.imageUrl : `${SITE_URL}${post.imageUrl}`
@@ -131,11 +138,12 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
                             "name": post.author
                         },
                         "publisher": {
+                            "@id": ORG_ID,
                             "@type": "Organization",
                             "name": "BioLongevity Labs",
                             "logo": {
                                 "@type": "ImageObject",
-                                "url": `${SITE_URL}/logo.png`
+                                "url": `${SITE_URL}/icon.png`
                             }
                         },
                         "description": post.excerpt

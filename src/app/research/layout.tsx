@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { canonicalPath } from '@/lib/seo';
-import { SITE_URL } from '@/lib/site';
+import { OG_IMAGE, SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Research & Knowledge Base',
@@ -12,11 +12,13 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/research`,
     siteName: 'BioLongevity Labs',
     type: 'website',
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Research & Knowledge Base | BioLongevity Labs',
     description: 'Explore research-backed articles on peptide mechanisms and laboratory protocols.',
+    images: [OG_IMAGE.url],
   },
 };
 

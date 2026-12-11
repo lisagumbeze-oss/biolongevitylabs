@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { HelpCircle, Mail, MapPin, MessageSquare, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { SITE_URL } from '@/lib/site';
+import { ORG_ID, WEBSITE_ID } from '@/lib/seo';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function ContactPage() {
@@ -42,6 +43,20 @@ export default function ContactPage() {
 
     return (
         <main className="grow flex flex-col items-center py-16 px-4 md:px-10 lg:px-40 w-full mt-10">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "ContactPage",
+                        "@id": `${SITE_URL}/support#webpage`,
+                        "url": `${SITE_URL}/support`,
+                        "name": "Contact Support — BioLongevity Labs",
+                        "isPartOf": { "@id": WEBSITE_ID },
+                        "mainEntity": { "@id": ORG_ID },
+                    })
+                }}
+            />
             {/* FAQ Schema */}
             <script
                 type="application/ld+json"
