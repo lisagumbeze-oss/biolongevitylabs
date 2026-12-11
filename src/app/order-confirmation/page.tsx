@@ -13,6 +13,7 @@ interface OrderPaymentInfo {
     paymentMethod: string;
     paymentType?: string;
     walletAddress?: string;
+    wholesaleSavings?: number;
     total: string;
     cryptoQuotes?: CryptoQuote[];
 }
@@ -155,6 +156,12 @@ function OrderConfirmationContent() {
                         <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Order ID</span>
                         <span className="text-sm font-black text-primary">{orderId}</span>
                     </div>
+
+                    {paymentInfo?.wholesaleSavings && paymentInfo.wholesaleSavings > 0 ? (
+                        <div className="mb-8 w-full max-w-lg rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3.5 text-sm font-bold text-emerald-800">
+                            Bulk Volume Discount Applied: You saved ${paymentInfo.wholesaleSavings.toFixed(2)} on this order.
+                        </div>
+                    ) : null}
 
                     {isCryptoPayment && (
                         <div className="w-full max-w-lg mb-8 text-left border-2 border-primary rounded-2xl overflow-hidden bg-primary/5 animate-in slide-in-from-top-2 duration-500">

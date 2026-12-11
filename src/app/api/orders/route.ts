@@ -14,8 +14,24 @@ import SubmissionReceivedEmail from '@/components/emails/SubmissionReceivedEmail
 import { SITE_URL } from '@/lib/site';
 import { cryptoDiscountAmount, roundMoney } from '@/config/payments';
 import { getCryptoQuotes, type CryptoQuote } from '@/lib/crypto-quotes';
+import { getAllProducts } from '@/lib/catalog-product';
+import { getServerStoreSettings } from '@/lib/wholesale-server';
+import {
+    fromCents,
+    getWholesaleConfig,
+    priceCartLines,
+    toCents,
+    type CartLikeItem,
+    type WholesaleProductInput,
+} from '@/lib/wholesale';
+import {
+    findMatchingVariation,
+    variableProductPriceFallback,
+    variationPrice,
+} from '@/lib/variation-matching';
 
 const ORDERS_JSON = path.join(process.cwd(), 'src/data/orders.json');
+const COUPONS_JSON = path.join(process.cwd(), 'src/data/coupons.json');
 
 function readOrdersLocal() {
     if (!fs.existsSync(ORDERS_JSON)) return [];
@@ -25,6 +41,219 @@ function readOrdersLocal() {
 
 function writeOrdersLocal(orders: unknown[]) {
     fs.writeFileSync(ORDERS_JSON, JSON.stringify(orders, null, 4));
+}
+
+async function lookupCoupon(code?: string) {
+    if (!code) return null;
+    const normalized = String(code).trim().toUpperCase();
+    if (!normalized) return null;
+
+    if (supabase) {
+        try {
+            const { data } = await supabase
+                .from('coupons')
+                .select('*')
+                .ilike('code', normalized)
+                .single();
+            if (data) {
+                return {
+                    code: data.code,
+                    type: data.discount_type as 'percentage' | 'fixed_amount',
+                    value: Number(data.discount_value ?? 0),
+                    minCartAmount: Number(data.min_amount ?? 0),
+                    active: data.is_active ?? true,
+                };
+            }
+        } catch {
+            // Fall through to local lookup
+        }
+    }
+
+    if (fs.existsSync(COUPONS_JSON)) {
+        try {
+            const list = JSON.parse(fs.readFileSync(COUPONS_JSON, 'utf-8'));
+            const found = Array.isArray(list)
+                ? list.find((c: any) => String(c.code || '').toUpperCase() === normalized)
+                : null;
+            if (found) {
+                return {
+                    code: found.code,
+                    type: (found.type || found.discount_type) as 'percentage' | 'fixed_amount',
+                    value: Number(found.value ?? found.discount_value ?? 0),
+                    minCartAmount: Number(found.minCartAmount ?? found.min_amount ?? 0),
+                    active: found.active ?? found.is_active ?? true,
+                };
+            }
+        } catch {
+            // Ignore malformed coupons.json
+        }
+    }
+    return null;
+}
+
+async function recalculateAuthoritativeOrder(orderData: any) {
+    const rawItems = Array.isArray(orderData.full_items) ? orderData.full_items : [];
+    const [catalogProducts, settings] = await Promise.all([
+        getAllProducts().catch(() => []),
+        getServerStoreSettings(),
+    ]);
+
+    const wholesaleConfig = getWholesaleConfig(settings as any);
+    const productsById: Record<string, any> = {};
+    const pricingInputsById: Record<string, WholesaleProductInput> = {};
+
+    for (const prod of catalogProducts) {
+        productsById[prod.id] = prod;
+        pricingInputsById[prod.id] = {
+            id: prod.id,
+            name: prod.name,
+            price: prod.price,
+            minPrice: prod.minPrice,
+            maxPrice: prod.maxPrice,
+            originalPrice: prod.originalPrice,
+            category: prod.category,
+            isSale: prod.isSale,
+            stockStatus: prod.stockStatus,
+        };
+    }
+
+    const authoritativeCartItems: CartLikeItem[] = [];
+    const catalogMetaByIndex: Array<{ variationId?: number; baseUnitPrice: number }> = [];
+
+    for (const raw of rawItems) {
+        const productId = String(raw.product_id || raw.id || '');
+        const product = productsById[productId];
+        const qty = Math.max(1, Math.floor(Number(raw.quantity) || 1));
+
+        let baseUnitPrice = Number(raw.price) || 0;
+        let originalPrice = product?.originalPrice;
+        let variationId: number | undefined = raw.variation_id;
+
+        if (product) {
+            if (product.isVariable && product.variations?.length) {
+                const matched = findMatchingVariation(product, raw.selectedOptions || {});
+                baseUnitPrice = variationPrice(matched, variableProductPriceFallback(product));
+                if (matched?.originalPrice) originalPrice = matched.originalPrice;
+                if (matched?.id) variationId = matched.id;
+            } else {
+                baseUnitPrice = Number(product.price) || baseUnitPrice;
+            }
+        }
+
+        // Apply recurring subscription discount (15%) if selected
+        if (raw.frequency && raw.frequency !== 'one-time') {
+            baseUnitPrice = fromCents(Math.round((toCents(baseUnitPrice) * 85) / 100));
+        }
+
+        catalogMetaByIndex.push({ variationId, baseUnitPrice });
+        authoritativeCartItems.push({
+            id: productId || 'unknown',
+            name: product?.name || raw.product_name || raw.name || 'Product',
+            price: baseUnitPrice,
+            quantity: qty,
+            category: product?.category,
+            originalPrice,
+            isSale: product?.isSale,
+            stockStatus: product?.stockStatus,
+            selectedOptions: raw.selectedOptions,
+            frequency: raw.frequency,
+        });
+    }
+
+    if (!authoritativeCartItems.length) {
+        return applyCryptoPricing(orderData);
+    }
+
+    const priced = priceCartLines(authoritativeCartItems, wholesaleConfig, pricingInputsById);
+
+    const stockProblem = priced.lines.find((l) => l.pricing.exceedsStock);
+    if (stockProblem) {
+        throw new Error(
+            `${stockProblem.item.name}: ${stockProblem.pricing.stockMessage || 'Insufficient stock'}`
+        );
+    }
+
+    const updatedFullItems = rawItems.map((raw: any, idx: number) => {
+        const line = priced.lines[idx];
+        const meta = catalogMetaByIndex[idx];
+        return {
+            ...raw,
+            product_id: line.item.id,
+            product_name: line.item.name,
+            variation_id: meta?.variationId ?? raw.variation_id,
+            quantity: line.item.quantity,
+            price: line.pricing.unitPrice,
+            retail_unit_price: fromCents(line.pricing.baseUnitPriceCents),
+            line_savings: line.pricing.savings,
+            tier_snapshot: {
+                tierId: line.pricing.tier?.id ?? null,
+                tierLabel: line.pricing.tier?.label ?? 'Retail',
+                discountPercent: line.pricing.discountPercent,
+                ruleSource: line.pricing.appliedRuleSource,
+                baseUnitPrice: fromCents(line.pricing.baseUnitPriceCents),
+                discountedUnitPrice: line.pricing.unitPrice,
+                lineSavings: line.pricing.savings,
+                quantity: line.item.quantity,
+                effectiveQuantity: line.pricing.effectiveQuantity,
+            },
+        };
+    });
+
+    const merchandiseCents = priced.subtotalCents;
+    const merchandise = fromCents(merchandiseCents);
+    const wholesaleSavings = priced.totalWholesaleSavings;
+
+    // Coupon validation & stacking rule
+    let couponDiscount = 0;
+    const requestedCouponCode = orderData.coupon_code || orderData.applied_coupon?.code;
+    if (requestedCouponCode) {
+        const coupon = await lookupCoupon(requestedCouponCode);
+        if (coupon && coupon.active && merchandise >= coupon.minCartAmount) {
+            if (wholesaleSavings === 0 || wholesaleConfig.stackWithCoupons) {
+                if (coupon.type === 'percentage') {
+                    couponDiscount = fromCents(
+                        Math.round((merchandiseCents * Math.max(0, Math.min(100, coupon.value))) / 100)
+                    );
+                } else {
+                    couponDiscount = Math.min(merchandise, Math.max(0, coupon.value));
+                }
+            }
+        }
+    } else if (Number(orderData.coupon_discount) > 0 && (wholesaleSavings === 0 || wholesaleConfig.stackWithCoupons)) {
+        couponDiscount = Math.min(merchandise, Math.max(0, Number(orderData.coupon_discount) || 0));
+    }
+
+    // Shipping calculation using authoritative store settings when shipping_method is present
+    let shippingAmount = Math.max(0, Number(orderData.shipping_amount) || 0);
+    const shippingSettings = (settings as any)?.shipping;
+    if (shippingSettings) {
+        const country = String(orderData.shipping_address?.country || 'USA');
+        const zone = country === 'USA' ? shippingSettings.usa : shippingSettings.international;
+        if (zone) {
+            const standardRate = parseFloat(zone.standardRate || '15.00');
+            const priorityRate = parseFloat(zone.priorityRate || '45.00');
+            const freeThreshold = parseFloat(zone.freeShippingThreshold || '149.00');
+            if (orderData.shipping_method === 'express') {
+                shippingAmount = Number.isFinite(priorityRate) ? priorityRate : shippingAmount;
+            } else if (orderData.shipping_method === 'standard') {
+                shippingAmount = merchandise >= freeThreshold ? 0 : (Number.isFinite(standardRate) ? standardRate : shippingAmount);
+            }
+        }
+    }
+
+    const afterCoupon = roundMoney(Math.max(0, merchandise - couponDiscount));
+    const cryptoDiscount = orderData.payment_type === 'crypto' ? cryptoDiscountAmount(afterCoupon) : 0;
+    const grandTotal = roundMoney(afterCoupon - cryptoDiscount + shippingAmount);
+
+    return {
+        ...orderData,
+        full_items: updatedFullItems,
+        wholesale_savings: wholesaleSavings,
+        coupon_discount: couponDiscount,
+        shipping_amount: shippingAmount,
+        crypto_discount: cryptoDiscount,
+        total: `$${grandTotal.toFixed(2)}`,
+    };
 }
 
 function applyCryptoPricing(orderData: any) {
@@ -167,6 +396,7 @@ async function sendOrderEmails(orderData: any) {
                 customerEmail: orderData.email,
                 items,
                 total: totalNum,
+                wholesaleSavings: Number(orderData.wholesale_savings) || 0,
                 paymentMethod: orderData.payment_method || 'Manual Transfer',
                 paymentWalletAddress: orderData.payment_wallet_address,
                 paymentType: orderData.payment_type,
@@ -179,6 +409,7 @@ async function sendOrderEmails(orderData: any) {
                 customerEmail: orderData.email,
                 items,
                 total: totalNum,
+                wholesaleSavings: Number(orderData.wholesale_savings) || 0,
                 paymentMethod: orderData.payment_method || 'Manual Transfer',
                 paymentWalletAddress: orderData.payment_wallet_address,
                 paymentType: orderData.payment_type,
@@ -201,14 +432,16 @@ async function sendOrderEmails(orderData: any) {
 
 export async function POST(request: Request) {
     try {
-        const orderData = await attachCryptoQuotes(applyCryptoPricing(await request.json()));
+        const rawOrder = await request.json();
+        const recalculated = await recalculateAuthoritativeOrder(rawOrder);
+        const orderData = await attachCryptoQuotes(recalculated);
 
         // Log incoming order for debugging
         console.log('[Orders API] Creating order:', orderData.id, 'email:', orderData.email);
 
         if (supabase) {
             // 1. Insert order row
-            const insertPayload = {
+            const baseInsertPayload = {
                 order_number: orderData.id,
                 customer_name: orderData.customer,
                 customer_email: orderData.email,
@@ -220,13 +453,29 @@ export async function POST(request: Request) {
                 payment_status: 'PENDING'
             };
 
-            console.log('[Orders API] Inserting order payload:', JSON.stringify(insertPayload));
+            const insertPayloadWithWholesale = {
+                ...baseInsertPayload,
+                wholesale_savings: Number(orderData.wholesale_savings) || 0,
+            };
 
-            const { data: order, error: oError } = await supabase
+            console.log('[Orders API] Inserting order payload:', JSON.stringify(insertPayloadWithWholesale));
+
+            let { data: order, error: oError } = await supabase
                 .from('orders')
-                .insert(insertPayload)
+                .insert(insertPayloadWithWholesale)
                 .select()
                 .single();
+
+            // Graceful fallback if wholesale_savings column has not been migrated yet
+            if (oError && /wholesale_savings|column/i.test(oError.message || '')) {
+                const retry = await supabase
+                    .from('orders')
+                    .insert(baseInsertPayload)
+                    .select()
+                    .single();
+                order = retry.data;
+                oError = retry.error;
+            }
 
             if (oError) {
                 console.error('[Orders API] Supabase order insert error:', JSON.stringify(oError));
@@ -243,16 +492,23 @@ export async function POST(request: Request) {
                         quantity: Number(item.quantity) || 1,
                         price: Number(item.price) || 0,
                     };
-                    // Only include variation_id if it has a real value
                     if (item.variation_id) {
                         row.variation_id = item.variation_id;
+                    }
+                    if (item.tier_snapshot) {
+                        row.tier_snapshot = item.tier_snapshot;
                     }
                     return row;
                 });
 
                 console.log('[Orders API] Inserting items:', JSON.stringify(itemsPayload));
 
-                const { error: itemsError } = await supabase.from('order_items').insert(itemsPayload);
+                let { error: itemsError } = await supabase.from('order_items').insert(itemsPayload);
+                if (itemsError && /tier_snapshot|column/i.test(itemsError.message || '')) {
+                    const strippedPayload = itemsPayload.map(({ tier_snapshot: _omit, ...rest }: any) => rest);
+                    const retryItems = await supabase.from('order_items').insert(strippedPayload);
+                    itemsError = retryItems.error;
+                }
                 if (itemsError) {
                     // Log but don't block — order is already saved
                     console.error('[Orders API] Order items insert error (non-fatal):', JSON.stringify(itemsError));
@@ -267,6 +523,7 @@ export async function POST(request: Request) {
             console.log('[Orders API] Order created successfully:', orderData.id);
             return NextResponse.json({
                 ...order,
+                wholesale_savings: Number(orderData.wholesale_savings) || 0,
                 crypto_quotes: orderData.crypto_quotes,
                 quoted_total: orderData.total,
             }, { status: 201 });
@@ -290,6 +547,7 @@ export async function POST(request: Request) {
 
                 return NextResponse.json({
                     ...orderWithMeta,
+                    wholesale_savings: Number(orderData.wholesale_savings) || 0,
                     crypto_quotes: orderData.crypto_quotes,
                     quoted_total: orderData.total,
                 }, { status: 201 });
@@ -301,6 +559,7 @@ export async function POST(request: Request) {
                 try { await sendOrderEmails(orderData); } catch (_) {}
                 return NextResponse.json({
                     ...fallbackOrder,
+                    wholesale_savings: Number(orderData.wholesale_savings) || 0,
                     crypto_quotes: orderData.crypto_quotes,
                     quoted_total: orderData.total,
                 }, { status: 201 });

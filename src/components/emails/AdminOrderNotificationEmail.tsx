@@ -16,6 +16,7 @@ interface AdminOrderNotificationEmailProps {
         variationString?: string;
     }>;
     total: number;
+    wholesaleSavings?: number;
     paymentMethod: string;
     paymentWalletAddress?: string;
     paymentType?: string;
@@ -38,6 +39,7 @@ export const AdminOrderNotificationEmail = ({
         { id: '1', name: 'BPC-157', price: 59.99, quantity: 2, variationString: '5mg Vial' }
     ],
     total = 119.98,
+    wholesaleSavings = 0,
     paymentMethod = 'Venmo',
     paymentType,
     cryptoQuotes,
@@ -69,6 +71,9 @@ export const AdminOrderNotificationEmail = ({
                     { label: 'Customer', value: customerName },
                     { label: 'Email', value: customerEmail },
                     { label: 'Payment', value: paymentMethod },
+                    ...(wholesaleSavings > 0
+                        ? [{ label: 'Wholesale Savings', value: `$${wholesaleSavings.toFixed(2)}` }]
+                        : []),
                     { label: 'Total due', value: `$${total.toFixed(2)}` },
                     { label: 'Ship to', value: address },
                 ]}

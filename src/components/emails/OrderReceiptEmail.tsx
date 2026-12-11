@@ -16,6 +16,7 @@ interface OrderReceiptEmailProps {
         variationString?: string;
     }>;
     total: number;
+    wholesaleSavings?: number;
     paymentMethod: string;
     paymentWalletAddress?: string;
     paymentType?: string;
@@ -30,6 +31,7 @@ export const OrderReceiptEmail = ({
         { id: '1', name: 'BPC-157', price: 59.99, quantity: 2, variationString: '5mg Vial' }
     ],
     total = 119.98,
+    wholesaleSavings = 0,
     paymentMethod = 'Zelle',
     paymentType,
     cryptoQuotes,
@@ -46,6 +48,11 @@ export const OrderReceiptEmail = ({
             <EmailParagraph>
                 Payment method: {paymentMethod}. We will email you again after the transfer is confirmed.
             </EmailParagraph>
+            {wholesaleSavings > 0 && (
+                <EmailParagraph>
+                    Bulk volume pricing applied — you saved ${wholesaleSavings.toFixed(2)} on this order.
+                </EmailParagraph>
+            )}
             <OrderTable items={items} total={total} />
             {paymentType === 'crypto' && <CryptoWalletList quotes={cryptoQuotes} total={total} />}
             <EmailActions

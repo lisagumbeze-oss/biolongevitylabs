@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:wholesale": "node scripts/test-wholesale.mjs",
     "seo:audit": "node scripts/seo-audit.mjs",
     "seo:validate-schema": "node scripts/validate-schema.mjs",
     "seo:check": "npm run seo:audit && npm run build"

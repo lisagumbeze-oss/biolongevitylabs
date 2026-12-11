@@ -1,4 +1,6 @@
 import type { CartItem } from "@/store/useCart";
+import { getUnitPrice, getWholesaleConfig, priceCartLines } from "@/lib/wholesale";
+import { useSettings } from "@/store/useSettings";
 
 const CURRENCY = "USD";
 
@@ -14,16 +16,25 @@ function gtag(...args: unknown[]) {
   window.gtag(...args);
 }
 
-/** Unit price after volume discounts (matches useCart.getTotal logic). */
+/** Unit price after volume discounts (delegates to the centralized wholesale pricing engine). */
 export function getDiscountedUnitPrice(item: CartItem): number {
-  let price = item.price;
-  if (item.quantity >= 25) price *= 0.6;
-  else if (item.quantity >= 10) price *= 0.75;
-  else if (item.quantity >= 3) price *= 0.9;
-  return price;
+  const cfg = getWholesaleConfig(useSettings.getState().settings);
+  return getUnitPrice(
+    {
+      id: item.id,
+      name: item.name,
+      price: item.price,
+      category: item.category,
+      originalPrice: item.originalPrice,
+      isSale: item.isSale,
+      stockStatus: item.stockStatus,
+    },
+    item.quantity,
+    cfg
+  ).unitPrice;
 }
 
-function formatVariant(item: CartItem): string | undefined {
+function formatVariant(item: Pick<CartItem, "frequency" | "selectedOptions">): string | undefined {
   const parts: string[] = [];
   if (item.frequency && item.frequency !== "one-time") {
     parts.push(item.frequency);
@@ -37,20 +48,20 @@ function formatVariant(item: CartItem): string | undefined {
 }
 
 export function cartItemsToGa4Items(items: CartItem[]) {
-  return items.map((item) => ({
+  const cfg = getWholesaleConfig(useSettings.getState().settings);
+  const priced = priceCartLines(items, cfg);
+  return priced.lines.map(({ item, pricing }) => ({
     item_id: item.id,
     item_name: item.name,
-    price: getDiscountedUnitPrice(item),
+    price: pricing.unitPrice,
     quantity: item.quantity,
     ...(formatVariant(item) ? { item_variant: formatVariant(item) } : {}),
   }));
 }
 
 function cartItemsValue(items: CartItem[]): number {
-  return items.reduce(
-    (sum, item) => sum + getDiscountedUnitPrice(item) * item.quantity,
-    0
-  );
+  const cfg = getWholesaleConfig(useSettings.getState().settings);
+  return priceCartLines(items, cfg).subtotal;
 }
 
 export function trackAddToCart(item: CartItem, quantityAdded: number) {
@@ -80,6 +91,49 @@ export function trackBeginCheckout(
     value,
     ...(coupon ? { coupon } : {}),
     items: cartItemsToGa4Items(items),
+  });
+}
+
+export function trackWholesalePageView() {
+  gtag("event", "wholesale_page_view", {
+    page_location: typeof window !== "undefined" ? window.location.href : "/wholesale",
+  });
+}
+
+export function trackBulkTierReached(
+  productId: string,
+  productName: string,
+  tierLabel: string,
+  discountPercent: number,
+  quantity: number
+) {
+  gtag("event", "bulk_tier_reached", {
+    item_id: productId,
+    item_name: productName,
+    tier_label: tierLabel,
+    discount_percent: discountPercent,
+    quantity,
+  });
+}
+
+export function trackBulkAddToCart(itemCount: number, totalUnits: number, value: number) {
+  gtag("event", "bulk_add_to_cart", {
+    currency: CURRENCY,
+    item_count: itemCount,
+    total_units: totalUnits,
+    value,
+  });
+}
+
+export function trackWholesaleInquirySubmit(estimatedQuantity?: string) {
+  gtag("event", "wholesale_inquiry_submit", {
+    estimated_quantity: estimatedQuantity || "unspecified",
+  });
+}
+
+export function trackWholesaleNavClick(location: string) {
+  gtag("event", "wholesale_nav_click", {
+    link_location: location,
   });
 }
 

@@ -6,8 +6,11 @@ import ProductCard from "@/components/ProductCard";
 import AboutSection from "@/components/AboutSection";
 import AnswerCapsule from "@/components/AnswerCapsule";
 import Link from "next/link";
-import { Truck, ShieldCheck, Award, Droplets, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { Truck, ShieldCheck, Award, Droplets, ChevronLeft, ChevronRight, Loader2, Layers, ArrowRight } from "lucide-react";
 import { Product } from "@/data/products";
+import { useSettings } from "@/store/useSettings";
+import { getWholesaleConfig } from "@/lib/wholesale";
+import { trackWholesaleNavClick } from "@/lib/analytics";
 import { motion, AnimatePresence } from "framer-motion";
 
 const fadeInUp = {
@@ -76,6 +79,8 @@ export default function HomePage() {
   const [isLoading, setIsLoading] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const settings = useSettings((state) => state.settings);
+  const wholesaleConfig = getWholesaleConfig(settings);
 
   const carouselProducts = products.slice(0, 10);
   const featuredIds = new Set(carouselProducts.map((product) => product.id));
@@ -416,6 +421,63 @@ export default function HomePage() {
           </div>
         </motion.div>
       </section>
+
+      {wholesaleConfig.enabled && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="rounded-[36px] bg-slate-900 text-white p-8 sm:p-12 relative overflow-hidden border border-slate-800">
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 via-transparent to-sky-500/10 pointer-events-none" />
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/20 border border-primary/30 text-[11px] font-black uppercase tracking-widest text-sky-300">
+                  <Layers className="w-3.5 h-3.5" />
+                  Public Wholesale &amp; Bulk Ordering
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
+                  Order in Bulk &amp; Save Automatically
+                </h2>
+                <p className="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+                  Stock your laboratory with automatic volume discounts starting at {wholesaleConfig.moq} units—no account approval gate required.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <Link
+                    href="/wholesale"
+                    onClick={() => trackWholesaleNavClick("homepage_section")}
+                    className="inline-flex items-center gap-2 rounded-2xl bg-primary px-6 py-3.5 text-xs font-black uppercase tracking-widest text-white hover:bg-sky-500 transition-colors"
+                  >
+                    Open Bulk Order Builder
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/shop?wholesale=1"
+                    onClick={() => trackWholesaleNavClick("homepage_shop_filter")}
+                    className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-6 py-3.5 text-xs font-black uppercase tracking-widest text-white hover:bg-white/20 transition-colors"
+                  >
+                    Filter Wholesale SKUs
+                  </Link>
+                </div>
+              </div>
+              <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+                {wholesaleConfig.tiers.map((tier) => (
+                  <div
+                    key={tier.id}
+                    className="rounded-2xl bg-white/5 border border-white/10 p-4"
+                  >
+                    <p className="text-[10px] font-black uppercase tracking-widest text-sky-300">
+                      {tier.label}
+                    </p>
+                    <p className="text-xl font-black text-white mt-1">
+                      {tier.discountPercent > 0 ? `${tier.discountPercent}% OFF` : "Retail"}
+                    </p>
+                    <p className="text-xs text-slate-400 mt-0.5">
+                      {tier.maxQty ? `${tier.minQty}–${tier.maxQty} units` : `${tier.minQty}+ units`}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       <AboutSection />
     </div>

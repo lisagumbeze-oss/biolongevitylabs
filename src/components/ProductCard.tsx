@@ -1,13 +1,22 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ShoppingCart, ArrowRight, Layers, Star, Heart } from "lucide-react";
+import { ShoppingCart, ArrowRight, Layers, Star, Heart, Minus, Plus } from "lucide-react";
 import { useCart } from "@/store/useCart";
 import { useWishlist } from "@/store/useWishlist";
+import { useSettings } from "@/store/useSettings";
+import {
+    formatMoney,
+    getMaxDiscountPercent,
+    getTiers,
+    getUnitPrice,
+    getWholesaleConfig,
+    toCents,
+} from "@/lib/wholesale";
 import toast from "react-hot-toast";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { productPath } from "@/lib/product-slug";
 
 interface ProductCardProps {
@@ -19,6 +28,7 @@ interface ProductCardProps {
     maxPrice?: number | null;
     image: string;
     color?: string;
+    category?: string;
     originalPrice?: number;
     isSale?: boolean;
     isVariable?: boolean;
@@ -27,6 +37,7 @@ interface ProductCardProps {
     stockStatus?: 'In Stock' | 'Low Stock' | 'Out of Stock' | 'Coming Soon';
     rating?: number;
     reviewCount?: number;
+    wholesaleMode?: boolean;
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({
@@ -37,7 +48,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
     minPrice,
     maxPrice,
     image,
-    color,
+    category,
     originalPrice,
     isSale,
     isVariable,
@@ -46,22 +57,62 @@ const ProductCard: React.FC<ProductCardProps> = ({
     stockStatus,
     rating = 0,
     reviewCount = 0,
+    wholesaleMode = false,
 }) => {
     const addItem = useCart((state) => state.addItem);
     const { toggleItem, isInWishlist } = useWishlist();
+    const settings = useSettings((state) => state.settings);
+    const currency = settings?.general?.currency || "USD";
+    const wholesaleConfig = getWholesaleConfig(settings);
+
+    const [qty, setQty] = useState(1);
+
     const activeInWishlist = isInWishlist(id);
     const href = productPath({ id, slug });
+
+    const tiers = getTiers({ id, category, stockStatus }, wholesaleConfig);
+    const maxDiscount = getMaxDiscountPercent({ id, category, stockStatus }, wholesaleConfig);
+    const hasWholesale = tiers.length > 0 && maxDiscount > 0;
+    const isInStock = stockStatus !== "Out of Stock" && stockStatus !== "Coming Soon";
+    const basePrice = isVariable && minPrice ? minPrice : price;
+
+    const livePricing = getUnitPrice(
+        { id, name, price: basePrice, originalPrice, category, isSale, stockStatus },
+        qty,
+        wholesaleConfig
+    );
+
+    const highestTier = tiers.length > 0 ? tiers[tiers.length - 1] : null;
+    const lowestBulkPricing = highestTier
+        ? getUnitPrice(
+              { id, name, price: basePrice, originalPrice, category, isSale, stockStatus },
+              highestTier.minQty,
+              wholesaleConfig
+          )
+        : null;
 
     const handleAddToCart = (e: React.MouseEvent) => {
         e.preventDefault();
         e.stopPropagation();
 
-        if (isVariable) {
+        if (isVariable || !isInStock) {
             return;
         }
 
-        addItem({ id, name, price, image });
-        toast.success(`${name} added to cart!`, {
+        addItem(
+            {
+                id,
+                name,
+                price,
+                image,
+                category,
+                originalPrice,
+                isSale,
+                stockStatus,
+            },
+            qty
+        );
+        toast.success(`${qty}× ${name} added to cart!`, {
             icon: "🛒",
             style: {
                 borderRadius: '12px',
@@ -118,6 +169,8 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
                     {/* Wishlist Toggle */}
                     <button
+                        type="button"
+                        aria-label={activeInWishlist ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
                         onClick={handleWishlist}
                         className={`absolute top-4 right-4 p-2.5 rounded-xl backdrop-blur-md transition-all duration-300 z-20 ${activeInWishlist
                                 ? "bg-rose-500 text-white shadow-lg shadow-rose-500/20"
@@ -129,28 +182,33 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
                     {/* Badges */}
                     <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
+                        {hasWholesale && (
+                            <span className="bg-slate-900 text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-lg">
+                                Bulk {wholesaleConfig.moq}+ · Save {maxDiscount}%
+                            </span>
+                        )}
                         {isNew && (
-                            <span className="bg-emerald-500 text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-lg shadow-emerald-500/20">
+                            <span className="bg-emerald-500 text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-lg shadow-emerald-500/20 w-fit">
                                 New
                             </span>
                         )}
                         {isBestseller && (
-                            <span className="bg-amber-500 text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-lg shadow-amber-500/20">
+                            <span className="bg-amber-500 text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-lg shadow-amber-500/20 w-fit">
                                 Bestseller
                             </span>
                         )}
                         {isSale && (
-                            <span className="bg-rose-500 text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-lg shadow-rose-500/20">
+                            <span className="bg-rose-500 text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-lg shadow-rose-500/20 w-fit">
                                 Sale
                             </span>
                         )}
                         {stockStatus === 'Low Stock' && (
-                            <span className="bg-orange-500 text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-lg shadow-orange-500/20">
+                            <span className="bg-orange-500 text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-lg shadow-orange-500/20 w-fit">
                                 Low Stock
                             </span>
                         )}
                         {isVariable && (
-                            <span className="bg-primary/90 backdrop-blur-md text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-lg shadow-primary/20 flex items-center gap-1.5">
+                            <span className="bg-primary/90 backdrop-blur-md text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-lg shadow-primary/20 flex items-center gap-1.5 w-fit">
                                 <Layers className="w-2.5 h-2.5" />
                                 Options
                             </span>
@@ -158,7 +216,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
                     </div>
                 </div>
 
-                <div className="px-6 pb-6 pt-2 grow flex flex-col">
+                <div className="px-6 pb-4 pt-2 grow flex flex-col">
                     <div className="flex items-center gap-1.5 mb-2">
                         <div className="flex items-center">
                             {[...Array(5)].map((_, i) => (
@@ -178,7 +236,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
                         )}
                     </div>
 
-                    <h3 className="text-lg font-black text-slate-900 dark:text-white line-clamp-2 mb-2 group-hover:text-primary transition-colors leading-tight tracking-tight">
+                    <h3 className="text-lg font-black text-slate-900 dark:text-white line-clamp-2 mb-1 group-hover:text-primary transition-colors leading-tight tracking-tight">
                         {name}
                     </h3>
                 </div>
@@ -186,23 +244,75 @@ const ProductCard: React.FC<ProductCardProps> = ({
 
             <div className="px-6 pb-6 mt-auto flex flex-col gap-3">
                 <div className="flex flex-col">
-                    {isVariable && minPrice ? (
+                    {wholesaleMode && lowestBulkPricing ? (
+                        <div>
+                            <p className="text-xl font-black text-emerald-700 tracking-tighter">
+                                From {formatMoney(lowestBulkPricing.unitPriceCents, currency)}{" "}
+                                <span className="text-xs font-bold text-slate-500">/ unit</span>
+                            </p>
+                            <p className="text-[11px] font-bold text-slate-400">
+                                Retail {formatMoney(toCents(basePrice), currency)} · At {highestTier?.minQty}+ units
+                            </p>
+                        </div>
+                    ) : isVariable && minPrice ? (
                         <p className="text-xl font-black text-slate-900 dark:text-white tracking-tighter">
                             {maxPrice && maxPrice > minPrice
                                 ? `$${minPrice.toFixed(0)} – $${maxPrice.toFixed(0)}`
                                 : `From $${minPrice.toFixed(0)}`}
                         </p>
                     ) : (
-                        <p className="text-2xl font-black text-primary tracking-tighter">
-                            ${price.toFixed(2)}
-                        </p>
-                    )}
-                    {!isVariable && originalPrice && (
-                        <p className="text-xs text-slate-300 line-through font-bold">
-                            ${originalPrice.toFixed(2)}
-                        </p>
+                        <div className="flex items-baseline gap-2">
+                            <p className="text-2xl font-black text-primary tracking-tighter">
+                                {formatMoney(livePricing.unitPriceCents, currency)}
+                            </p>
+                            {livePricing.discountPercent > 0 && (
+                                <span className="text-xs font-black text-emerald-600">
+                                    (-{livePricing.discountPercent}%)
+                                </span>
+                            )}
+                            {qty === 1 && originalPrice && (
+                                <p className="text-xs text-slate-300 line-through font-bold">
+                                    ${originalPrice.toFixed(2)}
+                                </p>
+                            )}
+                        </div>
                     )}
                 </div>
+
+                {!isVariable && isInStock && hasWholesale && (
+                    <div
+                        className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-2 py-1"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                        }}
+                    >
+                        <button
+                            type="button"
+                            aria-label={`Decrease quantity for ${name}`}
+                            onClick={() => setQty((prev) => Math.max(1, prev - 1))}
+                            className="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-primary transition-colors"
+                        >
+                            <Minus className="w-3.5 h-3.5" />
+                        </button>
+                        <div className="text-center">
+                            <span className="text-xs font-black text-slate-900 block">
+                                Qty: {qty}
+                            </span>
+                            <span className="text-[10px] font-bold text-slate-500">
+                                {livePricing.tier?.label || "Retail"}
+                            </span>
+                        </div>
+                        <button
+                            type="button"
+                            aria-label={`Increase quantity for ${name}`}
+                            onClick={() => setQty((prev) => prev + 1)}
+                            className="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-primary transition-colors"
+                        >
+                            <Plus className="w-3.5 h-3.5" />
+                        </button>
+                    </div>
+                )}
 
                 {isVariable ? (
                     <Link
@@ -215,12 +325,14 @@ const ProductCard: React.FC<ProductCardProps> = ({
                     </Link>
                 ) : (
                     <button
+                        type="button"
+                        disabled={!isInStock}
                         onClick={handleAddToCart}
                         aria-label={`Add ${name} to cart`}
-                        className="w-full bg-slate-900 dark:bg-slate-700 text-white hover:bg-primary py-4 rounded-2xl font-black transition-all duration-300 flex justify-center items-center gap-2 active:scale-[0.98] text-[10px] uppercase tracking-widest shadow-lg shadow-slate-900/5 hover:shadow-primary/20"
+                        className="w-full bg-slate-900 dark:bg-slate-700 text-white hover:bg-primary disabled:opacity-50 disabled:cursor-not-allowed py-4 rounded-2xl font-black transition-all duration-300 flex justify-center items-center gap-2 active:scale-[0.98] text-[10px] uppercase tracking-widest shadow-lg shadow-slate-900/5 hover:shadow-primary/20"
                     >
                         <ShoppingCart className="w-3.5 h-3.5" />
-                        Add to Cart
+                        {isInStock ? `Add ${qty > 1 ? `${qty} ` : ""}to Cart` : stockStatus || "Unavailable"}
                     </button>
                 )}
             </div>

@@ -1,18 +1,27 @@
 import { Metadata } from "next";
 import { canonicalPath } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { OG_IMAGE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Wholesale Research Peptides",
+  title: "Wholesale & Bulk Research Peptides",
   description:
-    "Request wholesale pricing for research-grade peptides and bioregulators. USA fulfillment. Laboratory research use only, not for human or veterinary administration.",
+    "Order wholesale research peptides and bioregulators in bulk at BioLongevity Labs. Automatic volume tier discounts starting at 10 units with USA fulfillment.",
   alternates: canonicalPath("/wholesale"),
   openGraph: {
-    title: "Wholesale Research Peptides | BioLongevity Labs",
-    description: "Wholesale inquiries for USA-made research peptides. Research use only.",
+    title: "Wholesale & Bulk Research Peptides | BioLongevity Labs",
+    description:
+      "Public bulk pricing and multi-SKU order builder for USA-made research peptides and bioregulators. Research use only.",
     url: `${SITE_URL}/wholesale`,
     siteName: "BioLongevity Labs",
     type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Wholesale & Bulk Research Peptides | BioLongevity Labs",
+    description:
+      "Automatic quantity-tier discounts starting at 10 units on research-grade peptides and bioregulators.",
+    images: [OG_IMAGE.url],
   },
 };
 

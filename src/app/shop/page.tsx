@@ -4,13 +4,15 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import ProductCard from "@/components/ProductCard";
 import FilterSidebar from "@/components/FilterSidebar";
 import { Product } from "@/data/products";
-import { Search, ArrowUpDown, Package, SlidersHorizontal, X, Loader2, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, ArrowUpDown, Package, SlidersHorizontal, X, ChevronLeft, ChevronRight, Layers, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import { ShopSkeleton } from "@/components/Skeleton";
 import AnswerCapsule from "@/components/AnswerCapsule";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
+import { useSettings } from "@/store/useSettings";
+import { getWholesaleConfig, isWholesaleEligible } from "@/lib/wholesale";
 
 const PAGE_SIZE = 30;
 
@@ -23,16 +25,24 @@ export default function ShopPage() {
     const [minPrice, setMinPrice] = useState(0);
     const [maxPrice, setMaxPrice] = useState(5000);
     const [sortBy, setSortBy] = useState("featured");
+    const [wholesaleOnly, setWholesaleOnly] = useState(false);
     const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
     const [page, setPage] = useState(1);
     const gridRef = useRef<HTMLDivElement>(null);
+    const settings = useSettings((state) => state.settings);
+    const wholesaleConfig = getWholesaleConfig(settings);
+    const maxBulkDiscount = wholesaleConfig.tiers.length
+        ? Math.max(...wholesaleConfig.tiers.map((t) => t.discountPercent))
+        : 15;
 
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
         const category = params.get("category");
         const form = params.get("form");
+        const wholesaleParam = params.get("wholesale");
         if (category) setActiveCategory(category);
         if (form) setActiveForm(form);
+        if (wholesaleParam === "1" || wholesaleParam === "true") setWholesaleOnly(true);
     }, []);
 
     useEffect(() => {
@@ -63,6 +73,7 @@ export default function ShopPage() {
         setMaxPrice(5000);
         setSearchQuery("");
         setSortBy("featured");
+        setWholesaleOnly(false);
     };
 
     const filteredProducts = useMemo(() => {
@@ -78,8 +89,10 @@ export default function ShopPage() {
 
                 const price = p.isVariable && p.minPrice ? p.minPrice : p.price;
                 const matchesPrice = price >= minPrice && price <= maxPrice;
+                const matchesWholesale =
+                    !wholesaleOnly || isWholesaleEligible(p, wholesaleConfig);
 
-                return matchesSearch && matchesCategory && matchesForm && matchesPrice;
+                return matchesSearch && matchesCategory && matchesForm && matchesPrice && matchesWholesale;
             })
             .sort((a, b) => {
                 if (sortBy === "price-low") {
@@ -104,7 +117,7 @@ export default function ShopPage() {
                 if (!a.isBestseller && b.isBestseller) return 1;
                 return 0;
             });
-    }, [products, searchQuery, activeCategory, activeForm, minPrice, maxPrice, sortBy]);
+    }, [products, searchQuery, activeCategory, activeForm, minPrice, maxPrice, sortBy, wholesaleOnly, wholesaleConfig]);
 
     const pageCount = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
     const currentPage = Math.min(page, pageCount);
@@ -113,7 +126,7 @@ export default function ShopPage() {
 
     useEffect(() => {
         setPage(1);
-    }, [searchQuery, activeCategory, activeForm, minPrice, maxPrice, sortBy]);
+    }, [searchQuery, activeCategory, activeForm, minPrice, maxPrice, sortBy, wholesaleOnly]);
 
     useEffect(() => {
         if (page === 1) return;
@@ -284,6 +297,32 @@ export default function ShopPage() {
                     </article>
                 </header>
 
+                {/* Wholesale Banner Strip */}
+                {wholesaleConfig.enabled && (
+                    <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-3xl border border-primary/20 bg-primary/5 px-6 py-4">
+                        <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 rounded-2xl bg-primary text-white flex items-center justify-center shrink-0">
+                                <Layers className="w-5 h-5" />
+                            </div>
+                            <div>
+                                <p className="text-sm font-black text-slate-900">
+                                    Buying in bulk? Save up to {maxBulkDiscount}% starting at {wholesaleConfig.moq} units.
+                                </p>
+                                <p className="text-xs font-medium text-slate-600">
+                                    Volume pricing applies automatically across variants, or build a multi-SKU order in seconds.
+                                </p>
+                            </div>
+                        </div>
+                        <Link
+                            href="/wholesale"
+                            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 px-5 py-3 text-xs font-black uppercase tracking-widest text-white hover:bg-primary transition-colors min-h-[44px]"
+                        >
+                            See Wholesale Pricing
+                            <ArrowRight className="w-4 h-4" />
+                        </Link>
+                    </div>
+                )}
+
                 {/* Toolbar */}
                 <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-4 mb-8">
                     <div className="relative flex-1 group">
@@ -297,7 +336,22 @@ export default function ShopPage() {
                         />
                     </div>
                     
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
+                        {wholesaleConfig.enabled && (
+                            <button
+                                type="button"
+                                aria-pressed={wholesaleOnly}
+                                onClick={() => setWholesaleOnly((prev) => !prev)}
+                                className={`flex items-center gap-2 px-5 py-3.5 rounded-2xl border text-xs font-black uppercase tracking-widest transition-all min-h-[44px] ${
+                                    wholesaleOnly
+                                        ? "bg-slate-900 text-white border-slate-900 shadow-lg"
+                                        : "bg-white text-slate-700 border-slate-200 hover:border-primary hover:text-primary"
+                                }`}
+                            >
+                                <Layers className="w-4 h-4" />
+                                Wholesale / Bulk
+                            </button>
+                        )}
                         <button 
                             onClick={() => setIsMobileFiltersOpen(true)}
                             className="lg:hidden flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white border border-slate-200 text-sm font-bold text-slate-700 hover:border-primary transition-all"
@@ -344,9 +398,17 @@ export default function ShopPage() {
                     {/* Product Grid */}
                     <div className="flex-1 scroll-mt-28" ref={gridRef}>
                         {/* Active Filter Indicator */}
-                        {(activeCategory !== "All" || activeForm !== "All" || minPrice > 0 || maxPrice < 5000 || searchQuery) && (
+                        {(activeCategory !== "All" || activeForm !== "All" || minPrice > 0 || maxPrice < 5000 || searchQuery || wholesaleOnly) && (
                             <div className="flex flex-wrap items-center gap-2 mb-8">
                                 <span className="text-sm text-slate-500 mr-2 font-bold uppercase tracking-widest text-[10px]">Active filters:</span>
+                                {wholesaleOnly && (
+                                    <span className="inline-flex items-center gap-1.5 bg-slate-900 text-white text-[11px] font-black uppercase tracking-widest px-3 py-1.5 rounded-xl">
+                                        Wholesale / Bulk
+                                        <button onClick={() => setWholesaleOnly(false)} className="hover:opacity-75">
+                                            <X className="w-3.5 h-3.5" />
+                                        </button>
+                                    </span>
+                                )}
                                 {activeCategory !== "All" && (
                                     <span className="inline-flex items-center gap-1.5 bg-primary/10 text-primary text-[11px] font-black uppercase tracking-widest px-3 py-1.5 rounded-xl border border-primary/20">
                                         {activeCategory}
@@ -392,7 +454,7 @@ export default function ShopPage() {
                             <>
                             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                                 {visibleProducts.map((product) => (
-                                    <ProductCard key={product.id} {...product} />
+                                    <ProductCard key={product.id} {...product} wholesaleMode={wholesaleOnly} />
                                 ))}
                             </div>
                             {pageCount > 1 && (

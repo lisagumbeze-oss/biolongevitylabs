@@ -5,6 +5,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import CryptoDiscountBanner from "@/components/CryptoDiscountBanner";
+import WholesaleAnnouncementBar from "@/components/WholesaleAnnouncementBar";
+import MobileWholesalePill from "@/components/MobileWholesalePill";
 import Footer from "@/components/Footer";
 import LoadingProgress from "@/components/LoadingProgress";
 import ConsentModal from "@/components/ConsentModal";
@@ -80,11 +82,13 @@ export default function RootLayout({
               <LoadingProgress />
             </React.Suspense>
             <ConsentModal />
+            <WholesaleAnnouncementBar />
             <Navbar />
             <CryptoDiscountBanner />
             <main className="grow pb-24 md:pb-0">
               {children}
             </main>
+            <MobileWholesalePill />
             <BottomNav />
             <CartDrawer />
             <LivePulse />

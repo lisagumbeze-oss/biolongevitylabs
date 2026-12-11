@@ -11,6 +11,7 @@ export type NavDropdown = {
 /** Primary header links — highest traffic / conversion paths */
 export const headerPrimaryLinks: NavLink[] = [
   { href: "/shop", label: "Shop" },
+  { href: "/wholesale", label: "Wholesale" },
   { href: "/research", label: "Research" },
 ];
 
@@ -81,14 +82,13 @@ export const footerSections: FooterSection[] = [
   },
 ];
 
-/** Flat list for mobile menu (header + dropdown items + wholesale) */
+/** Flat list for mobile menu (header + dropdown items + account) */
 export function getMobileNavLinks(): NavLink[] {
   const dropdownLinks = headerDropdowns.flatMap((d) => d.links);
   return [
     ...headerPrimaryLinks,
     ...dropdownLinks,
     ...headerSecondaryLinks,
-    { href: "/wholesale", label: "Wholesale" },
     { href: "/dashboard", label: "Dashboard" },
     { href: "/wishlist", label: "Wishlist" },
   ];

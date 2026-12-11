@@ -15,7 +15,8 @@ import {
     FileText,
     Users,
     Image as ImageIcon,
-    MessageSquare
+    MessageSquare,
+    Building2
 } from 'lucide-react';
 
 type AdminSidebarProps = {
@@ -43,6 +44,7 @@ const AdminSidebar = ({ mobileOpen = false, onCloseMobile }: AdminSidebarProps) 
                 { name: 'Reviews', href: '/admin/reviews', icon: MessageSquare },
                 { name: 'Coupons', href: '/admin/coupons', icon: Tag },
                 { name: 'Orders', href: '/admin/orders', icon: ShoppingCart },
+                { name: 'Wholesale', href: '/admin/wholesale', icon: Building2 },
             ]
         },
         {

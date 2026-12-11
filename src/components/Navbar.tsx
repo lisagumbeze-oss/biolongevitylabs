@@ -9,6 +9,7 @@ import { useWishlist } from "@/store/useWishlist";
 import LiveSearch from "./LiveSearch";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSettings } from "@/store/useSettings";
+import { trackWholesaleNavClick } from "@/lib/analytics";
 import {
     headerPrimaryLinks,
     headerDropdowns,
@@ -66,11 +67,22 @@ const Navbar = () => {
 
                     <div className="flex items-center gap-4">
                         <nav className="hidden md:flex items-center space-x-6">
-                            {headerPrimaryLinks.map((link) => (
-                                <Link key={link.href} href={link.href} className={navLinkClass}>
-                                    {link.label}
-                                </Link>
-                            ))}
+                            {headerPrimaryLinks.map((link) =>
+                                link.href === "/wholesale" ? (
+                                    <Link
+                                        key={link.href}
+                                        href={link.href}
+                                        onClick={() => trackWholesaleNavClick("header")}
+                                        className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-white font-black transition-all text-xs uppercase tracking-widest border border-primary/20"
+                                    >
+                                        {link.label}
+                                    </Link>
+                                ) : (
+                                    <Link key={link.href} href={link.href} className={navLinkClass}>
+                                        {link.label}
+                                    </Link>
+                                )
+                            )}
 
                             {headerDropdowns.map((dropdown) => (
                                 <div
@@ -208,8 +220,15 @@ const Navbar = () => {
                                     <Link
                                         key={link.href}
                                         href={link.href}
-                                        onClick={() => setIsMenuOpen(false)}
-                                        className="block px-4 py-4 rounded-xl text-lg font-bold text-slate-700 hover:bg-primary/5 hover:text-primary transition-all"
+                                        onClick={() => {
+                                            if (link.href === "/wholesale") trackWholesaleNavClick("mobile_menu");
+                                            setIsMenuOpen(false);
+                                        }}
+                                        className={`block px-4 py-4 rounded-xl text-lg font-bold transition-all ${
+                                            link.href === "/wholesale"
+                                                ? "bg-primary/10 text-primary border border-primary/20"
+                                                : "text-slate-700 hover:bg-primary/5 hover:text-primary"
+                                        }`}
                                     >
                                         {link.label}
                                     </Link>

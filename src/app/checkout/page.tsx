@@ -20,6 +20,13 @@ import {
     cryptoDiscountAmount,
 } from "@/config/payments";
 import type { CryptoQuote } from "@/lib/crypto-quotes";
+import {
+    formatMoney,
+    fromCents,
+    getWholesaleConfig,
+    priceCartLines,
+    type WholesaleConfig,
+} from "@/lib/wholesale";
 
 interface PaymentMethod {
     id: string;
@@ -53,10 +60,14 @@ interface StoreSettings {
         international: ShippingZone;
     };
     paymentMethods: PaymentMethod[];
+    wholesale?: WholesaleConfig;
+    general?: {
+        currency?: string;
+    };
 }
 
 export default function CheckoutPage() {
-    const { items, clearCart, _hasHydrated, getTotal } = useCart();
+    const { items, clearCart, _hasHydrated } = useCart();
     const router = useRouter();
     const [isMounted, setIsMounted] = useState(false);
     const hydrationTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -121,7 +132,12 @@ export default function CheckoutPage() {
         fetchSettings();
     }, []);
 
-    const subtotal = getTotal();
+    const wholesaleConfig = getWholesaleConfig(settings);
+    const currency = settings?.general?.currency || "USD";
+    const pricedCart = priceCartLines(items, wholesaleConfig);
+    const subtotal = pricedCart.subtotal;
+    const wholesaleSavings = pricedCart.totalWholesaleSavings;
+
     const shippingZone = formData.country === "USA" ? settings?.shipping.usa : settings?.shipping.international;
     const standardRate = parseFloat(shippingZone?.standardRate || "15.00");
     const priorityRate = parseFloat(shippingZone?.priorityRate || "45.00");
@@ -134,9 +150,10 @@ export default function CheckoutPage() {
         : (isFreeShipping ? 0.0 : standardRate);
 
     let discount = 0;
-    if (appliedCoupon) {
+    const canApplyCoupon = wholesaleSavings === 0 || wholesaleConfig.stackWithCoupons;
+    if (appliedCoupon && canApplyCoupon) {
         if (appliedCoupon.type === 'percentage') {
-            discount = subtotal * (appliedCoupon.value / 100);
+            discount = fromCents(Math.round((pricedCart.subtotalCents * appliedCoupon.value) / 100));
         } else {
             discount = appliedCoupon.value;
         }
@@ -210,6 +227,10 @@ export default function CheckoutPage() {
 
     const handleApplyCoupon = () => {
         setCouponError("");
+        if (wholesaleSavings > 0 && !wholesaleConfig.stackWithCoupons) {
+            setCouponError("Promo codes cannot be combined with wholesale volume tier discounts.");
+            return;
+        }
         const c = coupons.find(c => c.code.toUpperCase() === couponCode.toUpperCase());
         if (!c) {
             setCouponError("Invalid coupon code.");
@@ -245,17 +266,21 @@ export default function CheckoutPage() {
             email: formData.email,
             phone: formData.phone,
             total: `$${total.toFixed(2)}`,
+            coupon_code: appliedCoupon?.code,
             coupon_discount: discount,
+            wholesale_savings: wholesaleSavings,
+            shipping_method: formData.shippingMethod,
             shipping_amount: shippingPrice,
             crypto_discount: cryptoSavings,
             status: 'Pending',
             items: items.reduce((acc, item) => acc + item.quantity, 0),
-            full_items: items.map(item => ({
+            full_items: pricedCart.lines.map(({ item, pricing }) => ({
                 product_id: item.id,
                 product_name: item.name,
                 quantity: item.quantity,
-                price: item.price,
-                selectedOptions: item.selectedOptions
+                price: pricing.unitPrice,
+                selectedOptions: item.selectedOptions,
+                frequency: item.frequency,
             })),
             shipping_address: {
                 street: formData.address,
@@ -313,6 +338,7 @@ export default function CheckoutPage() {
             sessionStorage.setItem(`order_payment_${orderId}`, JSON.stringify({
                 paymentMethod: paymentLabel,
                 paymentType: selectedPm?.type,
+                wholesaleSavings: typeof created?.wholesale_savings === "number" ? created.wholesale_savings : wholesaleSavings,
                 total: typeof created?.quoted_total === "string"
                     ? created.quoted_total.replace(/[^0-9.]/g, "")
                     : total.toFixed(2),
@@ -640,25 +666,46 @@ export default function CheckoutPage() {
                             <h2 className="text-slate-900 dark:text-white text-2xl font-black mb-10 tracking-tight">Order Summary</h2>
 
                             <div className="max-h-[400px] overflow-y-auto pr-2 mb-8 space-y-6">
-                                {items.map((item) => (
-                                    <div key={item.id} className="flex gap-5 items-center">
-                                        <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 shrink-0 overflow-hidden text-slate-400 flex items-center justify-center relative">
-                                            <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
-                                            <div className="absolute top-1 right-1 w-6 h-6 bg-primary text-white text-[10px] font-black flex items-center justify-center rounded-full shadow-lg">
-                                                {item.quantity}
+                                {pricedCart.lines.map(({ item, pricing }) => {
+                                    const lineKey = `${item.id}-${JSON.stringify(item.selectedOptions ?? {})}-${item.frequency || "one-time"}`;
+                                    return (
+                                        <div key={lineKey} className="flex gap-5 items-center">
+                                            <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 shrink-0 overflow-hidden text-slate-400 flex items-center justify-center relative">
+                                                <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                                                <div className="absolute top-1 right-1 w-6 h-6 bg-primary text-white text-[10px] font-black flex items-center justify-center rounded-full shadow-lg">
+                                                    {item.quantity}
+                                                </div>
+                                            </div>
+                                            <div className="flex-1">
+                                                <h3 className="font-bold text-slate-900 dark:text-white line-clamp-2 text-sm leading-snug">
+                                                    {item.name}
+                                                </h3>
+                                                <div className="flex flex-wrap items-center gap-2 mt-1">
+                                                    <p className="text-xs font-black text-primary">
+                                                        {formatMoney(pricing.lineTotalCents, currency)}
+                                                    </p>
+                                                    <span className="text-[11px] font-semibold text-slate-500">
+                                                        ({formatMoney(pricing.unitPriceCents, currency)}/ea)
+                                                    </span>
+                                                    {pricing.tier && pricing.discountPercent > 0 && (
+                                                        <span className="text-[10px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                                            {pricing.tier.label} · {pricing.discountPercent}% off
+                                                        </span>
+                                                    )}
+                                                </div>
                                             </div>
                                         </div>
-                                        <div className="flex-1">
-                                            <h3 className="font-bold text-slate-900 dark:text-white line-clamp-2 text-sm leading-snug">
-                                                {item.name}
-                                            </h3>
-                                            <p className="text-xs font-black text-primary mt-1">${(item.price * item.quantity).toFixed(2)}</p>
-                                        </div>
-                                    </div>
-                                ))}
+                                    );
+                                })}
                             </div>
 
                             <div className="space-y-4 pt-8 border-t border-slate-100 dark:border-slate-800">
+                                {wholesaleSavings > 0 && (
+                                    <div className="flex justify-between items-center text-emerald-600">
+                                        <span className="text-sm font-bold uppercase tracking-widest">Bulk Tier Savings</span>
+                                        <span className="font-black">-{formatMoney(pricedCart.totalWholesaleSavingsCents, currency)}</span>
+                                    </div>
+                                )}
                                 <div className="flex justify-between items-center text-slate-500 dark:text-slate-400">
                                     <span className="text-sm font-bold uppercase tracking-widest">Subtotal</span>
                                     <span className="font-bold text-slate-900 dark:text-white text-lg">${subtotal.toFixed(2)}</span>

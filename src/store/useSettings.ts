@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { WholesaleConfig } from '@/lib/wholesale';
 
 interface ShippingZone {
     standardRate: string;
@@ -27,6 +28,7 @@ interface StoreSettings {
         international: ShippingZone;
     };
     paymentMethods: PaymentMethod[];
+    wholesale?: WholesaleConfig;
 }
 
 interface SettingsStore {

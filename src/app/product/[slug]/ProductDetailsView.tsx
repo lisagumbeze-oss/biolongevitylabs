@@ -5,7 +5,18 @@ import { useRouter } from "next/navigation";
 import { Product } from "@/data/products";
 import { researchPosts } from "@/data/researchPosts";
 import { useCart } from "@/store/useCart";
+import { useSettings } from "@/store/useSettings";
 import { useRecentlyViewed } from "@/store/useRecentlyViewed";
+import { trackBulkTierReached } from "@/lib/analytics";
+import {
+    formatMoney,
+    fromCents,
+    getLineTotal,
+    getNextTier,
+    getTiers,
+    getWholesaleConfig,
+    toCents,
+} from "@/lib/wholesale";
 import {
     ShoppingCart, Truck, ShieldCheck, RotateCcw, ChevronLeft, ChevronDown,
     Minus, Plus, Star, ChevronRight, Zap, Heart, Share2,
@@ -45,11 +56,15 @@ export default function ProductDetailsView({ slug, initialProduct = null }: Prop
 
     const addItem = useCart((state) => state.addItem);
     const setIsCartOpen = useCart((state) => state.setIsCartOpen);
+    const settings = useSettings((state) => state.settings);
+    const currency = settings?.general?.currency || "USD";
+    const wholesaleConfig = getWholesaleConfig(settings);
     const addRecentlyViewed = useRecentlyViewed((state) => state.addItem);
     const [quantity, setQuantity] = useState(1);
     const [frequency, setFrequency] = useState<'one-time' | '30-days' | '60-days'>('one-time');
     const [reviews, setReviews] = useState<any[]>([]);
     const [loadingReviews, setLoadingReviews] = useState(true);
+    const lastTrackedTierRef = React.useRef<string | null>(null);
 
     const fetchReviews = async () => {
         if (!product) return;
@@ -139,13 +154,17 @@ export default function ProductDetailsView({ slug, initialProduct = null }: Prop
     }, [product, selectedOptions]);
 
     const handleAddToCart = () => {
-        if (!product) return;
+        if (!product || isStockBlocked) return;
 
         addItem({
             id: product.id,
             name: product.name,
-            price: frequency === 'one-time' ? displayPrice : displayPrice * 0.85,
+            price: effectiveUnitBasePrice,
             image: selectedImage || product.image,
+            category: product.category,
+            originalPrice,
+            isSale: product.isSale,
+            stockStatus: product.stockStatus,
             selectedOptions: Object.keys(selectedOptions).length > 0 ? selectedOptions : undefined,
             frequency: frequency
         }, quantity);
@@ -155,13 +174,17 @@ export default function ProductDetailsView({ slug, initialProduct = null }: Prop
     };
 
     const handleBuyNow = () => {
-        if (!product) return;
+        if (!product || isStockBlocked) return;
 
         addItem({
             id: product.id,
             name: product.name,
-            price: frequency === 'one-time' ? displayPrice : displayPrice * 0.85,
+            price: effectiveUnitBasePrice,
             image: selectedImage || product.image,
+            category: product.category,
+            originalPrice,
+            isSale: product.isSale,
+            stockStatus: product.stockStatus,
             selectedOptions: Object.keys(selectedOptions).length > 0 ? selectedOptions : undefined,
             frequency: frequency
         }, quantity);
@@ -188,6 +211,55 @@ export default function ProductDetailsView({ slug, initialProduct = null }: Prop
         if (!product) return undefined;
         return selectedVariation?.originalPrice ?? product.originalPrice;
     }, [selectedVariation, product]);
+
+    const effectiveUnitBasePrice = React.useMemo(() => {
+        return frequency === 'one-time'
+            ? displayPrice
+            : fromCents(Math.round((toCents(displayPrice) * 85) / 100));
+    }, [displayPrice, frequency]);
+
+    const wholesaleTiers = React.useMemo(() => {
+        if (!product) return [];
+        return getTiers(product, wholesaleConfig);
+    }, [product, wholesaleConfig]);
+
+    const linePricing = React.useMemo(() => {
+        if (!product) return null;
+        return getLineTotal(product, quantity, wholesaleConfig, {
+            variantPrice: effectiveUnitBasePrice,
+            originalPrice,
+        });
+    }, [product, quantity, wholesaleConfig, effectiveUnitBasePrice, originalPrice]);
+
+    const nextTier = React.useMemo(() => {
+        if (!product) return null;
+        return getNextTier(product, quantity, wholesaleConfig, {
+            variantPrice: effectiveUnitBasePrice,
+            originalPrice,
+        });
+    }, [product, quantity, wholesaleConfig, effectiveUnitBasePrice, originalPrice]);
+
+    const isStockBlocked = Boolean(
+        linePricing?.exceedsStock ||
+        selectedVariation?.stockStatus === 'Out of Stock' ||
+        product?.stockStatus === 'Out of Stock' ||
+        product?.stockStatus === 'Coming Soon'
+    );
+
+    useEffect(() => {
+        if (!product || !linePricing?.tier || linePricing.discountPercent <= 0) return;
+        const key = `${product.id}:${linePricing.tier.id}`;
+        if (lastTrackedTierRef.current !== key) {
+            lastTrackedTierRef.current = key;
+            trackBulkTierReached(
+                product.id,
+                product.name,
+                linePricing.tier.label,
+                linePricing.discountPercent,
+                quantity
+            );
+        }
+    }, [product, linePricing, quantity]);
 
     const relatedProducts = React.useMemo(() => {
         if (!product) return [];
@@ -347,10 +419,22 @@ export default function ProductDetailsView({ slug, initialProduct = null }: Prop
                             </div>
 
                             <div className="flex flex-col gap-2 mb-10 text-left">
-                                <div className="flex items-baseline gap-4">
-                                    <span className="text-4xl sm:text-4xl font-black text-primary tracking-tighter">${displayPrice.toFixed(2)}</span>
-                                    {(selectedVariation?.originalPrice ?? product.originalPrice) && (
+                                <div className="flex flex-wrap items-baseline gap-4">
+                                    <span className="text-4xl sm:text-4xl font-black text-primary tracking-tighter">
+                                        {linePricing ? formatMoney(linePricing.unitPriceCents, currency) : `$${displayPrice.toFixed(2)}`}
+                                    </span>
+                                    {(linePricing && linePricing.savingsPerUnitCents > 0) && (
+                                        <span className="text-xl text-slate-400 line-through font-bold">
+                                            {formatMoney(linePricing.baseUnitPriceCents, currency)}
+                                        </span>
+                                    )}
+                                    {!linePricing?.savingsPerUnitCents && (selectedVariation?.originalPrice ?? product.originalPrice) && (
                                         <span className="text-2xl sm:text-2xl text-slate-300 line-through font-bold">${(selectedVariation?.originalPrice ?? product.originalPrice)?.toFixed(2)}</span>
+                                    )}
+                                    {linePricing?.tier && linePricing.discountPercent > 0 && (
+                                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-black uppercase tracking-wider text-emerald-700">
+                                            {linePricing.tier.label} · Save {linePricing.discountPercent}%
+                                        </span>
                                     )}
                                 </div>
                                 <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Sales Tax included at checkout</p>
@@ -441,17 +525,32 @@ export default function ProductDetailsView({ slug, initialProduct = null }: Prop
                             )}
 
                                 <div className="flex flex-col gap-4">
-                                    <label className="text-[10px] font-black text-slate-900 uppercase tracking-widest px-1">Quantity</label>
-                                    <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+                                    <label htmlFor="pdp-quantity-input" className="text-[10px] font-black text-slate-900 uppercase tracking-widest px-1">Quantity</label>
+                                    <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                                         <div className="flex items-center border border-slate-200 rounded-3xl h-14 bg-white w-full sm:w-fit">
                                             <button
+                                                type="button"
+                                                aria-label="Decrease quantity"
                                                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
                                                 className="w-14 h-full flex items-center justify-center text-slate-500 hover:text-primary transition-colors border-r border-slate-200"
                                             >
                                                 <Minus className="w-4 h-4" />
                                             </button>
-                                            <span className="px-10 font-black text-lg min-w-16 text-center text-slate-900">{quantity}</span>
+                                            <input
+                                                id="pdp-quantity-input"
+                                                type="number"
+                                                min={1}
+                                                step={1}
+                                                value={quantity}
+                                                onChange={(e) => {
+                                                    const parsed = parseInt(e.target.value, 10);
+                                                    setQuantity(Number.isFinite(parsed) && parsed >= 1 ? parsed : 1);
+                                                }}
+                                                className="w-20 text-center font-black text-lg text-slate-900 bg-transparent outline-none"
+                                            />
                                             <button
+                                                type="button"
+                                                aria-label="Increase quantity"
                                                 onClick={() => setQuantity(quantity + 1)}
                                                 className="w-14 h-full flex items-center justify-center text-slate-500 hover:text-primary transition-colors border-l border-slate-200"
                                             >
@@ -459,53 +558,144 @@ export default function ProductDetailsView({ slug, initialProduct = null }: Prop
                                             </button>
                                         </div>
 
-                                        {/* Wholesale Info Badge */}
-                                        <AnimatePresence>
-                                            {quantity >= 3 && (
-                                                <motion.div 
-                                                    initial={{ opacity: 0, scale: 0.8, x: -20 }}
-                                                    animate={{ opacity: 1, scale: 1, x: 0 }}
-                                                    exit={{ opacity: 0, scale: 0.8 }}
-                                                    className="flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-2xl border border-primary/20"
-                                                >
-                                                    <Zap className="w-4 h-4 fill-primary" />
-                                                    <span className="text-[10px] font-black uppercase tracking-widest">
-                                                        {quantity >= 25 ? "Wholesale: 40% Off Applied" : 
-                                                         quantity >= 10 ? "Bulk: 25% Off Applied" : 
-                                                         "Bundle: 10% Off Applied"}
+                                        {/* Live Wholesale Summary & Next-Tier Nudge */}
+                                        <div aria-live="polite" className="flex flex-col gap-1.5">
+                                            {linePricing && (
+                                                <div className="flex flex-wrap items-center gap-2">
+                                                    <span className="text-sm font-black text-slate-900">
+                                                        Line Total: {formatMoney(linePricing.lineTotalCents, currency)}
                                                     </span>
-                                                </motion.div>
+                                                    {linePricing.savingsCents > 0 && (
+                                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-xl border border-emerald-200 text-xs font-black">
+                                                            <Zap className="w-3.5 h-3.5 fill-emerald-600" />
+                                                            Save {formatMoney(linePricing.savingsCents, currency)} ({linePricing.discountPercent}% off)
+                                                        </span>
+                                                    )}
+                                                </div>
                                             )}
-                                        </AnimatePresence>
+                                            {nextTier && (
+                                                <p className="text-xs font-bold text-primary">
+                                                    Add {nextTier.unitsNeeded} more to unlock {nextTier.discountPercent}% off ({formatMoney(nextTier.nextUnitPriceCents, currency)}/unit)
+                                                </p>
+                                            )}
+                                            {isStockBlocked && (
+                                                <p className="text-xs font-bold text-rose-600">
+                                                    {linePricing?.stockMessage || "Currently unavailable for ordering."}
+                                                </p>
+                                            )}
+                                        </div>
                                     </div>
                                 </div>
 
-                                {/* Wholesale Price Table */}
-                                <div className="bg-white rounded-3xl border border-slate-100 p-6">
-                                    <div className="flex items-center gap-2 mb-4">
-                                        <Layers className="w-4 h-4 text-primary" />
-                                        <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-900">Research Wholesale Pricing</h4>
-                                    </div>
-                                    <div className="grid grid-cols-3 gap-4">
-                                        {[
-                                            { qty: '3+', discount: '10%', label: 'Bundle' },
-                                            { qty: '10+', discount: '25%', label: 'Professional' },
-                                            { qty: '25+', discount: '40%', label: 'Wholesale' }
-                                        ].map((tier, i) => (
-                                            <div key={i} className={`p-4 rounded-2xl border transition-all ${
-                                                (tier.qty === '3+' && quantity >= 3 && quantity < 10) ||
-                                                (tier.qty === '10+' && quantity >= 10 && quantity < 25) ||
-                                                (tier.qty === '25+' && quantity >= 25)
-                                                ? 'border-primary bg-primary/[0.02] ring-1 ring-primary/20' 
-                                                : 'border-slate-50 bg-slate-50/50'
-                                            }`}>
-                                                <p className="text-[9px] font-black text-slate-400 uppercase tracking-tighter mb-1">{tier.label}</p>
-                                                <p className="text-sm font-black text-slate-900 leading-none mb-1">{tier.qty} Units</p>
-                                                <p className="text-[10px] font-black text-primary uppercase">{tier.discount} SAVINGS</p>
+                                {/* Wholesale Volume Tier Table */}
+                                {wholesaleTiers.length > 0 && (
+                                    <div className="bg-slate-50/70 rounded-3xl border border-slate-200 p-5 space-y-4">
+                                        <div className="flex flex-wrap items-center justify-between gap-2">
+                                            <div className="flex items-center gap-2">
+                                                <Layers className="w-4 h-4 text-primary" />
+                                                <h4 className="text-[11px] font-black uppercase tracking-widest text-slate-900">
+                                                    Volume Tier Pricing
+                                                </h4>
                                             </div>
-                                        ))}
+                                            <Link
+                                                href="/wholesale#custom-quote"
+                                                className="text-xs font-bold text-primary hover:underline"
+                                            >
+                                                Request custom quote for 500+ units
+                                            </Link>
+                                        </div>
+
+                                        {/* Desktop Table */}
+                                        <div className="hidden sm:block overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                                            <table className="w-full text-left border-collapse">
+                                                <thead>
+                                                    <tr className="border-b border-slate-100 bg-slate-50 text-[10px] font-black uppercase tracking-widest text-slate-500">
+                                                        <th scope="col" className="px-4 py-3">Tier</th>
+                                                        <th scope="col" className="px-4 py-3">Quantity</th>
+                                                        <th scope="col" className="px-4 py-3">Unit Price</th>
+                                                        <th scope="col" className="px-4 py-3 text-right">Savings</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="divide-y divide-slate-100 text-sm">
+                                                    {wholesaleTiers.map((tier) => {
+                                                        const isActive = linePricing?.tier?.id === tier.id;
+                                                        const tierPricing = getLineTotal(product, tier.minQty, wholesaleConfig, {
+                                                            variantPrice: effectiveUnitBasePrice,
+                                                            originalPrice,
+                                                        });
+                                                        const rangeLabel = tier.maxQty
+                                                            ? `${tier.minQty}–${tier.maxQty} units`
+                                                            : `${tier.minQty}+ units`;
+                                                        return (
+                                                            <tr
+                                                                key={tier.id}
+                                                                onClick={() => setQuantity(tier.minQty)}
+                                                                className={`cursor-pointer transition-colors ${
+                                                                    isActive
+                                                                        ? "bg-primary/5 font-bold"
+                                                                        : "hover:bg-slate-50"
+                                                                }`}
+                                                            >
+                                                                <td className="px-4 py-3 text-slate-900 font-bold">
+                                                                    {tier.label}
+                                                                    {isActive && (
+                                                                        <span className="ml-2 inline-block rounded bg-primary px-1.5 py-0.5 text-[9px] font-black uppercase text-white">
+                                                                            Active
+                                                                        </span>
+                                                                    )}
+                                                                </td>
+                                                                <td className="px-4 py-3 text-slate-600">{rangeLabel}</td>
+                                                                <td className="px-4 py-3 font-black text-slate-900">
+                                                                    {formatMoney(tierPricing.unitPriceCents, currency)}
+                                                                </td>
+                                                                <td className="px-4 py-3 text-right font-black text-emerald-700">
+                                                                    {tier.discountPercent > 0 ? `${tier.discountPercent}% OFF` : "Standard"}
+                                                                </td>
+                                                            </tr>
+                                                        );
+                                                    })}
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        {/* Mobile Stacked Tier Cards */}
+                                        <div className="grid grid-cols-2 gap-2.5 sm:hidden">
+                                            {wholesaleTiers.map((tier) => {
+                                                const isActive = linePricing?.tier?.id === tier.id;
+                                                const tierPricing = getLineTotal(product, tier.minQty, wholesaleConfig, {
+                                                    variantPrice: effectiveUnitBasePrice,
+                                                    originalPrice,
+                                                });
+                                                const rangeLabel = tier.maxQty
+                                                    ? `${tier.minQty}–${tier.maxQty} units`
+                                                    : `${tier.minQty}+ units`;
+                                                return (
+                                                    <button
+                                                        type="button"
+                                                        key={tier.id}
+                                                        onClick={() => setQuantity(tier.minQty)}
+                                                        className={`p-3.5 rounded-2xl border text-left transition-all min-h-[44px] ${
+                                                            isActive
+                                                                ? "border-primary bg-primary/5 ring-1 ring-primary/20"
+                                                                : "border-slate-200 bg-white"
+                                                        }`}
+                                                    >
+                                                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">
+                                                            {tier.label}
+                                                        </p>
+                                                        <p className="text-xs font-bold text-slate-700 mt-0.5">{rangeLabel}</p>
+                                                        <p className="text-sm font-black text-slate-900 mt-1">
+                                                            {formatMoney(tierPricing.unitPriceCents, currency)}
+                                                        </p>
+                                                        <p className="text-[10px] font-black text-emerald-700 uppercase mt-0.5">
+                                                            {tier.discountPercent > 0 ? `${tier.discountPercent}% off` : "Standard"}
+                                                        </p>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
                                     </div>
-                                </div>
+                                )}
 
                     {/* Subscribe & Save Option */}
                     <div className="space-y-3 mb-8">
@@ -565,15 +755,19 @@ export default function ProductDetailsView({ slug, initialProduct = null }: Prop
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <button
+                                    type="button"
+                                    disabled={isStockBlocked}
                                     onClick={handleAddToCart}
-                                    className="h-16 rounded-3xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white border-2 border-slate-900 dark:border-slate-700 font-black flex items-center justify-center gap-3 hover:bg-slate-900 dark:hover:bg-white hover:text-white dark:hover:text-slate-900 transition-all active:scale-[0.98] uppercase tracking-widest text-[10px]"
+                                    className="h-16 rounded-3xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white border-2 border-slate-900 dark:border-slate-700 font-black flex items-center justify-center gap-3 hover:bg-slate-900 dark:hover:bg-white hover:text-white dark:hover:text-slate-900 transition-all active:scale-[0.98] uppercase tracking-widest text-[10px] disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     <ShoppingCart className="w-4 h-4" />
-                                    Add to Cart
+                                    {isStockBlocked ? (product.stockStatus || "Unavailable") : "Add to Cart"}
                                 </button>
                                 <button
+                                    type="button"
+                                    disabled={isStockBlocked}
                                     onClick={handleBuyNow}
-                                    className="h-16 rounded-3xl bg-primary text-white font-black flex items-center justify-center gap-3 hover:bg-sky-500 transition-all active:scale-[0.98] shadow-xl shadow-primary/20 uppercase tracking-widest text-[10px]"
+                                    className="h-16 rounded-3xl bg-primary text-white font-black flex items-center justify-center gap-3 hover:bg-sky-500 transition-all active:scale-[0.98] shadow-xl shadow-primary/20 uppercase tracking-widest text-[10px] disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
                                     <Zap className="w-4 h-4" />
                                     Buy Now
@@ -757,6 +951,29 @@ export default function ProductDetailsView({ slug, initialProduct = null }: Prop
                     </div>
                 </div>
             </main>
+            {/* Sticky Mobile Add-to-Cart Bar (above BottomNav) */}
+            <div className="md:hidden fixed bottom-[76px] inset-x-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur-md px-4 py-3 shadow-[0_-8px_24px_rgba(15,23,42,0.08)]">
+                <div className="flex items-center justify-between gap-3 max-w-lg mx-auto">
+                    <div className="min-w-0">
+                        <p className="text-[10px] font-black uppercase tracking-widest text-slate-500 truncate">
+                            {quantity}× {linePricing?.tier?.label || "Retail"}
+                            {linePricing && linePricing.discountPercent > 0 ? ` (-${linePricing.discountPercent}%)` : ""}
+                        </p>
+                        <p className="text-lg font-black text-slate-900 leading-tight">
+                            {linePricing ? formatMoney(linePricing.lineTotalCents, currency) : `$${(displayPrice * quantity).toFixed(2)}`}
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        disabled={isStockBlocked}
+                        onClick={handleAddToCart}
+                        className="shrink-0 min-h-[44px] px-5 rounded-2xl bg-primary text-white text-xs font-black uppercase tracking-widest flex items-center gap-2 shadow-lg shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                        <ShoppingCart className="w-4 h-4" />
+                        {isStockBlocked ? "Unavailable" : "Add to Cart"}
+                    </button>
+                </div>
+            </div>
             <Toaster position="bottom-right" />
         </div>
     );

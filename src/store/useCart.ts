@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { trackAddToCart } from '@/lib/analytics';
+import { getWholesaleConfig, priceCartLines } from '@/lib/wholesale';
+import { useSettings } from '@/store/useSettings';
 
 export interface CartItem {
     id: string;
@@ -8,6 +10,10 @@ export interface CartItem {
     price: number;
     quantity: number;
     image: string;
+    category?: string;
+    originalPrice?: number;
+    isSale?: boolean;
+    stockStatus?: string;
     selectedOptions?: { [key: string]: string };
     frequency?: 'one-time' | '30-days' | '60-days';
 }
@@ -19,10 +25,47 @@ interface CartStore {
     setHasHydrated: (state: boolean) => void;
     setIsCartOpen: (open: boolean) => void;
     addItem: (product: Omit<CartItem, 'quantity'>, quantity?: number) => void;
+    addBulkItems: (entries: Array<{ product: Omit<CartItem, 'quantity'>; quantity: number }>) => void;
     removeItem: (id: string, selectedOptions?: { [key: string]: string }, frequency?: string) => void;
     updateQuantity: (id: string, quantity: number, selectedOptions?: { [key: string]: string }, frequency?: string) => void;
     clearCart: () => void;
     getTotal: () => number;
+}
+
+function mergeCartEntries(
+    currentItems: CartItem[],
+    entries: Array<{ product: Omit<CartItem, 'quantity'>; quantity: number }>
+): { nextItems: CartItem[]; mergedItems: Array<{ item: CartItem; addedQty: number }> } {
+    const nextItems = [...currentItems];
+    const mergedItems: Array<{ item: CartItem; addedQty: number }> = [];
+
+    for (const entry of entries) {
+        const safeQty = Math.max(1, Math.floor(entry.quantity || 1));
+        const freq = entry.product.frequency || 'one-time';
+        const existingIndex = nextItems.findIndex(
+            (item) =>
+                item.id === entry.product.id &&
+                JSON.stringify(item.selectedOptions ?? {}) ===
+                    JSON.stringify(entry.product.selectedOptions ?? {}) &&
+                (item.frequency || 'one-time') === freq
+        );
+
+        if (existingIndex >= 0) {
+            const merged: CartItem = {
+                ...nextItems[existingIndex],
+                ...entry.product,
+                quantity: nextItems[existingIndex].quantity + safeQty,
+            };
+            nextItems[existingIndex] = merged;
+            mergedItems.push({ item: merged, addedQty: safeQty });
+        } else {
+            const created: CartItem = { ...entry.product, quantity: safeQty };
+            nextItems.push(created);
+            mergedItems.push({ item: created, addedQty: safeQty });
+        }
+    }
+
+    return { nextItems, mergedItems };
 }
 
 export const useCart = create<CartStore>()(
@@ -35,27 +78,21 @@ export const useCart = create<CartStore>()(
             setIsCartOpen: (open) => set({ isCartOpen: open }),
 
             addItem: (product, quantity = 1) => {
-                const items = get().items;
-                const freq = product.frequency || 'one-time';
-                const existingIndex = items.findIndex((item) =>
-                    item.id === product.id &&
-                    JSON.stringify(item.selectedOptions ?? {}) === JSON.stringify(product.selectedOptions ?? {}) &&
-                    (item.frequency || 'one-time') === freq
-                );
+                const { nextItems, mergedItems } = mergeCartEntries(get().items, [
+                    { product, quantity },
+                ]);
+                set({ items: nextItems });
+                for (const entry of mergedItems) {
+                    trackAddToCart(entry.item, entry.addedQty);
+                }
+            },
 
-                if (existingIndex >= 0) {
-                    const updated = [...items];
-                    const merged = {
-                        ...updated[existingIndex],
-                        quantity: updated[existingIndex].quantity + quantity,
-                    };
-                    updated[existingIndex] = merged;
-                    set({ items: updated });
-                    trackAddToCart(merged, quantity);
-                } else {
-                    const newItem = { ...product, quantity };
-                    set({ items: [...items, newItem] });
-                    trackAddToCart(newItem, quantity);
+            addBulkItems: (entries) => {
+                if (!entries.length) return;
+                const { nextItems, mergedItems } = mergeCartEntries(get().items, entries);
+                set({ items: nextItems });
+                for (const entry of mergedItems) {
+                    trackAddToCart(entry.item, entry.addedQty);
                 }
             },
 
@@ -63,12 +100,14 @@ export const useCart = create<CartStore>()(
                 set({
                     items: get().items.filter((item) => {
                         if (item.id !== id) return true;
-                        
+
                         const itemFreq = item.frequency || 'one-time';
                         const targetFreq = frequency || 'one-time';
 
                         if (selectedOptions !== undefined || frequency !== undefined) {
-                            const optionsMatch = JSON.stringify(item.selectedOptions ?? {}) === JSON.stringify(selectedOptions ?? {});
+                            const optionsMatch =
+                                JSON.stringify(item.selectedOptions ?? {}) ===
+                                JSON.stringify(selectedOptions ?? {});
                             const freqMatch = itemFreq === targetFreq;
                             return !(optionsMatch && freqMatch);
                         }
@@ -86,11 +125,13 @@ export const useCart = create<CartStore>()(
                         const targetFreq = frequency || 'one-time';
 
                         if (selectedOptions !== undefined || frequency !== undefined) {
-                            const optionsMatch = JSON.stringify(item.selectedOptions ?? {}) === JSON.stringify(selectedOptions ?? {});
+                            const optionsMatch =
+                                JSON.stringify(item.selectedOptions ?? {}) ===
+                                JSON.stringify(selectedOptions ?? {});
                             const freqMatch = itemFreq === targetFreq;
                             if (!optionsMatch || !freqMatch) return item;
                         }
-                        return { ...item, quantity: Math.max(1, quantity) };
+                        return { ...item, quantity: Math.max(1, Math.floor(quantity || 1)) };
                     }),
                 });
             },
@@ -98,18 +139,8 @@ export const useCart = create<CartStore>()(
             clearCart: () => set({ items: [] }),
 
             getTotal: () => {
-                return get().items.reduce((acc, item) => {
-                    let price = item.price;
-                    // Wholesale Logic
-                    if (item.quantity >= 25) {
-                        price = item.price * 0.60; // 40% off
-                    } else if (item.quantity >= 10) {
-                        price = item.price * 0.75; // 25% off
-                    } else if (item.quantity >= 3) {
-                        price = item.price * 0.90; // 10% off
-                    }
-                    return acc + price * item.quantity;
-                }, 0);
+                const cfg = getWholesaleConfig(useSettings.getState().settings);
+                return priceCartLines(get().items, cfg).subtotal;
             },
         }),
         {

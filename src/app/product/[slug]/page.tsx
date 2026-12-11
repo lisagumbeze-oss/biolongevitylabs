@@ -9,6 +9,8 @@ import {
     buildFaqPageSchema,
     productPageUrl,
 } from "@/lib/product-seo";
+import { getServerWholesaleConfig } from "@/lib/wholesale-server";
+import { fromCents, getTiers, getUnitPrice } from "@/lib/wholesale";
 import ProductDetailsView from "./ProductDetailsView";
 
 export const dynamic = "force-dynamic";
@@ -80,6 +82,73 @@ export default async function ProductDetailsPage({ params }: Props) {
     const seo = getProductSeo(product.id);
     const pageUrl = productPageUrl(product);
     const path = productPath(product);
+    const wholesaleConfig = await getServerWholesaleConfig();
+    const baseDisplayPrice = product.isVariable && product.minPrice ? product.minPrice : product.price;
+    const tiers = getTiers(product, wholesaleConfig);
+    const tierOffers = tiers.map((tier) => {
+        const priced = getUnitPrice(product, tier.minQty, wholesaleConfig, {
+            variantPrice: baseDisplayPrice,
+        });
+        return {
+            "@type": "Offer",
+            name: `${tier.label} (${tier.minQty}${tier.maxQty ? `–${tier.maxQty}` : "+"} units)`,
+            url: `${SITE_URL}${path}`,
+            priceCurrency: "USD",
+            price: priced.unitPrice.toFixed(2),
+            priceValidUntil: "2026-12-31",
+            availability:
+                product.stockStatus === "Out of Stock"
+                    ? "https://schema.org/OutOfStock"
+                    : "https://schema.org/InStock",
+            itemCondition: "https://schema.org/NewCondition",
+            eligibleQuantity: {
+                "@type": "QuantitativeValue",
+                minValue: tier.minQty,
+                ...(tier.maxQty ? { maxValue: tier.maxQty } : {}),
+            },
+            seller: {
+                "@type": "Organization",
+                name: "BioLongevity Labs",
+            },
+        };
+    });
+
+    const lowestTierPrice =
+        tierOffers.length > 0
+            ? Math.min(...tierOffers.map((o) => Number(o.price)))
+            : baseDisplayPrice;
+    const highestTierPrice =
+        tierOffers.length > 0
+            ? Math.max(...tierOffers.map((o) => Number(o.price)))
+            : baseDisplayPrice;
+
+    const productOffersSchema =
+        tierOffers.length > 1
+            ? {
+                  "@type": "AggregateOffer",
+                  url: `${SITE_URL}${path}`,
+                  priceCurrency: "USD",
+                  lowPrice: lowestTierPrice.toFixed(2),
+                  highPrice: highestTierPrice.toFixed(2),
+                  offerCount: tierOffers.length,
+                  offers: tierOffers,
+              }
+            : {
+                  "@type": "Offer",
+                  url: `${SITE_URL}${path}`,
+                  priceCurrency: "USD",
+                  price: fromCents(Math.round(baseDisplayPrice * 100)).toFixed(2),
+                  priceValidUntil: "2026-12-31",
+                  availability:
+                      product.stockStatus === "Out of Stock"
+                          ? "https://schema.org/OutOfStock"
+                          : "https://schema.org/InStock",
+                  itemCondition: "https://schema.org/NewCondition",
+                  seller: {
+                      "@type": "Organization",
+                      name: "BioLongevity Labs",
+                  },
+              };
 
     return (
         <>
@@ -129,19 +198,7 @@ export default async function ProductDetailsPage({ params }: Props) {
                             name: "BioLongevity Labs",
                         },
                         category: product.category,
-                        offers: {
-                            "@type": "Offer",
-                            url: `${SITE_URL}${path}`,
-                            priceCurrency: "USD",
-                            price: product.isVariable && product.minPrice ? product.minPrice : product.price,
-                            priceValidUntil: "2026-12-31",
-                            availability: "https://schema.org/InStock",
-                            itemCondition: "https://schema.org/NewCondition",
-                            seller: {
-                                "@type": "Organization",
-                                name: "BioLongevity Labs",
-                            },
-                        },
+                        offers: productOffersSchema,
                     }),
                 }}
             />
