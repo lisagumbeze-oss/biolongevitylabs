@@ -1,0 +1,40 @@
+name: Auto Blog Weekly Planner
+
+on:
+  schedule:
+    # Runs every Sunday at 06:00 UTC (01:00 EST / 02:00 EDT)
+    - cron: "0 6 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run 12-week planner & keyword diff
+        run: npm run blog:plan
+
+      - name: Commit updated queue and content calendar
+        run: |
+          git config user.name "BioLongevity Auto-Blog Bot"
+          git config user.email "auto-blog-bot@users.noreply.github.com"
+          git add seo/topic-queue.json seo/content-calendar.json seo/keyword-changes.log seo/run-state.json CONTENT_CALENDAR.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(blog): refresh 12-week content calendar"
+            git push
+          else
+            echo "No calendar changes to commit."
+          fi

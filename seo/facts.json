@@ -1,0 +1,55 @@
+{
+  "brand": {
+    "name": "BioLongevity Labs",
+    "legalEntity": "F2 Nutrition, LLC dba BioLongevity Labs",
+    "canonicalUrl": "https://www.biolongevitylabss.com",
+    "supportEmail": "support@biolongevitylabss.com",
+    "country": "United States",
+    "manufacturing": "Formulated and produced in the United States under GMP-aligned laboratory standards with third-party analytical verification."
+  },
+  "compliance": {
+    "classification": "Research Use Only (RUO)",
+    "statement": "All products supplied by BioLongevity Labs are strictly for in vitro laboratory research and analytical study only. Products are not intended for human or veterinary administration, diagnosis, treatment, cure, or prevention of any disease.",
+    "fdaDisclaimer": "Statements on the BioLongevity Labs website have not been evaluated by the Food and Drug Administration (FDA)."
+  },
+  "qualityStandards": {
+    "purityTarget": "Exceeding 99% purity verified by third-party laboratories",
+    "analyticalMethods": ["High-Performance Liquid Chromatography (HPLC)", "Mass Spectrometry (MS)"],
+    "documentation": "Batch-specific Certificates of Analysis (COAs) published for laboratory verification."
+  },
+  "catalog": {
+    "totalSkus": 78,
+    "categories": [
+      "Bioregulator Capsules",
+      "Peptide Capsules",
+      "Bioregulator Vials",
+      "Flagship Products",
+      "Bioregulator Creams",
+      "SARMS"
+    ],
+    "keyProductNotes": [
+      "BPC-157 is supplied inside Regeno Blend (BPC-157, TB-500, Cartalax) 30mg rather than as a standalone 10mg vial.",
+      "Bioregulator vials and capsules include Khavinson-class compounds such as Epitalon, Thymulin, Bronchogen, Cartalax, Vesugen, Testagen, Vilon, Endoluten, Zhenoluten (A-15), BioThyroid (A-2), and BioThymus (A-6).",
+      "Flagship compounds include Follistatin (FLGR242), Klotho (alphaKlothoLR), Lepto3GR, and SlimAssist."
+    ]
+  },
+  "commerceAndWholesale": {
+    "freeShippingThresholdUsd": 400,
+    "wholesalePolicy": "Public bulk and wholesale volume pricing tiers start at 10+ units with no account approval gate at /wholesale.",
+    "promoCodesPolicy": "No public coupon or promo codes are listed; volume savings are applied transparently through bulk tier pricing.",
+    "keyRoutes": {
+      "home": "/",
+      "shop": "/shop",
+      "bioregulators": "/shop/bioregulators",
+      "wholesale": "/wholesale",
+      "research": "/research",
+      "peptideGuide": "/peptide-guide",
+      "protocolFinder": "/protocol-finder",
+      "peptideCalculator": "/resources/peptide-calculator",
+      "faq": "/support/faq",
+      "about": "/about",
+      "support": "/support",
+      "editorialStandards": "/research/editorial-standards"
+    }
+  }
+}

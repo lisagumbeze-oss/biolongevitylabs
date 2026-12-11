@@ -16,7 +16,8 @@ import {
     Users,
     Image as ImageIcon,
     MessageSquare,
-    Building2
+    Building2,
+    Sparkles
 } from 'lucide-react';
 
 type AdminSidebarProps = {
@@ -51,6 +52,7 @@ const AdminSidebar = ({ mobileOpen = false, onCloseMobile }: AdminSidebarProps) 
             group: 'Content Management',
             items: [
                 { name: 'Blog', href: '/admin/blog', icon: FileText },
+                { name: 'Auto Blog Engine', href: '/admin/blog/automation', icon: Sparkles },
                 { name: 'Media Library', href: '/admin/media', icon: ImageIcon },
             ]
         },

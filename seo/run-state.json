@@ -1,0 +1,15 @@
+{
+  "keywordsHash": "fb6a823131ed2c01f31963725e014c22f12568d366a0d030107696721f42707d",
+  "lastPlannerRunAt": "2026-12-11T17:02:42.666Z",
+  "lastPublishRunAt": null,
+  "lastPublishedSlug": null,
+  "monthlySpendUsd": 0,
+  "monthlySpendMonth": "2026-12",
+  "weeklyUsage": {
+    "weekKey": "2026-W50",
+    "tokens": 0,
+    "images": 0,
+    "apiCalls": 0
+  },
+  "lastRunErrors": []
+}

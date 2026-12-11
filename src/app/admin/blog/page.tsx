@@ -14,7 +14,8 @@ import {
     ArrowUpRight,
     Loader2,
     FileText,
-    Filter
+    Filter,
+    Sparkles
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 
@@ -80,13 +81,22 @@ export default function BlogAdminPage() {
                     <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Research CMS</h1>
                     <p className="text-slate-500 dark:text-slate-400 mt-2">Manage scientific articles, protocols, and laboratory updates.</p>
                 </div>
-                <Link 
-                    href="/admin/blog/new"
-                    className="flex items-center gap-2 px-6 py-3 bg-primary text-white font-black rounded-xl hover:scale-105 transition-all shadow-lg shadow-primary/20 active:scale-95"
-                >
-                    <Plus className="w-5 h-5" />
-                    Publish New Article
-                </Link>
+                <div className="flex flex-wrap items-center gap-3">
+                    <Link
+                        href="/admin/blog/automation"
+                        className="flex items-center gap-2 px-5 py-3 bg-slate-900 dark:bg-slate-800 text-white font-bold rounded-xl hover:bg-slate-800 transition-all shadow-sm"
+                    >
+                        <Sparkles className="w-4 h-4 text-primary" />
+                        Auto Blog Calendar
+                    </Link>
+                    <Link 
+                        href="/admin/blog/new"
+                        className="flex items-center gap-2 px-6 py-3 bg-primary text-white font-black rounded-xl hover:scale-105 transition-all shadow-lg shadow-primary/20 active:scale-95"
+                    >
+                        <Plus className="w-5 h-5" />
+                        Publish New Article
+                    </Link>
+                </div>
             </div>
 
             {/* Filters & Search */}
@@ -198,7 +208,7 @@ export default function BlogAdminPage() {
                             <FileText className="w-10 h-10 text-slate-300" />
                         </div>
                         <h3 className="text-xl font-black text-slate-900 dark:text-white">No scientific findings yet</h3>
-                        <p className="text-slate-500 mt-2 max-w-sm">Start building your laboratory's knowledge base by publishing your first research article.</p>
+                        <p className="text-slate-500 mt-2 max-w-sm">Start building your laboratory&apos;s knowledge base by publishing your first research article.</p>
                         <Link 
                             href="/admin/blog/new"
                             className="mt-8 flex items-center gap-2 px-6 py-3 bg-primary text-white font-black rounded-xl hover:scale-105 transition-all shadow-lg shadow-primary/20"

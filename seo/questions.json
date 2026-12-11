@@ -1,0 +1,47 @@
+{
+  "updatedAt": "2026-12-11T00:00:00.000Z",
+  "questions": [
+    {
+      "question": "How do laboratories verify peptide purity on a Certificate of Analysis (COA)?",
+      "intent": "informational",
+      "target": "/about",
+      "keywords": ["hplc mass spectrometry peptide coa", "usa synthesized research peptides"]
+    },
+    {
+      "question": "What is the minimum order quantity for BioLongevity Labs wholesale pricing?",
+      "intent": "commercial",
+      "target": "/wholesale",
+      "keywords": ["bulk research peptides wholesale"]
+    },
+    {
+      "question": "How do bioregulator peptides differ from longer-chain synthetic peptides in laboratory assays?",
+      "intent": "informational",
+      "target": "/shop/bioregulators",
+      "keywords": ["bioregulator peptides guide", "vesugen bronchogen cartalax comparison"]
+    },
+    {
+      "question": "How should lyophilized research peptides be stored prior to analytical dilution?",
+      "intent": "informational",
+      "target": "/resources/peptide-calculator",
+      "keywords": ["lyophilized peptide storage stability", "peptide reconstitution molarity calculator"]
+    },
+    {
+      "question": "Where is BPC-157 located in the BioLongevity Labs catalog?",
+      "intent": "commercial",
+      "target": "/shop",
+      "keywords": ["regeno blend bpc 157 tb 500 cartalax"]
+    },
+    {
+      "question": "What does Research Use Only (RUO) compliance require for laboratory procurement?",
+      "intent": "commercial",
+      "target": "/support/faq",
+      "keywords": ["ruo compliance laboratory peptide sourcing"]
+    },
+    {
+      "question": "When should a research team choose lyophilized vials versus capsule formulations for analytical models?",
+      "intent": "commercial",
+      "target": "/shop",
+      "keywords": ["peptide capsules vs lyophilized vials"]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "enabled": false,
+  "postsPerWeek": 3,
+  "publishDays": ["Monday", "Wednesday", "Friday"],
+  "publishTime": "09:00",
+  "timezone": "America/New_York",
+  "generateLeadDays": 2,
+  "requireApproval": false,
+  "minWords": 1200,
+  "maxWords": 2000,
+  "languages": ["en"],
+  "defaultLanguage": "en",
+  "author": {
+    "name": "BioLongevity Labs Editorial Team",
+    "role": "Research Documentation & Quality Standards",
+    "url": "/research/editorial-standards"
+  },
+  "reviewer": null,
+  "aiAssistedDisclosure": true,
+  "llmProvider": "openai",
+  "llmModel": "gpt-4.1-mini",
+  "imageProvider": "openai",
+  "imageModel": "gpt-image-1",
+  "searchProvider": "tavily",
+  "maxPostsPerRun": 1,
+  "refreshAfterMonths": 9,
+  "similarityThreshold": 0.45,
+  "maxRegenerationAttempts": 2,
+  "weeklyMix": ["commercial", "informational", "comparison"],
+  "caps": {
+    "weeklyTokens": 150000,
+    "weeklyImages": 12,
+    "weeklyApiCalls": 60,
+    "monthlyUsdBudget": 35
+  },
+  "notifications": {
+    "email": "",
+    "webhookUrl": ""
+  },
+  "excludedLinkPrefixes": ["/admin", "/api", "/cart", "/checkout", "/order-confirmation", "/payment", "/emails-preview", "/access-denied"]
+}

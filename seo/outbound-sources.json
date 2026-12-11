@@ -1,0 +1,74 @@
+{
+  "updatedAt": "2026-12-11T00:00:00.000Z",
+  "policy": {
+    "requireHttps": true,
+    "minOutboundPerPost": 2,
+    "maxOutboundPerPost": 3,
+    "excludeCompetitors": true
+  },
+  "approvedDomains": [
+    {
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "name": "PubMed (NCBI)",
+      "topic": "Peer-reviewed biomedical and peptide literature"
+    },
+    {
+      "domain": "pubchem.ncbi.nlm.nih.gov",
+      "name": "PubChem (NCBI)",
+      "topic": "Chemical structures, molecular formulas, and compound identifiers"
+    },
+    {
+      "domain": "www.ncbi.nlm.nih.gov",
+      "name": "NCBI Bookshelf & PMC",
+      "topic": "Biochemistry, amino acid chemistry, and open-access research"
+    },
+    {
+      "domain": "www.nist.gov",
+      "name": "National Institute of Standards and Technology",
+      "topic": "Analytical reference standards, mass spectrometry, and chromatography"
+    },
+    {
+      "domain": "www.usp.org",
+      "name": "United States Pharmacopeia",
+      "topic": "Analytical quality and purity testing monographs"
+    },
+    {
+      "domain": "www.fda.gov",
+      "name": "U.S. Food and Drug Administration",
+      "topic": "Research Use Only (RUO) regulatory definitions and laboratory compliance"
+    },
+    {
+      "domain": "pubs.acs.org",
+      "name": "ACS Publications",
+      "topic": "Peptide synthesis, analytical chemistry, and spectroscopy"
+    },
+    {
+      "domain": "www.nature.com",
+      "name": "Nature Portfolio",
+      "topic": "Cell biology, structural biology, and molecular research"
+    },
+    {
+      "domain": "www.sciencedirect.com",
+      "name": "ScienceDirect",
+      "topic": "Peer-reviewed analytical and peptide biochemistry journals"
+    }
+  ],
+  "seedUrls": [
+    {
+      "title": "PubMed Biomedical Literature Database (NCBI)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/"
+    },
+    {
+      "title": "PubChem Open Chemistry Database (NCBI)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/"
+    },
+    {
+      "title": "NIST Chemistry WebBook & Analytical Reference Data",
+      "url": "https://webbook.nist.gov/chemistry/"
+    },
+    {
+      "title": "FDA Guidance on In Vitro Diagnostic and Research Use Only Products",
+      "url": "https://www.fda.gov/"
+    }
+  ]
+}

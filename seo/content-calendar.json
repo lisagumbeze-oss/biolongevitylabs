@@ -1,0 +1,1253 @@
+{
+  "updatedAt": "2026-12-11T17:02:42.666Z",
+  "timezone": "America/New_York",
+  "cadence": "3 posts/week",
+  "totalPlannedWeeks": 12,
+  "plannedCount": 36,
+  "needsRefresh": [
+    {
+      "slug": "peptide-industry-report-2026",
+      "title": "2026 Peptide Industry Report: Market Trends and Top Vendors Revealed",
+      "lastUpdated": "2026-02-15",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "polar-vs-nonpolar-amino-acids",
+      "title": "Polar vs Nonpolar Amino Acids: Classification, Structure, and Research Relevance",
+      "lastUpdated": "2026-01-20",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "thymulin-peptide",
+      "title": "What is Thymulin? An Emerging Immunoregulatory Nonapeptide",
+      "lastUpdated": "2025-12-05",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "tb-500-for-hair-growth-research",
+      "title": "TB-500 and Hair Growth Research: Mechanisms, Pathways, and In Vitro Applications",
+      "lastUpdated": "2025-11-10",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "peptides-for-ocular-retinal-research",
+      "title": "Peptides for Ocular and Retinal Research",
+      "lastUpdated": "2026-02-23T08:27:23",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "selank-vs-semax-comparison",
+      "title": "Selank vs Semax: Anxiolytic and Cognitive Research Compared",
+      "lastUpdated": "2026-02-20T12:23:49",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "reconstitution-solution-vs-bacteriostatic-water",
+      "title": "Reconstitution Solution vs Bacteriostatic Water for Peptides",
+      "lastUpdated": "2026-02-04T13:07:03",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "how-to-read-peptide-coa-quality",
+      "title": "How to Read Peptide COAs and Verify Supplier Quality",
+      "lastUpdated": "2026-02-02T13:50:27",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "bpc-157-vs-kpv",
+      "title": "BPC-157 vs KPV: Comparing Peptide Mechanisms in Gastrointestinal Healing Research",
+      "lastUpdated": "2026-01-28T08:00:00",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "thyroid-bioregulators",
+      "title": "Thyroid Peptide Bioregulators: Research Mechanisms and Applications",
+      "lastUpdated": "2026-01-26T08:00:00",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "proxofim-peptide",
+      "title": "Proxofim Peptide (FOXO4-DRI): Cellular Aging and Senescence Research",
+      "lastUpdated": "2026-01-21T11:43:06",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "tesamorelin-peptide",
+      "title": "Tesamorelin Peptide: Growth Hormone Mechanisms and Research Applications",
+      "lastUpdated": "2026-01-20T11:24:39",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "what-are-peptide-bioregulators",
+      "title": "What Are Peptide Bioregulators? A Simple Guide for Researchers",
+      "lastUpdated": "2026-01-14T15:45:45",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "chitomur-bladder-peptide",
+      "title": "Chitomur Bladder Peptide Bioregulator: Research and Mechanisms",
+      "lastUpdated": "2026-01-12T09:32:36",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "cjc-1295-without-dac-vs-with-dac",
+      "title": "What is CJC-1295 Without DAC vs With DAC?",
+      "lastUpdated": "2026-01-08T17:28:17",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "kpv-peptide",
+      "title": "KPV Peptide: Cellular Mechanisms and Anti-Inflammatory Research",
+      "lastUpdated": "2025-12-19T11:18:35",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "bioregulators-vs-peptides",
+      "title": "Bioregulators vs Peptides: What's the Difference?",
+      "lastUpdated": "2025-12-17T11:22:18",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "bonomarlot-peptide-bioregulator",
+      "title": "What Is Bonomarlot? Research Guide to Bone Marrow Peptide Bioregulators",
+      "lastUpdated": "2025-12-17T08:00:00",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "chelohart-peptide-bioregulator",
+      "title": "Chelohart Peptide Bioregulator: Research Guide to Cardiac Mechanisms",
+      "lastUpdated": "2025-12-16T08:21:27",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "endoluten-pineal-peptides",
+      "title": "Endoluten Guide: Pineal Peptides and Bioregulator Research",
+      "lastUpdated": "2025-12-15T09:31:06",
+      "status": "needs-refresh"
+    },
+    {
+      "slug": "cerluten-peptide-bioregulator",
+      "title": "Complete Guide to Cerluten CNS Peptide Bioregulator",
+      "lastUpdated": "2025-12-14T11:30:13",
+      "status": "needs-refresh"
+    }
+  ],
+  "entries": [
+    {
+      "id": "topic_a49622755e",
+      "week": 1,
+      "date": "2026-12-11",
+      "publishAt": "2026-12-11T09:00:00",
+      "topic": "Bulk Research Peptides Wholesale: Lab Sourcing & Procurement Guide",
+      "slug": "bulk-research-peptides-wholesale-buying-guide",
+      "primaryKeyword": "bulk research peptides wholesale",
+      "contentType": "buying-guide",
+      "intent": "commercial",
+      "targetPage": "/wholesale",
+      "status": "planned",
+      "url": "/research/bulk-research-peptides-wholesale-buying-guide",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_fb7325682c",
+      "week": 1,
+      "date": "2026-12-14",
+      "publishAt": "2026-12-14T09:00:00",
+      "topic": "How to Evaluate Bioregulator Peptides Guide in Laboratory Studies",
+      "slug": "bioregulator-peptides-guide-how-to",
+      "primaryKeyword": "bioregulator peptides guide",
+      "contentType": "how-to",
+      "intent": "informational",
+      "targetPage": "/shop/bioregulators",
+      "status": "planned",
+      "url": "/research/bioregulator-peptides-guide-how-to",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_48e450b9fb",
+      "week": 1,
+      "date": "2026-12-16",
+      "publishAt": "2026-12-16T09:00:00",
+      "topic": "HPLC Mass Spectrometry Peptide COA Comparison: Standards, Purity & Formats",
+      "slug": "hplc-mass-spectrometry-peptide-coa-comparison",
+      "primaryKeyword": "hplc mass spectrometry peptide coa",
+      "contentType": "comparison",
+      "intent": "informational",
+      "targetPage": "/about",
+      "status": "planned",
+      "url": "/research/hplc-mass-spectrometry-peptide-coa-comparison",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_bf892c088e",
+      "week": 2,
+      "date": "2026-12-18",
+      "publishAt": "2026-12-18T09:00:00",
+      "topic": "How to Evaluate Bulk Research Peptides Wholesale in Laboratory Studies",
+      "slug": "bulk-research-peptides-wholesale-how-to",
+      "primaryKeyword": "bulk research peptides wholesale",
+      "contentType": "how-to",
+      "intent": "commercial",
+      "targetPage": "/wholesale",
+      "status": "planned",
+      "url": "/research/bulk-research-peptides-wholesale-how-to",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_2872e5b6d5",
+      "week": 2,
+      "date": "2026-12-21",
+      "publishAt": "2026-12-21T09:00:00",
+      "topic": "Bioregulator Peptides Guide: Key Research Questions & Verified Facts",
+      "slug": "bioregulator-peptides-guide-faq-myths",
+      "primaryKeyword": "bioregulator peptides guide",
+      "contentType": "faq-myths",
+      "intent": "informational",
+      "targetPage": "/shop/bioregulators",
+      "status": "planned",
+      "url": "/research/bioregulator-peptides-guide-faq-myths",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_6daf718323",
+      "week": 2,
+      "date": "2026-12-23",
+      "publishAt": "2026-12-23T09:00:00",
+      "topic": "Lyophilized Peptide Storage Stability Comparison: Standards, Purity & Formats",
+      "slug": "lyophilized-peptide-storage-stability-comparison",
+      "primaryKeyword": "lyophilized peptide storage stability",
+      "contentType": "comparison",
+      "intent": "informational",
+      "targetPage": "/resources/peptide-calculator",
+      "status": "planned",
+      "url": "/research/lyophilized-peptide-storage-stability-comparison",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_31c2a6333d",
+      "week": 3,
+      "date": "2026-12-25",
+      "publishAt": "2026-12-25T09:00:00",
+      "topic": "Bulk Research Peptides Wholesale: Key Research Questions & Verified Facts",
+      "slug": "bulk-research-peptides-wholesale-faq-myths",
+      "primaryKeyword": "bulk research peptides wholesale",
+      "contentType": "faq-myths",
+      "intent": "commercial",
+      "targetPage": "/wholesale",
+      "status": "planned",
+      "url": "/research/bulk-research-peptides-wholesale-faq-myths",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_86975f45bf",
+      "week": 3,
+      "date": "2026-12-28",
+      "publishAt": "2026-12-28T09:00:00",
+      "topic": "Understanding Bioregulator Peptides Guide: Analytical Principles",
+      "slug": "bioregulator-peptides-guide-explainer",
+      "primaryKeyword": "bioregulator peptides guide",
+      "contentType": "explainer",
+      "intent": "informational",
+      "targetPage": "/shop/bioregulators",
+      "status": "planned",
+      "url": "/research/bioregulator-peptides-guide-explainer",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_5095ba0ff9",
+      "week": 3,
+      "date": "2026-12-30",
+      "publishAt": "2026-12-30T09:00:00",
+      "topic": "USA Synthesized Research Peptides Comparison: Standards, Purity & Formats",
+      "slug": "usa-synthesized-research-peptides-comparison",
+      "primaryKeyword": "usa synthesized research peptides",
+      "contentType": "comparison",
+      "intent": "transactional",
+      "targetPage": "/shop",
+      "status": "planned",
+      "url": "/research/usa-synthesized-research-peptides-comparison",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_3108320d63",
+      "week": 4,
+      "date": "2027-01-01",
+      "publishAt": "2027-01-01T09:00:00",
+      "topic": "Bulk Research Peptides Wholesale: Catalog Specifications & Volume Tiers",
+      "slug": "bulk-research-peptides-wholesale-category-spotlight",
+      "primaryKeyword": "bulk research peptides wholesale",
+      "contentType": "spotlight",
+      "intent": "commercial",
+      "targetPage": "/wholesale",
+      "status": "planned",
+      "url": "/research/bulk-research-peptides-wholesale-category-spotlight",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_9218efdf99",
+      "week": 4,
+      "date": "2027-01-04",
+      "publishAt": "2027-01-04T09:00:00",
+      "topic": "How to Evaluate HPLC Mass Spectrometry Peptide COA in Laboratory Studies",
+      "slug": "hplc-mass-spectrometry-peptide-coa-how-to",
+      "primaryKeyword": "hplc mass spectrometry peptide coa",
+      "contentType": "how-to",
+      "intent": "informational",
+      "targetPage": "/about",
+      "status": "planned",
+      "url": "/research/hplc-mass-spectrometry-peptide-coa-how-to",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_aa104816b6",
+      "week": 4,
+      "date": "2027-01-06",
+      "publishAt": "2027-01-06T09:00:00",
+      "topic": "Bioregulator Peptides Guide Comparison: Standards, Purity & Formats",
+      "slug": "bioregulator-peptides-guide-comparison",
+      "primaryKeyword": "bioregulator peptides guide",
+      "contentType": "comparison",
+      "intent": "informational",
+      "targetPage": "/shop/bioregulators",
+      "status": "planned",
+      "url": "/research/bioregulator-peptides-guide-comparison",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_a427077d32",
+      "week": 5,
+      "date": "2027-01-08",
+      "publishAt": "2027-01-08T09:00:00",
+      "topic": "Understanding Bulk Research Peptides Wholesale: Analytical Principles",
+      "slug": "bulk-research-peptides-wholesale-explainer",
+      "primaryKeyword": "bulk research peptides wholesale",
+      "contentType": "explainer",
+      "intent": "commercial",
+      "targetPage": "/wholesale",
+      "status": "planned",
+      "url": "/research/bulk-research-peptides-wholesale-explainer",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_c5632ac7e8",
+      "week": 5,
+      "date": "2027-01-11",
+      "publishAt": "2027-01-11T09:00:00",
+      "topic": "HPLC Mass Spectrometry Peptide COA: Key Research Questions & Verified Facts",
+      "slug": "hplc-mass-spectrometry-peptide-coa-faq-myths",
+      "primaryKeyword": "hplc mass spectrometry peptide coa",
+      "contentType": "faq-myths",
+      "intent": "informational",
+      "targetPage": "/about",
+      "status": "planned",
+      "url": "/research/hplc-mass-spectrometry-peptide-coa-faq-myths",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_806095a8fa",
+      "week": 5,
+      "date": "2027-01-13",
+      "publishAt": "2027-01-13T09:00:00",
+      "topic": "Regeno Blend BPC 157 TB 500 Cartalax Comparison: Standards, Purity & Formats",
+      "slug": "regeno-blend-bpc-157-tb-500-cartalax-comparison",
+      "primaryKeyword": "regeno blend bpc 157 tb 500 cartalax",
+      "contentType": "comparison",
+      "intent": "commercial",
+      "targetPage": "/shop",
+      "status": "planned",
+      "url": "/research/regeno-blend-bpc-157-tb-500-cartalax-comparison",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_69c1f1b5d4",
+      "week": 6,
+      "date": "2027-01-15",
+      "publishAt": "2027-01-15T09:00:00",
+      "topic": "Bioregulator Peptides Guide: Lab Sourcing & Procurement Guide",
+      "slug": "bioregulator-peptides-guide-buying-guide",
+      "primaryKeyword": "bioregulator peptides guide",
+      "contentType": "buying-guide",
+      "intent": "informational",
+      "targetPage": "/shop/bioregulators",
+      "status": "planned",
+      "url": "/research/bioregulator-peptides-guide-buying-guide",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_907f2b3d1d",
+      "week": 6,
+      "date": "2027-01-18",
+      "publishAt": "2027-01-18T09:00:00",
+      "topic": "Understanding HPLC Mass Spectrometry Peptide COA: Analytical Principles",
+      "slug": "hplc-mass-spectrometry-peptide-coa-explainer",
+      "primaryKeyword": "hplc mass spectrometry peptide coa",
+      "contentType": "explainer",
+      "intent": "informational",
+      "targetPage": "/about",
+      "status": "planned",
+      "url": "/research/hplc-mass-spectrometry-peptide-coa-explainer",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_e96fbb5731",
+      "week": 6,
+      "date": "2027-01-20",
+      "publishAt": "2027-01-20T09:00:00",
+      "topic": "Bulk Research Peptides Wholesale Comparison: Standards, Purity & Formats",
+      "slug": "bulk-research-peptides-wholesale-comparison",
+      "primaryKeyword": "bulk research peptides wholesale",
+      "contentType": "comparison",
+      "intent": "commercial",
+      "targetPage": "/wholesale",
+      "status": "planned",
+      "url": "/research/bulk-research-peptides-wholesale-comparison",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_9cb61690b0",
+      "week": 7,
+      "date": "2027-01-22",
+      "publishAt": "2027-01-22T09:00:00",
+      "topic": "Bioregulator Peptides Guide: Catalog Specifications & Volume Tiers",
+      "slug": "bioregulator-peptides-guide-category-spotlight",
+      "primaryKeyword": "bioregulator peptides guide",
+      "contentType": "spotlight",
+      "intent": "informational",
+      "targetPage": "/shop/bioregulators",
+      "status": "planned",
+      "url": "/research/bioregulator-peptides-guide-category-spotlight",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_205f53cadc",
+      "week": 7,
+      "date": "2027-01-25",
+      "publishAt": "2027-01-25T09:00:00",
+      "topic": "How to Evaluate Lyophilized Peptide Storage Stability in Laboratory Studies",
+      "slug": "lyophilized-peptide-storage-stability-how-to",
+      "primaryKeyword": "lyophilized peptide storage stability",
+      "contentType": "how-to",
+      "intent": "informational",
+      "targetPage": "/resources/peptide-calculator",
+      "status": "planned",
+      "url": "/research/lyophilized-peptide-storage-stability-how-to",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_854f1ef317",
+      "week": 7,
+      "date": "2027-01-27",
+      "publishAt": "2027-01-27T09:00:00",
+      "topic": "Epitalon Pineal Bioregulator Research Comparison: Standards, Purity & Formats",
+      "slug": "epitalon-pineal-bioregulator-research-comparison",
+      "primaryKeyword": "epitalon pineal bioregulator research",
+      "contentType": "comparison",
+      "intent": "informational",
+      "targetPage": "/shop/bioregulators",
+      "status": "planned",
+      "url": "/research/epitalon-pineal-bioregulator-research-comparison",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_876c1a0845",
+      "week": 8,
+      "date": "2027-01-29",
+      "publishAt": "2027-01-29T09:00:00",
+      "topic": "HPLC Mass Spectrometry Peptide COA: Lab Sourcing & Procurement Guide",
+      "slug": "hplc-mass-spectrometry-peptide-coa-buying-guide",
+      "primaryKeyword": "hplc mass spectrometry peptide coa",
+      "contentType": "buying-guide",
+      "intent": "informational",
+      "targetPage": "/about",
+      "status": "planned",
+      "url": "/research/hplc-mass-spectrometry-peptide-coa-buying-guide",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_7d2252957a",
+      "week": 8,
+      "date": "2027-02-01",
+      "publishAt": "2027-02-01T09:00:00",
+      "topic": "Lyophilized Peptide Storage Stability: Key Research Questions & Verified Facts",
+      "slug": "lyophilized-peptide-storage-stability-faq-myths",
+      "primaryKeyword": "lyophilized peptide storage stability",
+      "contentType": "faq-myths",
+      "intent": "informational",
+      "targetPage": "/resources/peptide-calculator",
+      "status": "planned",
+      "url": "/research/lyophilized-peptide-storage-stability-faq-myths",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_df2fd5e1cb",
+      "week": 8,
+      "date": "2027-02-03",
+      "publishAt": "2027-02-03T09:00:00",
+      "topic": "Follistatin Flgr242 Research Peptide Comparison: Standards, Purity & Formats",
+      "slug": "follistatin-flgr242-research-peptide-comparison",
+      "primaryKeyword": "follistatin flgr242 research peptide",
+      "contentType": "comparison",
+      "intent": "commercial",
+      "targetPage": "/shop",
+      "status": "planned",
+      "url": "/research/follistatin-flgr242-research-peptide-comparison",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_fc6bfe93ed",
+      "week": 9,
+      "date": "2027-02-05",
+      "publishAt": "2027-02-05T09:00:00",
+      "topic": "HPLC Mass Spectrometry Peptide COA: Catalog Specifications & Volume Tiers",
+      "slug": "hplc-mass-spectrometry-peptide-coa-category-spotlight",
+      "primaryKeyword": "hplc mass spectrometry peptide coa",
+      "contentType": "spotlight",
+      "intent": "informational",
+      "targetPage": "/about",
+      "status": "planned",
+      "url": "/research/hplc-mass-spectrometry-peptide-coa-category-spotlight",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_38d83cf6ea",
+      "week": 9,
+      "date": "2027-02-08",
+      "publishAt": "2027-02-08T09:00:00",
+      "topic": "Understanding Lyophilized Peptide Storage Stability: Analytical Principles",
+      "slug": "lyophilized-peptide-storage-stability-explainer",
+      "primaryKeyword": "lyophilized peptide storage stability",
+      "contentType": "explainer",
+      "intent": "informational",
+      "targetPage": "/resources/peptide-calculator",
+      "status": "planned",
+      "url": "/research/lyophilized-peptide-storage-stability-explainer",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_a8c4c62703",
+      "week": 9,
+      "date": "2027-02-10",
+      "publishAt": "2027-02-10T09:00:00",
+      "topic": "Klotho Alphaklotholr Longevity Research Comparison: Standards, Purity & Formats",
+      "slug": "klotho-alphaklotholr-longevity-research-comparison",
+      "primaryKeyword": "klotho alphaklotholr longevity research",
+      "contentType": "comparison",
+      "intent": "informational",
+      "targetPage": "/protocol-finder",
+      "status": "planned",
+      "url": "/research/klotho-alphaklotholr-longevity-research-comparison",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_3714cd753a",
+      "week": 10,
+      "date": "2027-02-12",
+      "publishAt": "2027-02-12T09:00:00",
+      "topic": "Lyophilized Peptide Storage Stability: Lab Sourcing & Procurement Guide",
+      "slug": "lyophilized-peptide-storage-stability-buying-guide",
+      "primaryKeyword": "lyophilized peptide storage stability",
+      "contentType": "buying-guide",
+      "intent": "informational",
+      "targetPage": "/resources/peptide-calculator",
+      "status": "planned",
+      "url": "/research/lyophilized-peptide-storage-stability-buying-guide",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_1aa42a7f75",
+      "week": 10,
+      "date": "2027-02-15",
+      "publishAt": "2027-02-15T09:00:00",
+      "topic": "How to Evaluate Epitalon Pineal Bioregulator Research in Laboratory Studies",
+      "slug": "epitalon-pineal-bioregulator-research-how-to",
+      "primaryKeyword": "epitalon pineal bioregulator research",
+      "contentType": "how-to",
+      "intent": "informational",
+      "targetPage": "/shop/bioregulators",
+      "status": "planned",
+      "url": "/research/epitalon-pineal-bioregulator-research-how-to",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_ec7f88f84d",
+      "week": 10,
+      "date": "2027-02-17",
+      "publishAt": "2027-02-17T09:00:00",
+      "topic": "Thymus Bioregulators Thymulin vs Vladonix Comparison: Standards, Purity & Formats",
+      "slug": "thymus-bioregulators-thymulin-vs-vladonix-comparison",
+      "primaryKeyword": "thymus bioregulators thymulin vs vladonix",
+      "contentType": "comparison",
+      "intent": "informational",
+      "targetPage": "/shop/bioregulators",
+      "status": "planned",
+      "url": "/research/thymus-bioregulators-thymulin-vs-vladonix-comparison",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_01d6a5b15c",
+      "week": 11,
+      "date": "2027-02-19",
+      "publishAt": "2027-02-19T09:00:00",
+      "topic": "Lyophilized Peptide Storage Stability: Catalog Specifications & Volume Tiers",
+      "slug": "lyophilized-peptide-storage-stability-category-spotlight",
+      "primaryKeyword": "lyophilized peptide storage stability",
+      "contentType": "spotlight",
+      "intent": "informational",
+      "targetPage": "/resources/peptide-calculator",
+      "status": "planned",
+      "url": "/research/lyophilized-peptide-storage-stability-category-spotlight",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_9318d86242",
+      "week": 11,
+      "date": "2027-02-22",
+      "publishAt": "2027-02-22T09:00:00",
+      "topic": "Epitalon Pineal Bioregulator Research: Key Research Questions & Verified Facts",
+      "slug": "epitalon-pineal-bioregulator-research-faq-myths",
+      "primaryKeyword": "epitalon pineal bioregulator research",
+      "contentType": "faq-myths",
+      "intent": "informational",
+      "targetPage": "/shop/bioregulators",
+      "status": "planned",
+      "url": "/research/epitalon-pineal-bioregulator-research-faq-myths",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_b56e39629b",
+      "week": 11,
+      "date": "2027-02-24",
+      "publishAt": "2027-02-24T09:00:00",
+      "topic": "Peptide Capsules vs Lyophilized Vials Comparison: Standards, Purity & Formats",
+      "slug": "peptide-capsules-vs-lyophilized-vials-comparison",
+      "primaryKeyword": "peptide capsules vs lyophilized vials",
+      "contentType": "comparison",
+      "intent": "commercial",
+      "targetPage": "/shop",
+      "status": "planned",
+      "url": "/research/peptide-capsules-vs-lyophilized-vials-comparison",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_7677214cb0",
+      "week": 12,
+      "date": "2027-02-26",
+      "publishAt": "2027-02-26T09:00:00",
+      "topic": "USA Synthesized Research Peptides: Lab Sourcing & Procurement Guide",
+      "slug": "usa-synthesized-research-peptides-buying-guide",
+      "primaryKeyword": "usa synthesized research peptides",
+      "contentType": "buying-guide",
+      "intent": "transactional",
+      "targetPage": "/shop",
+      "status": "planned",
+      "url": "/research/usa-synthesized-research-peptides-buying-guide",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_f0cb119a84",
+      "week": 12,
+      "date": "2027-03-01",
+      "publishAt": "2027-03-01T09:00:00",
+      "topic": "Understanding Epitalon Pineal Bioregulator Research: Analytical Principles",
+      "slug": "epitalon-pineal-bioregulator-research-explainer",
+      "primaryKeyword": "epitalon pineal bioregulator research",
+      "contentType": "explainer",
+      "intent": "informational",
+      "targetPage": "/shop/bioregulators",
+      "status": "planned",
+      "url": "/research/epitalon-pineal-bioregulator-research-explainer",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "topic_fb22f12d8b",
+      "week": 12,
+      "date": "2027-03-03",
+      "publishAt": "2027-03-03T09:00:00",
+      "topic": "Vesugen Bronchogen Cartalax Comparison Comparison: Standards, Purity & Formats",
+      "slug": "vesugen-bronchogen-cartalax-comparison-comparison",
+      "primaryKeyword": "vesugen bronchogen cartalax comparison",
+      "contentType": "comparison",
+      "intent": "informational",
+      "targetPage": "/shop/bioregulators",
+      "status": "planned",
+      "url": "/research/vesugen-bronchogen-cartalax-comparison-comparison",
+      "wordCount": null,
+      "gateResults": null,
+      "imageLinks": [],
+      "promotionChecklist": [
+        {
+          "channel": "Social (X / LinkedIn)",
+          "done": false
+        },
+        {
+          "channel": "Weekly Research Email",
+          "done": false
+        },
+        {
+          "channel": "Community / WhatsApp",
+          "done": false
+        }
+      ]
+    }
+  ]
+}

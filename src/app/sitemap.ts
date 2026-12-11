@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 import { products } from '@/data/products';
-import { researchPosts } from '@/data/researchPosts';
+import { getStaticAndLocalResearchPosts, slugifyCategory } from '@/lib/research-posts';
 import { SITE_URL } from '@/lib/seo';
 import { assignSlugsToProducts } from '@/lib/product-slug';
 
@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/shop`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
     { url: `${SITE_URL}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/research`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
+    { url: `${SITE_URL}/research/editorial-standards`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/peptide-guide`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.75 },
     { url: `${SITE_URL}/protocol-finder`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.65 },
     { url: `${SITE_URL}/resources/peptide-calculator`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
@@ -24,17 +25,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const productRoutes: MetadataRoute.Sitemap = assignSlugsToProducts(products).map((product) => ({
     url: `${SITE_URL}/product/${product.slug}`,
-    lastModified: new Date(), // Ideally this would be the product's last modified date
+    lastModified: new Date(),
     changeFrequency: 'daily',
     priority: 0.8,
   }));
 
-  const researchRoutes: MetadataRoute.Sitemap = researchPosts.map((post) => ({
+  const allPosts = getStaticAndLocalResearchPosts();
+  const researchRoutes: MetadataRoute.Sitemap = allPosts.map((post) => ({
     url: `${SITE_URL}/research/${post.slug}`,
-    lastModified: new Date(post.date),
+    lastModified: new Date(post.dateModified || post.date),
     changeFrequency: 'monthly',
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...productRoutes, ...researchRoutes];
+  // Only include category pages with >= 3 posts (matches indexability threshold)
+  const categoryCounts = new Map<string, number>();
+  for (const post of allPosts) {
+    const slug = slugifyCategory(post.category || 'Peptide Research');
+    categoryCounts.set(slug, (categoryCounts.get(slug) ?? 0) + 1);
+  }
+  const categoryRoutes: MetadataRoute.Sitemap = Array.from(categoryCounts.entries())
+    .filter(([, count]) => count >= 3)
+    .map(([slug]) => ({
+      url: `${SITE_URL}/research/category/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.65,
+    }));
+
+  return [...staticRoutes, ...productRoutes, ...researchRoutes, ...categoryRoutes];
 }

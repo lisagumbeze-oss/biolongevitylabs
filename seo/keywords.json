@@ -1,0 +1,127 @@
+{
+  "mode": "provided",
+  "updatedAt": "2026-12-11T00:00:00.000Z",
+  "notes": "Seeded from seo_deliverables/keyword_map.csv, public/llms.txt, and catalog categories. Provided keywords take priority; add new keywords here or via /admin/blog/automation.",
+  "keywords": [
+    {
+      "keyword": "bulk research peptides wholesale",
+      "variants": ["wholesale research peptides", "bulk peptide pricing 10+ units", "institutional peptide procurement"],
+      "priority": "high",
+      "intent": "commercial",
+      "target": "/wholesale",
+      "source": "public/llms.txt"
+    },
+    {
+      "keyword": "bioregulator peptides guide",
+      "variants": ["khavinson peptide bioregulators", "bioregulator vials vs capsules", "short-chain bioregulator research"],
+      "priority": "high",
+      "intent": "informational",
+      "target": "/shop/bioregulators",
+      "source": "seo_deliverables/keyword_map.csv"
+    },
+    {
+      "keyword": "hplc mass spectrometry peptide coa",
+      "variants": ["peptide purity testing hplc ms", "batch specific certificate of analysis", "third party peptide verification"],
+      "priority": "high",
+      "intent": "informational",
+      "target": "/about",
+      "source": "public/llms.txt"
+    },
+    {
+      "keyword": "lyophilized peptide storage stability",
+      "variants": ["peptide reconstitution laboratory handling", "bacteriostatic water vs acetic acid buffer", "cold chain peptide storage"],
+      "priority": "high",
+      "intent": "informational",
+      "target": "/resources/peptide-calculator",
+      "source": "seo_deliverables/keyword_map.csv"
+    },
+    {
+      "keyword": "usa synthesized research peptides",
+      "variants": ["buy peptides online usa lab", "domestic peptide synthesis standards", "99 percent purity research peptides"],
+      "priority": "high",
+      "intent": "transactional",
+      "target": "/shop",
+      "source": "seo_deliverables/keyword_map.csv"
+    },
+    {
+      "keyword": "regeno blend bpc 157 tb 500 cartalax",
+      "variants": ["bpc 157 research compound sourcing", "multi peptide blend in vitro studies", "tb 500 and cartalax comparison"],
+      "priority": "high",
+      "intent": "commercial",
+      "target": "/shop",
+      "source": "public/llms.txt"
+    },
+    {
+      "keyword": "epitalon pineal bioregulator research",
+      "variants": ["endoluten vs epitalon", "pineal tetrapeptide alanine glutamate aspartate glycine", "epitalon 10mg laboratory assays"],
+      "priority": "high",
+      "intent": "informational",
+      "target": "/shop/bioregulators",
+      "source": "seo_deliverables/keyword_map.csv"
+    },
+    {
+      "keyword": "follistatin flgr242 research peptide",
+      "variants": ["flgr242 protein characterization", "follistatin in vitro assay handling", "flagship research peptides"],
+      "priority": "medium",
+      "intent": "commercial",
+      "target": "/shop",
+      "source": "src/data/products.json"
+    },
+    {
+      "keyword": "klotho alphaklotholr longevity research",
+      "variants": ["klotho recombinant research compound", "alphaklotholr laboratory stability", "cellular signaling research peptides"],
+      "priority": "medium",
+      "intent": "informational",
+      "target": "/protocol-finder",
+      "source": "src/data/products.json"
+    },
+    {
+      "keyword": "thymus bioregulators thymulin vs vladonix",
+      "variants": ["a-6 thymus peptide bioregulator", "thymic peptide characterization", "immunoregulatory peptide research"],
+      "priority": "medium",
+      "intent": "informational",
+      "target": "/shop/bioregulators",
+      "source": "seo_deliverables/keyword_map.csv"
+    },
+    {
+      "keyword": "peptide capsules vs lyophilized vials",
+      "variants": ["oral research capsule stability vs vial", "selecting peptide formulation for assays", "bioregulator capsule vs injectable vial"],
+      "priority": "medium",
+      "intent": "commercial",
+      "target": "/shop",
+      "source": "src/data/products.json"
+    },
+    {
+      "keyword": "vesugen bronchogen cartalax comparison",
+      "variants": ["vascular cartilage bronchial bioregulators", "tissue specific tripeptides in vitro", "bioregulator peptide catalog guide"],
+      "priority": "medium",
+      "intent": "informational",
+      "target": "/shop/bioregulators",
+      "source": "public/llms.txt"
+    },
+    {
+      "keyword": "ruo compliance laboratory peptide sourcing",
+      "variants": ["research use only labeling standards", "fda ruo guidance for laboratories", "vendor vetting checklist for labs"],
+      "priority": "medium",
+      "intent": "commercial",
+      "target": "/support/faq",
+      "source": "src/data/policies.ts"
+    },
+    {
+      "keyword": "peptide reconstitution molarity calculator",
+      "variants": ["diluent volume calculations for vials", "laboratory aliquot accuracy", "serial dilution peptide prep"],
+      "priority": "low",
+      "intent": "informational",
+      "target": "/resources/peptide-calculator",
+      "source": "public/llms.txt"
+    },
+    {
+      "keyword": "thyroid bioregulator a-2 thyreogen research",
+      "variants": ["biothyroid peptide complex", "endocrine tissue bioregulator studies", "peptide bioregulator storage"],
+      "priority": "low",
+      "intent": "informational",
+      "target": "/shop/bioregulators",
+      "source": "src/data/products.json"
+    }
+  ]
+}

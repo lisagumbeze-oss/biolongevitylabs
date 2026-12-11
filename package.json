@@ -10,7 +10,12 @@
     "test:wholesale": "node scripts/test-wholesale.mjs",
     "seo:audit": "node scripts/seo-audit.mjs",
     "seo:validate-schema": "node scripts/validate-schema.mjs",
-    "seo:check": "npm run seo:audit && npm run build"
+    "seo:check": "npm run seo:audit && npm run build",
+    "blog:plan": "node scripts/auto-blog/cli.mjs plan",
+    "blog:generate": "node scripts/auto-blog/cli.mjs generate",
+    "blog:publish": "node scripts/auto-blog/cli.mjs publish",
+    "blog:check": "node scripts/auto-blog/cli.mjs check",
+    "blog:unpublish": "node scripts/auto-blog/cli.mjs unpublish"
   },
   "dependencies": {
     "@radix-ui/react-tooltip": "^1.2.8",
