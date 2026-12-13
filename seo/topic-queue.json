@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T17:02:42.666Z",
+  "updatedAt": "2026-12-13T20:58:05.591Z",
   "totalTopics": 90,
   "topics": [
     {
@@ -22,7 +22,7 @@
       "targetPage": "/wholesale",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2026-12-11T09:00:00",
+      "publishAt": "2026-12-14T09:00:00",
       "url": "/research/bulk-research-peptides-wholesale-buying-guide",
       "createdAt": "2026-12-11T16:54:43.887Z"
     },
@@ -46,7 +46,7 @@
       "targetPage": "/wholesale",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2026-12-18T09:00:00",
+      "publishAt": "2026-12-21T09:00:00",
       "url": "/research/bulk-research-peptides-wholesale-how-to",
       "createdAt": "2026-12-11T16:54:43.889Z"
     },
@@ -70,7 +70,7 @@
       "targetPage": "/wholesale",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-01-20T09:00:00",
+      "publishAt": "2027-01-22T09:00:00",
       "url": "/research/bulk-research-peptides-wholesale-comparison",
       "createdAt": "2026-12-11T16:54:43.891Z"
     },
@@ -94,7 +94,7 @@
       "targetPage": "/wholesale",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2026-12-25T09:00:00",
+      "publishAt": "2026-12-28T09:00:00",
       "url": "/research/bulk-research-peptides-wholesale-faq-myths",
       "createdAt": "2026-12-11T16:54:43.895Z"
     },
@@ -118,7 +118,7 @@
       "targetPage": "/wholesale",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-01-01T09:00:00",
+      "publishAt": "2027-01-04T09:00:00",
       "url": "/research/bulk-research-peptides-wholesale-category-spotlight",
       "createdAt": "2026-12-11T16:54:43.897Z"
     },
@@ -142,7 +142,7 @@
       "targetPage": "/wholesale",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-01-08T09:00:00",
+      "publishAt": "2027-01-11T09:00:00",
       "url": "/research/bulk-research-peptides-wholesale-explainer",
       "createdAt": "2026-12-11T16:54:43.898Z"
     },
@@ -166,7 +166,7 @@
       "targetPage": "/shop/bioregulators",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-01-15T09:00:00",
+      "publishAt": "2027-01-18T09:00:00",
       "url": "/research/bioregulator-peptides-guide-buying-guide",
       "createdAt": "2026-12-11T16:54:43.900Z"
     },
@@ -190,7 +190,7 @@
       "targetPage": "/shop/bioregulators",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2026-12-14T09:00:00",
+      "publishAt": "2026-12-16T09:00:00",
       "url": "/research/bioregulator-peptides-guide-how-to",
       "createdAt": "2026-12-11T16:54:43.904Z"
     },
@@ -214,7 +214,7 @@
       "targetPage": "/shop/bioregulators",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-01-06T09:00:00",
+      "publishAt": "2027-01-08T09:00:00",
       "url": "/research/bioregulator-peptides-guide-comparison",
       "createdAt": "2026-12-11T16:54:43.907Z"
     },
@@ -238,7 +238,7 @@
       "targetPage": "/shop/bioregulators",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2026-12-21T09:00:00",
+      "publishAt": "2026-12-23T09:00:00",
       "url": "/research/bioregulator-peptides-guide-faq-myths",
       "createdAt": "2026-12-11T16:54:43.909Z"
     },
@@ -262,7 +262,7 @@
       "targetPage": "/shop/bioregulators",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-01-22T09:00:00",
+      "publishAt": "2027-01-25T09:00:00",
       "url": "/research/bioregulator-peptides-guide-category-spotlight",
       "createdAt": "2026-12-11T16:54:43.911Z"
     },
@@ -286,7 +286,7 @@
       "targetPage": "/shop/bioregulators",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2026-12-28T09:00:00",
+      "publishAt": "2026-12-30T09:00:00",
       "url": "/research/bioregulator-peptides-guide-explainer",
       "createdAt": "2026-12-11T16:54:43.912Z"
     },
@@ -310,7 +310,7 @@
       "targetPage": "/about",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-01-29T09:00:00",
+      "publishAt": "2027-02-01T09:00:00",
       "url": "/research/hplc-mass-spectrometry-peptide-coa-buying-guide",
       "createdAt": "2026-12-11T16:54:43.914Z"
     },
@@ -334,7 +334,7 @@
       "targetPage": "/about",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-01-04T09:00:00",
+      "publishAt": "2027-01-06T09:00:00",
       "url": "/research/hplc-mass-spectrometry-peptide-coa-how-to",
       "createdAt": "2026-12-11T16:54:43.916Z"
     },
@@ -358,7 +358,7 @@
       "targetPage": "/about",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2026-12-16T09:00:00",
+      "publishAt": "2026-12-18T09:00:00",
       "url": "/research/hplc-mass-spectrometry-peptide-coa-comparison",
       "createdAt": "2026-12-11T16:54:43.917Z"
     },
@@ -382,7 +382,7 @@
       "targetPage": "/about",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-01-11T09:00:00",
+      "publishAt": "2027-01-13T09:00:00",
       "url": "/research/hplc-mass-spectrometry-peptide-coa-faq-myths",
       "createdAt": "2026-12-11T16:54:43.918Z"
     },
@@ -406,7 +406,7 @@
       "targetPage": "/about",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-02-05T09:00:00",
+      "publishAt": "2027-02-08T09:00:00",
       "url": "/research/hplc-mass-spectrometry-peptide-coa-category-spotlight",
       "createdAt": "2026-12-11T16:54:43.919Z"
     },
@@ -430,7 +430,7 @@
       "targetPage": "/about",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-01-18T09:00:00",
+      "publishAt": "2027-01-20T09:00:00",
       "url": "/research/hplc-mass-spectrometry-peptide-coa-explainer",
       "createdAt": "2026-12-11T16:54:43.921Z"
     },
@@ -454,7 +454,7 @@
       "targetPage": "/resources/peptide-calculator",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-02-12T09:00:00",
+      "publishAt": "2027-02-15T09:00:00",
       "url": "/research/lyophilized-peptide-storage-stability-buying-guide",
       "createdAt": "2026-12-11T16:54:43.922Z"
     },
@@ -478,7 +478,7 @@
       "targetPage": "/resources/peptide-calculator",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-01-25T09:00:00",
+      "publishAt": "2027-01-27T09:00:00",
       "url": "/research/lyophilized-peptide-storage-stability-how-to",
       "createdAt": "2026-12-11T16:54:43.923Z"
     },
@@ -502,7 +502,7 @@
       "targetPage": "/resources/peptide-calculator",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2026-12-23T09:00:00",
+      "publishAt": "2026-12-25T09:00:00",
       "url": "/research/lyophilized-peptide-storage-stability-comparison",
       "createdAt": "2026-12-11T16:54:43.924Z"
     },
@@ -526,7 +526,7 @@
       "targetPage": "/resources/peptide-calculator",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-02-01T09:00:00",
+      "publishAt": "2027-02-03T09:00:00",
       "url": "/research/lyophilized-peptide-storage-stability-faq-myths",
       "createdAt": "2026-12-11T16:54:43.928Z"
     },
@@ -550,7 +550,7 @@
       "targetPage": "/resources/peptide-calculator",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-02-19T09:00:00",
+      "publishAt": "2027-02-22T09:00:00",
       "url": "/research/lyophilized-peptide-storage-stability-category-spotlight",
       "createdAt": "2026-12-11T16:54:43.930Z"
     },
@@ -574,7 +574,7 @@
       "targetPage": "/resources/peptide-calculator",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-02-08T09:00:00",
+      "publishAt": "2027-02-10T09:00:00",
       "url": "/research/lyophilized-peptide-storage-stability-explainer",
       "createdAt": "2026-12-11T16:54:43.933Z"
     },
@@ -598,7 +598,7 @@
       "targetPage": "/shop",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-02-26T09:00:00",
+      "publishAt": "2027-03-01T09:00:00",
       "url": "/research/usa-synthesized-research-peptides-buying-guide",
       "createdAt": "2026-12-11T16:54:43.935Z"
     },
@@ -646,7 +646,7 @@
       "targetPage": "/shop",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2026-12-30T09:00:00",
+      "publishAt": "2027-01-01T09:00:00",
       "url": "/research/usa-synthesized-research-peptides-comparison",
       "createdAt": "2026-12-11T16:54:43.939Z"
     },
@@ -790,7 +790,7 @@
       "targetPage": "/shop",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-01-13T09:00:00",
+      "publishAt": "2027-01-15T09:00:00",
       "url": "/research/regeno-blend-bpc-157-tb-500-cartalax-comparison",
       "createdAt": "2026-12-11T16:54:43.953Z"
     },
@@ -912,7 +912,7 @@
       "targetPage": "/shop/bioregulators",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-02-15T09:00:00",
+      "publishAt": "2027-02-17T09:00:00",
       "url": "/research/epitalon-pineal-bioregulator-research-how-to",
       "createdAt": "2026-12-11T16:54:43.960Z"
     },
@@ -937,7 +937,7 @@
       "targetPage": "/shop/bioregulators",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-01-27T09:00:00",
+      "publishAt": "2027-01-29T09:00:00",
       "url": "/research/epitalon-pineal-bioregulator-research-comparison",
       "createdAt": "2026-12-11T16:54:43.962Z"
     },
@@ -962,7 +962,7 @@
       "targetPage": "/shop/bioregulators",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-02-22T09:00:00",
+      "publishAt": "2027-02-24T09:00:00",
       "url": "/research/epitalon-pineal-bioregulator-research-faq-myths",
       "createdAt": "2026-12-11T16:54:43.964Z"
     },
@@ -1012,7 +1012,7 @@
       "targetPage": "/shop/bioregulators",
       "priority": "high",
       "status": "scheduled",
-      "publishAt": "2027-03-01T09:00:00",
+      "publishAt": "2027-03-03T09:00:00",
       "url": "/research/epitalon-pineal-bioregulator-research-explainer",
       "createdAt": "2026-12-11T16:54:43.967Z"
     },
@@ -1087,7 +1087,7 @@
       "targetPage": "/shop",
       "priority": "medium",
       "status": "scheduled",
-      "publishAt": "2027-02-03T09:00:00",
+      "publishAt": "2027-02-05T09:00:00",
       "url": "/research/follistatin-flgr242-research-peptide-comparison",
       "createdAt": "2026-12-11T16:54:43.974Z"
     },
@@ -1237,7 +1237,7 @@
       "targetPage": "/protocol-finder",
       "priority": "medium",
       "status": "scheduled",
-      "publishAt": "2027-02-10T09:00:00",
+      "publishAt": "2027-02-12T09:00:00",
       "url": "/research/klotho-alphaklotholr-longevity-research-comparison",
       "createdAt": "2026-12-11T16:54:43.984Z"
     },
@@ -1387,7 +1387,7 @@
       "targetPage": "/shop/bioregulators",
       "priority": "medium",
       "status": "scheduled",
-      "publishAt": "2027-02-17T09:00:00",
+      "publishAt": "2027-02-19T09:00:00",
       "url": "/research/thymus-bioregulators-thymulin-vs-vladonix-comparison",
       "createdAt": "2026-12-11T16:54:43.999Z"
     },
@@ -1534,7 +1534,7 @@
       "targetPage": "/shop",
       "priority": "medium",
       "status": "scheduled",
-      "publishAt": "2027-02-24T09:00:00",
+      "publishAt": "2027-02-26T09:00:00",
       "url": "/research/peptide-capsules-vs-lyophilized-vials-comparison",
       "createdAt": "2026-12-11T16:54:44.012Z"
     },
@@ -1678,7 +1678,7 @@
       "targetPage": "/shop/bioregulators",
       "priority": "medium",
       "status": "scheduled",
-      "publishAt": "2027-03-03T09:00:00",
+      "publishAt": "2027-03-05T09:00:00",
       "url": "/research/vesugen-bronchogen-cartalax-comparison-comparison",
       "createdAt": "2026-12-11T16:54:44.024Z"
     },
