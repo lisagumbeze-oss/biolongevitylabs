@@ -20,7 +20,7 @@ import {
 /** Official Smartsupp site key — override with NEXT_PUBLIC_SMARTSUPP_KEY in .env.local */
 const SMARTSUPP_KEY =
   process.env.NEXT_PUBLIC_SMARTSUPP_KEY ??
-  "066c33c30d5a0cddcfb7a8750f96fe6b77709e72";
+  "0bdb3fb9e0920fff6f5fa54237b5821e00ff112f";
 
 const SMARTSUPP_BOOTSTRAP = `
 var _smartsupp = _smartsupp || {};
