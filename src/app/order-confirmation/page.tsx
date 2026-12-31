@@ -8,6 +8,8 @@ import { useCart } from "@/store/useCart";
 import { trackPurchaseFromSession } from "@/lib/analytics";
 import { CRYPTO_PAYMENT_LABEL, CRYPTO_WALLETS, CRYPTO_DISCOUNT_PERCENT } from "@/config/payments";
 import type { CryptoQuote } from "@/lib/crypto-quotes";
+import ContactChannelIcons from "@/components/contact/ContactChannelIcons";
+import { useContactContext } from "@/store/useContactContext";
 
 interface OrderPaymentInfo {
     paymentMethod: string;
@@ -30,6 +32,27 @@ function OrderConfirmationContent() {
     const [quotesLoading, setQuotesLoading] = useState(false);
     const [quotesError, setQuotesError] = useState(false);
     const [quoteAttempt, setQuoteAttempt] = useState(0);
+    const [orderToken, setOrderToken] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (!orderId) return;
+        let cancelled = false;
+        fetch(`/api/contact/order-token?id=${encodeURIComponent(orderId.replace(/^#/, ""))}`)
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+                if (!cancelled && data?.token) {
+                    setOrderToken(data.token);
+                    useContactContext.getState().setActiveOrderToken(data.token);
+                }
+            })
+            .catch(() => {
+                // fallback to general contact link if token request fails
+            });
+        return () => {
+            cancelled = true;
+            useContactContext.getState().setActiveOrderToken(null);
+        };
+    }, [orderId]);
 
     useEffect(() => {
         clearCart();
@@ -322,6 +345,29 @@ function OrderConfirmationContent() {
                         >
                             Contact Support
                         </Link>
+                    </div>
+
+                    <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 w-full max-w-lg flex justify-center">
+                        <ContactChannelIcons
+                            location="order"
+                            variant="compact"
+                            caption="Questions about your order?"
+                            pageType="order"
+                            params={
+                                orderToken
+                                    ? {
+                                          ctx: "order",
+                                          orderToken,
+                                          page: "/order-confirmation",
+                                          title: "Order Confirmation",
+                                      }
+                                    : {
+                                          ctx: "general",
+                                          page: "/order-confirmation",
+                                          title: "Order Confirmation",
+                                      }
+                            }
+                        />
                     </div>
 
                     <div className="mt-12 flex items-center justify-center gap-6">

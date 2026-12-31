@@ -8,6 +8,7 @@ import PolicyModal from "./PolicyModal";
 import { privacyPolicy, ruoPolicy } from "@/data/policies";
 import { useSettings } from "@/store/useSettings";
 import { footerSections, isFooterModalLink } from "@/config/navigation";
+import ContactChannelIcons from "@/components/contact/ContactChannelIcons";
 
 const Footer = () => {
     const [activeModal, setActiveModal] = useState<"privacy" | "ruo" | null>(null);
@@ -129,6 +130,16 @@ const Footer = () => {
                             >
                                 <Facebook className="w-5 h-5" />
                             </Link>
+                            <ContactChannelIcons
+                                location="footer"
+                                variant="footer"
+                                pageType="footer"
+                                params={{
+                                    ctx: "general",
+                                    page: "/",
+                                    title: storeName,
+                                }}
+                            />
                         </div>
                         <p className="text-xs text-slate-400 font-medium max-w-sm text-center md:text-left">
                             Join our community of precision researchers. Stay updated with the latest in

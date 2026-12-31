@@ -92,7 +92,7 @@ export default function LivePulse() {
     if (isAdminPage) return null;
 
     return (
-        <div className="fixed bottom-36 left-4 right-4 md:bottom-6 md:left-6 md:right-auto z-[100] pointer-events-none">
+        <div className="fixed bottom-40 left-[76px] right-4 md:bottom-6 md:left-[84px] md:right-auto z-[44] pointer-events-none">
             <AnimatePresence>
                 {isVisible && (
                     <motion.div

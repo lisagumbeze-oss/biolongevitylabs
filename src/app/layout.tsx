@@ -11,7 +11,8 @@ import LoadingProgress from "@/components/LoadingProgress";
 import ConsentModal from "@/components/ConsentModal";
 import Providers from "@/components/Providers";
 import SmartsuppWidget from "@/components/SmartsuppWidget";
-import BackToTopButton from "@/components/BackToTopButton";
+import ContactIconSprite from "@/components/contact/ContactIconSprite";
+import FloatingContactDock from "@/components/contact/FloatingContactDock";
 import LivePulse from "@/components/LivePulse";
 import ScrollToTop from "@/components/ScrollToTop";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
@@ -75,6 +76,7 @@ export default function RootLayout({
             __html: "if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash){scrollTo(0,0);}",
           }}
         />
+        <ContactIconSprite />
         <ScrollToTop />
         <Providers>
           <MaintenanceGuard>
@@ -97,7 +99,7 @@ export default function RootLayout({
         </Providers>
 
         <SmartsuppWidget />
-        <BackToTopButton />
+        <FloatingContactDock />
         <GoogleAnalytics />
 
         {/* Global JSON-LD Entity Graph (SSR) */}

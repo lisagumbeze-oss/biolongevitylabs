@@ -18,6 +18,7 @@ import {
 import toast from "react-hot-toast";
 import { motion } from "framer-motion";
 import { productPath } from "@/lib/product-slug";
+import ContactChannelIcons from "@/components/contact/ContactChannelIcons";
 
 interface ProductCardProps {
     id: string;
@@ -243,7 +244,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
             </Link>
 
             <div className="px-6 pb-6 mt-auto flex flex-col gap-3">
-                <div className="flex flex-col">
+                    <div className="flex flex-col">
                     {wholesaleMode && lowestBulkPricing ? (
                         <div>
                             <p className="text-xl font-black text-emerald-700 tracking-tighter">
@@ -313,6 +314,20 @@ const ProductCard: React.FC<ProductCardProps> = ({
                         </button>
                     </div>
                 )}
+
+                <ContactChannelIcons
+                    location="shop_card"
+                    variant="card"
+                    productId={id}
+                    productName={name}
+                    category={category}
+                    pageType="shop_card"
+                    params={{
+                        ctx: "product",
+                        productId: slug || id,
+                        qty: qty > 1 ? qty : undefined,
+                    }}
+                />
 
                 {isVariable ? (
                     <Link

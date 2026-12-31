@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import ProductCard from "@/components/ProductCard";
 import FilterSidebar from "@/components/FilterSidebar";
+import ContactChannelIcons from "@/components/contact/ContactChannelIcons";
+import { useContactContext } from "@/store/useContactContext";
 import { Product } from "@/data/products";
 import { Search, ArrowUpDown, Package, SlidersHorizontal, X, ChevronLeft, ChevronRight, Layers, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -26,6 +28,13 @@ export default function ShopCatalogClient({ initialProducts = [] }: { initialPro
     const [sortBy, setSortBy] = useState("featured");
     const [wholesaleOnly, setWholesaleOnly] = useState(false);
     const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
+
+    useEffect(() => {
+        if (!isMobileFiltersOpen) return;
+        const { pushOverlay, popOverlay } = useContactContext.getState();
+        pushOverlay();
+        return () => popOverlay();
+    }, [isMobileFiltersOpen]);
     const [page, setPage] = useState(1);
     const gridRef = useRef<HTMLDivElement>(null);
     const settings = useSettings((state) => state.settings);
@@ -479,6 +488,21 @@ export default function ShopCatalogClient({ initialProducts = [] }: { initialPro
                                 >
                                     Reset All Filters
                                 </button>
+                                <div className="mt-8 pt-6 border-t border-slate-200 flex flex-col items-center gap-3">
+                                    <p className="text-xs font-bold text-slate-500">
+                                        Looking for a specific compound? Ask our team directly:
+                                    </p>
+                                    <ContactChannelIcons
+                                        location="empty_search"
+                                        variant="compact"
+                                        pageType="empty_search"
+                                        params={{
+                                            ctx: "general",
+                                            page: "/shop",
+                                            title: "Product Search",
+                                        }}
+                                    />
+                                </div>
                             </div>
                         )}
                     </div>

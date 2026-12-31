@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { HelpCircle, Mail, MapPin, MessageSquare, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { SITE_URL } from '@/lib/site';
 import { ORG_ID, WEBSITE_ID } from '@/lib/seo';
+import ContactChannelIcons from '@/components/contact/ContactChannelIcons';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function ContactPage() {
@@ -300,6 +301,31 @@ export default function ContactPage() {
                                         <p className="text-sm font-bold text-slate-900 dark:text-white mb-2 uppercase tracking-wider">Email</p>
                                         <a className="text-base font-bold text-primary hover:text-sky-600 transition-colors" href="mailto:support@biolongevitylabss.com">support@biolongevitylabss.com</a>
                                     </div>
+                                </motion.div>
+
+                                {/* Direct Messaging Card */}
+                                <motion.div
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.5, delay: 0.2 }}
+                                    className="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow space-y-4"
+                                >
+                                    <div>
+                                        <p className="text-sm font-bold text-slate-900 dark:text-white mb-1 uppercase tracking-wider">Direct Chat</p>
+                                        <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
+                                            Prefer instant messaging? Reach our research support team directly.
+                                        </p>
+                                    </div>
+                                    <ContactChannelIcons
+                                        location="contact_page"
+                                        variant="buttons"
+                                        pageType="contact"
+                                        params={{
+                                            ctx: "general",
+                                            page: "/support",
+                                            title: "Customer Support",
+                                        }}
+                                    />
                                 </motion.div>
                             </div>
                         </div>

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
 import { hasStoredConsent, storeConsent } from "@/lib/consent-storage";
+import { useContactContext } from "@/store/useContactContext";
 
 const ConsentModal = () => {
     const [consentChecked, setConsentChecked] = useState(false);
@@ -16,6 +17,13 @@ const ConsentModal = () => {
         setIsVisible(!hasStoredConsent());
         setConsentChecked(true);
     }, []);
+
+    useEffect(() => {
+        if (!consentChecked || !isVisible) return;
+        const { pushOverlay, popOverlay } = useContactContext.getState();
+        pushOverlay();
+        return () => popOverlay();
+    }, [consentChecked, isVisible]);
 
     const handleYes = () => {
         if (!agreedToRUO) {

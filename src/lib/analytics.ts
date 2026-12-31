@@ -234,3 +234,22 @@ export function trackPurchaseFromSession(transactionId: string) {
 export function getCartSubtotal(items: CartItem[]): number {
   return cartItemsValue(items);
 }
+
+export interface ContactClickEvent {
+  channel: "whatsapp" | "telegram";
+  location: string;
+  productId?: string;
+  category?: string;
+  pageType?: string;
+}
+
+/** Tracks contact icon clicks without storing any phone number, username, or message content. */
+export function trackContactClick(payload: ContactClickEvent) {
+  gtag("event", "contact_click", {
+    channel: payload.channel,
+    location: payload.location,
+    ...(payload.productId ? { product_id: payload.productId } : {}),
+    ...(payload.category ? { category: payload.category } : {}),
+    ...(payload.pageType ? { page_type: payload.pageType } : {}),
+  });
+}

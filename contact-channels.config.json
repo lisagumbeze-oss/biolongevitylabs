@@ -1,0 +1,43 @@
+{
+  "enabled": true,
+  "linkMode": "server",
+  "brandName": "BioLongevity Labs",
+  "whatsapp": {
+    "enabled": true
+  },
+  "telegram": {
+    "enabled": true
+  },
+  "dock": {
+    "side": "left",
+    "backToTop": true,
+    "showAfterScrollPx": 300
+  },
+  "iconStyle": "brand",
+  "showPriceInMessage": true,
+  "messageTemplates": {
+    "product": {
+      "en": "Hello {Brand}, I'm interested in this product:\n{ProductName}{VariantLine}{QtyLine}{PriceLine}{SkuLine}\n{ProductUrl}\nIs it available?"
+    },
+    "cart": {
+      "en": "Hello {Brand}, I need help with my cart:\n{Items}\nCart total: {Total}\n{PageUrl}"
+    },
+    "wholesale": {
+      "en": "Hello {Brand}, I would like wholesale pricing for:\n{Items}\nEstimated bulk total: {Total}\n{PageUrl}",
+      "empty": "Hello {Brand}, I'd like to inquire about wholesale/bulk pricing{CategorySuffix}.\n{PageUrl}"
+    },
+    "order": {
+      "en": "Hello {Brand}, I have a question about my order #{OrderNumber}."
+    },
+    "general": {
+      "en": "Hello {Brand}, I have a question about {PageTitle}.\n{PageUrl}"
+    }
+  },
+  "excludePages": [
+    "/admin",
+    "/dashboard",
+    "/emails-preview",
+    "/access-denied"
+  ],
+  "telegramClipboardFallback": false
+}

@@ -58,6 +58,10 @@ export const EmailLayout = ({ previewText, children }: EmailLayoutProps) => {
                         <Link href={SITE_URL} style={{ color: EMAIL_INK, textDecoration: 'underline' }}>Website</Link>
                         <span style={{ color: '#cbd5e1' }}> · </span>
                         <Link href={`mailto:${EMAIL_SUPPORT}`} style={{ color: EMAIL_INK, textDecoration: 'underline' }}>Support</Link>
+                        <span style={{ color: '#cbd5e1' }}> · </span>
+                        <Link href={`${SITE_URL}/contact/whatsapp?ctx=general&page=/support&title=Email%20Support`} style={{ color: EMAIL_INK, textDecoration: 'underline' }}>WhatsApp</Link>
+                        <span style={{ color: '#cbd5e1' }}> · </span>
+                        <Link href={`${SITE_URL}/contact/telegram?ctx=general&page=/support&title=Email%20Support`} style={{ color: EMAIL_INK, textDecoration: 'underline' }}>Telegram</Link>
                     </Text>
                     <Hr style={{ borderColor: '#e2e8f0', margin: '16px 0' }} />
                     <Text style={{ color: '#94a3b8', fontSize: '11px', lineHeight: '18px', margin: 0 }}>

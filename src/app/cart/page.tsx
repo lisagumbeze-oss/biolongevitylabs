@@ -8,6 +8,7 @@ import { formatMoney, getWholesaleConfig, priceCartLines } from "@/lib/wholesale
 import Link from "next/link";
 import { productPath } from "@/lib/product-slug";
 import { cryptoDiscountAmount, CRYPTO_DISCOUNT_PERCENT } from "@/config/payments";
+import ContactChannelIcons from "@/components/contact/ContactChannelIcons";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function CartPage() {
@@ -222,6 +223,22 @@ export default function CartPage() {
                                     <p className="text-center text-[10px] text-slate-500 uppercase tracking-widest font-black mt-6">
                                         Tiered Bulk Pricing Automatically Applied
                                     </p>
+
+                                    <div className="mt-6 pt-6 border-t border-slate-800 flex flex-col items-center gap-3">
+                                        <ContactChannelIcons
+                                            location="cart"
+                                            variant="compact"
+                                            darkSurface
+                                            caption="Need help with your order?"
+                                            pageType="cart"
+                                            params={{
+                                                ctx: "cart",
+                                                items: items.map((i) => ({ id: i.id, qty: i.quantity })),
+                                                page: "/cart",
+                                                title: "Shopping Cart",
+                                            }}
+                                        />
+                                    </div>
                                 </div>
 
                                 {/* Trust Badges */}

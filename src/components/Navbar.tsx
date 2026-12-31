@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ShoppingCart, Menu, X, ChevronDown, Heart, User } from "lucide-react";
 import { useCart } from "@/store/useCart";
 import { useWishlist } from "@/store/useWishlist";
+import { useContactContext } from "@/store/useContactContext";
 import LiveSearch from "./LiveSearch";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSettings } from "@/store/useSettings";
@@ -19,6 +20,13 @@ import {
 
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+    useEffect(() => {
+        if (!isMenuOpen) return;
+        const { pushOverlay, popOverlay } = useContactContext.getState();
+        pushOverlay();
+        return () => popOverlay();
+    }, [isMenuOpen]);
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
     const dropdownRefs = useRef<Record<string, HTMLDivElement | null>>({});
     const { setIsCartOpen } = useCart();

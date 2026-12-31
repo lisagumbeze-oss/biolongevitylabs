@@ -413,7 +413,6 @@ export default async function WholesalePage() {
 
                     <div className="lg:col-span-7">
                         <WholesaleInquiryForm
-                            whatsappNumber={wholesaleConfig.whatsappNumber}
                             storeName={storeName}
                         />
                     </div>

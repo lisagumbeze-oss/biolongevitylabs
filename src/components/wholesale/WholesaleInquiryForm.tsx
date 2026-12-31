@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { Send, Loader2, CheckCircle2, MessageCircle } from "lucide-react";
+import { Send, Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "react-hot-toast";
 import { trackWholesaleInquirySubmit } from "@/lib/analytics";
+import ContactChannelIcons from "@/components/contact/ContactChannelIcons";
 
 interface WholesaleInquiryFormProps {
     whatsappNumber?: string;
@@ -11,18 +12,10 @@ interface WholesaleInquiryFormProps {
 }
 
 export default function WholesaleInquiryForm({
-    whatsappNumber = "",
-    storeName = "BioLongevity Labs",
+    storeName: _storeName = "BioLongevity Labs",
 }: WholesaleInquiryFormProps) {
     const [submitting, setSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
-
-    const cleanWhatsapp = whatsappNumber.replace(/[^0-9]/g, "");
-    const whatsappHref = cleanWhatsapp
-        ? `https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(
-              `Hello ${storeName}, I would like a custom wholesale quote for a bulk research order.`
-          )}`
-        : "";
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -74,17 +67,17 @@ export default function WholesaleInquiryForm({
                         For 500+ units, custom batch reservations, or institutional purchase orders.
                     </p>
                 </div>
-                {whatsappHref && (
-                    <a
-                        href={whatsappHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-black uppercase tracking-wider text-white hover:bg-emerald-700 transition-colors min-h-[44px]"
-                    >
-                        <MessageCircle className="w-4 h-4" />
-                        WhatsApp Desk
-                    </a>
-                )}
+                <ContactChannelIcons
+                    location="wholesale"
+                    variant="compact"
+                    caption="Wholesale Desk"
+                    pageType="wholesale"
+                    params={{
+                        ctx: "wholesale",
+                        page: "/wholesale",
+                        title: "Wholesale Inquiry",
+                    }}
+                />
             </div>
 
             {submitted && (

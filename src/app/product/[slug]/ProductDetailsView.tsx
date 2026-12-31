@@ -40,6 +40,8 @@ import {
     variableProductPriceFallback,
 } from "@/lib/variation-matching";
 import { isProductId, productPath } from "@/lib/product-slug";
+import ContactChannelIcons from "@/components/contact/ContactChannelIcons";
+import { useContactContext } from "@/store/useContactContext";
 import toast, { Toaster } from 'react-hot-toast';
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -152,6 +154,29 @@ export default function ProductDetailsView({ slug, initialProduct = null }: Prop
         if (!product) return null;
         return findMatchingVariation(product, selectedOptions);
     }, [product, selectedOptions]);
+
+    const serializedVariant = React.useMemo(() => {
+        if (selectedVariation?.id) return String(selectedVariation.id);
+        const entries = Object.entries(selectedOptions).filter(([, v]) => Boolean(v));
+        if (entries.length === 0) return undefined;
+        return entries.map(([k, v]) => `${k}: ${v}`).join(" | ");
+    }, [selectedVariation, selectedOptions]);
+
+    // Publish live product/variant/qty context so the left FloatingContactDock stays in sync
+    useEffect(() => {
+        if (!product) return;
+        const setActiveProduct = useContactContext.getState().setActiveProduct;
+        setActiveProduct({
+            productId: product.slug || product.id,
+            productName: product.name,
+            category: product.category,
+            variant: serializedVariant,
+            qty: quantity,
+        });
+        return () => {
+            useContactContext.getState().setActiveProduct(null);
+        };
+    }, [product, serializedVariant, quantity]);
 
     const handleAddToCart = () => {
         if (!product || isStockBlocked) return;
@@ -773,6 +798,22 @@ export default function ProductDetailsView({ slug, initialProduct = null }: Prop
                                     Buy Now
                                 </button>
                             </div>
+
+                            <ContactChannelIcons
+                                location="product_page"
+                                variant="pdp"
+                                caption="Ask about this product"
+                                productId={product.id}
+                                productName={product.name}
+                                category={product.category}
+                                pageType="product"
+                                params={{
+                                    ctx: "product",
+                                    productId: product.slug || product.id,
+                                    variant: serializedVariant,
+                                    qty: quantity,
+                                }}
+                            />
                         </div>
 
                         {/* Trust Bar Premium */}

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import {
     Search,
@@ -17,6 +17,8 @@ import { toast } from "react-hot-toast";
 import type { Product } from "@/data/products";
 import { useCart } from "@/store/useCart";
 import { trackBulkAddToCart } from "@/lib/analytics";
+import ContactChannelIcons from "@/components/contact/ContactChannelIcons";
+import { useContactContext } from "@/store/useContactContext";
 import { productPath } from "@/lib/product-slug";
 import {
     findMatchingVariation,
@@ -159,6 +161,25 @@ export default function BulkOrderBuilder({
         () => priceCartLines(activeCartLikeItems, wholesaleConfig, productsById),
         [activeCartLikeItems, wholesaleConfig, productsById]
     );
+
+    const compactWholesaleItems = useMemo(
+        () =>
+            pricedSummary.lines.map(({ item }) => ({
+                id: item.id,
+                qty: item.quantity,
+            })),
+        [pricedSummary.lines]
+    );
+
+    useEffect(() => {
+        useContactContext.getState().setActiveWholesale({
+            items: compactWholesaleItems,
+            category: selectedCategory !== "All" ? selectedCategory : undefined,
+        });
+        return () => {
+            useContactContext.getState().setActiveWholesale(null);
+        };
+    }, [compactWholesaleItems, selectedCategory]);
 
     const setProductQty = (productId: string, nextQty: number) => {
         const clamped = Math.max(0, Math.floor(Number.isFinite(nextQty) ? nextQty : 0));
@@ -723,6 +744,24 @@ export default function BulkOrderBuilder({
                             <ShoppingCart className="w-4 h-4" />
                             Add All to Cart ({pricedSummary.totalUnits})
                         </button>
+
+                        <div className="pt-4 border-t border-white/10 flex justify-center">
+                            <ContactChannelIcons
+                                location="wholesale"
+                                variant="compact"
+                                darkSurface
+                                caption="Ask about bulk pricing"
+                                category={selectedCategory !== "All" ? selectedCategory : undefined}
+                                pageType="wholesale"
+                                params={{
+                                    ctx: "wholesale",
+                                    items: compactWholesaleItems,
+                                    category: selectedCategory !== "All" ? selectedCategory : undefined,
+                                    page: "/wholesale",
+                                    title: "Wholesale Bulk Builder",
+                                }}
+                            />
+                        </div>
                     </div>
                 </aside>
             </div>

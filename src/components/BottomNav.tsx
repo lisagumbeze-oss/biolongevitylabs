@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, ShoppingBag, ShoppingCart, MessageSquare, Search, X } from "lucide-react";
 import { useCart } from "@/store/useCart";
+import { useContactContext } from "@/store/useContactContext";
 import { motion, AnimatePresence } from "framer-motion";
 import LiveSearch from "./LiveSearch";
 
@@ -27,8 +28,11 @@ const BottomNav = () => {
     useEffect(() => {
         if (!isSearchOpen) return;
         document.body.style.overflow = "hidden";
+        const { pushOverlay, popOverlay } = useContactContext.getState();
+        pushOverlay();
         return () => {
             document.body.style.overflow = "";
+            popOverlay();
         };
     }, [isSearchOpen]);
 

@@ -15,6 +15,20 @@
   --background: #ffffff;
   --foreground: #0f172a;
   --primary: #137fec;
+  --floating-bottom-offset: 96px;
+  --floating-dock-side-offset: 12px;
+}
+
+@media (min-width: 380px) {
+  :root {
+    --floating-dock-side-offset: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --floating-bottom-offset: 20px;
+  }
 }
 
 @theme {

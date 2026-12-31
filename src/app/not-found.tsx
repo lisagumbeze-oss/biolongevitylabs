@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, FlaskConical, Search, ShoppingBag, Layers } from "lucide-react";
+import ContactChannelIcons from "@/components/contact/ContactChannelIcons";
 
 export const metadata: Metadata = {
   title: "Page Not Found (404)",
@@ -54,6 +55,19 @@ export default function NotFound() {
             Customer Support
             <ArrowRight className="w-4 h-4" />
           </Link>
+        </div>
+        <div className="pt-6 border-t border-slate-100 flex justify-center">
+          <ContactChannelIcons
+            location="not_found"
+            variant="compact"
+            caption="Need help finding a compound?"
+            pageType="404"
+            params={{
+              ctx: "general",
+              page: "/404",
+              title: "Page Not Found",
+            }}
+          />
         </div>
       </div>
     </section>

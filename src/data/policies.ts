@@ -51,6 +51,9 @@ The Company may use Personal Data for the following purposes:
 ### Disclosure of Your Personal Data
 Under certain circumstances, the Company may be required to disclose Your Personal Data if required to do so by law or in response to valid requests by public authorities (e.g. a court or a government agency).
 
+### Messaging Channels (WhatsApp & Telegram)
+If you contact us through WhatsApp or Telegram, your account name and number are visible to us and handled under those services' terms.
+
 ### Security of Your Personal Data
 The security of Your Personal Data is important to Us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While We strive to use commercially acceptable means to protect Your Personal Data, We cannot guarantee its absolute security.
 `;
