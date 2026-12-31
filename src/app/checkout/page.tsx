@@ -633,6 +633,19 @@ export default function CheckoutPage() {
                                                         {pm.type === "crypto" ? CRYPTO_CHECKOUT_INSTRUCTIONS : pm.instructions}
                                                     </p>
                                                     {pm.type === "crypto" && (
+                                                        <p className="mt-2.5 text-xs font-semibold text-slate-600 dark:text-slate-400">
+                                                            New to crypto?{" "}
+                                                            <Link
+                                                                href="/how-to-pay-with-crypto"
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="font-bold text-primary underline underline-offset-2 hover:text-primary/80"
+                                                            >
+                                                                Read our step-by-step payment guide →
+                                                            </Link>
+                                                        </p>
+                                                    )}
+                                                    {pm.type === "crypto" && (
                                                         <div className="mt-4 space-y-2">
                                                             <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Exact amount for this ${total.toFixed(2)} order</p>
                                                             {cryptoQuotesLoading && (

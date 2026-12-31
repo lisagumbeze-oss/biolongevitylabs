@@ -19,7 +19,10 @@ export default function CryptoDiscountBanner() {
                 <Link href="/shop" className="font-semibold text-white underline-offset-2 hover:underline">
                     Save {CRYPTO_DISCOUNT_PERCENT}% when you pay with cryptocurrency.
                 </Link>
-                <span className="text-slate-300"> The discount applies to the product total at checkout.</span>
+                <span className="text-slate-300"> The discount applies to the product total at checkout. </span>
+                <Link href="/how-to-pay-with-crypto" className="font-semibold text-sky-400 underline underline-offset-2 hover:text-sky-300">
+                    How to pay →
+                </Link>
             </p>
         </div>
     );

@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { Truck, ShieldCheck, RefreshCcw, CreditCard, UserCheck, HeartHandshake } from 'lucide-react';
 import { CRYPTO_DISCOUNT_PERCENT } from '@/config/payments';
 
@@ -98,7 +99,10 @@ export default function ShippingAndPaymentsPage() {
                                 We currently accept secure manual payments including Bank Transfer, Zelle, Venmo, CashApp, and cryptocurrency.
                             </p>
                             <p>
-                                <strong>Cryptocurrency orders receive {CRYPTO_DISCOUNT_PERCENT}% off the product total.</strong> Shipping is charged at the normal rate. The discount is applied automatically at checkout when cryptocurrency is selected.
+                                <strong>Cryptocurrency orders receive {CRYPTO_DISCOUNT_PERCENT}% off the product total.</strong> Shipping is charged at the normal rate. The discount is applied automatically at checkout when cryptocurrency is selected.{' '}
+                                <Link href="/how-to-pay-with-crypto" className="font-bold text-primary underline underline-offset-2 hover:text-primary/80">
+                                    Read our step-by-step How to Pay with Crypto guide →
+                                </Link>
                             </p>
                             <p>
                                 We offer individual pricing. Please see our products pages for quantity discounts via product variations. Please contact us by email for large bulk discounts.

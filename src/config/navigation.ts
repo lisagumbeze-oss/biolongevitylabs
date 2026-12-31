@@ -23,6 +23,7 @@ export const headerDropdowns: NavDropdown[] = [
       { href: "/resources/peptide-calculator", label: "Peptide Calculator" },
       { href: "/peptide-guide", label: "Peptide Guide" },
       { href: "/protocol-finder", label: "Protocol Finder" },
+      { href: "/how-to-pay-with-crypto", label: "How to Pay with Crypto" },
     ],
   },
 ];
@@ -74,6 +75,7 @@ export const footerSections: FooterSection[] = [
       { href: "/support", label: "Customer Service" },
       { href: "/support/faq", label: "FAQ" },
       { href: "/shipping-and-payments", label: "Shipping & Payments" },
+      { href: "/how-to-pay-with-crypto", label: "How to Pay with Crypto" },
       { href: "/refunds", label: "Refunds & Returns" },
       { href: "/terms", label: "Terms & Conditions" },
       { label: "Privacy Policy", modal: "privacy" },
