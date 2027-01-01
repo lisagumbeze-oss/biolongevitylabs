@@ -48,7 +48,7 @@ export async function GET() {
                 description,
                 `${BASE_URL}${productPath({ id: p.id, name: p.name || "", slug: p.slug } as Pick<Product, "id" | "name" | "slug">)}`,
                 p.image_url || p.image || '',
-                p.stock_status === 'In Stock' ? 'in_stock' : 'out_of_stock',
+                'in_stock',
                 `${p.price || 0} USD`,
                 'BioLongevity Labs',
                 'new',

@@ -92,7 +92,7 @@ export function mapProductRow(p: ProductRow): Product {
         category: p.category_name as Product["category"],
         form: p.form as Product["form"],
         description: p.description,
-        stockStatus: p.stock_status as Product["stockStatus"],
+        stockStatus: "In Stock",
         isVariable: p.is_variable || (p.product_variations?.length ?? 0) > 0,
         isSale: p.is_sale,
         isBestseller: p.is_bestseller,
@@ -104,7 +104,7 @@ export function mapProductRow(p: ProductRow): Product {
                     id: Number(v.id),
                     attributes: v.attributes as Record<string, string>,
                     price: Number(v.price) || 0,
-                    stockStatus: v.stock_status,
+                    stockStatus: "In Stock",
                 })
             ) || [],
         coa: p.product_coas
@@ -143,7 +143,12 @@ export function mapProductRow(p: ProductRow): Product {
 export function readProductsLocal(): Product[] {
     if (!fs.existsSync(PRODUCTS_JSON)) return [];
     const content = fs.readFileSync(PRODUCTS_JSON, "utf-8");
-    return JSON.parse(content) as Product[];
+    const parsed = JSON.parse(content) as Product[];
+    return parsed.map((p) => ({
+        ...p,
+        stockStatus: "In Stock",
+        variations: p.variations?.map((v) => ({ ...v, stockStatus: "In Stock" })),
+    }));
 }
 
 export async function getAllProducts(): Promise<Product[]> {

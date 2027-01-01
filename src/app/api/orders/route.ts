@@ -166,13 +166,6 @@ async function recalculateAuthoritativeOrder(orderData: any) {
 
     const priced = priceCartLines(authoritativeCartItems, wholesaleConfig, pricingInputsById);
 
-    const stockProblem = priced.lines.find((l) => l.pricing.exceedsStock);
-    if (stockProblem) {
-        throw new Error(
-            `${stockProblem.item.name}: ${stockProblem.pricing.stockMessage || 'Insufficient stock'}`
-        );
-    }
-
     const updatedFullItems = rawItems.map((raw: any, idx: number) => {
         const line = priced.lines[idx];
         const meta = catalogMetaByIndex[idx];

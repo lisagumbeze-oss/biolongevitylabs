@@ -96,10 +96,7 @@ export default async function ProductDetailsPage({ params }: Props) {
             priceCurrency: "USD",
             price: priced.unitPrice.toFixed(2),
             priceValidUntil: "2026-12-31",
-            availability:
-                product.stockStatus === "Out of Stock"
-                    ? "https://schema.org/OutOfStock"
-                    : "https://schema.org/InStock",
+            availability: "https://schema.org/InStock",
             itemCondition: "https://schema.org/NewCondition",
             eligibleQuantity: {
                 "@type": "QuantitativeValue",
@@ -139,10 +136,7 @@ export default async function ProductDetailsPage({ params }: Props) {
                   priceCurrency: "USD",
                   price: fromCents(Math.round(baseDisplayPrice * 100)).toFixed(2),
                   priceValidUntil: "2026-12-31",
-                  availability:
-                      product.stockStatus === "Out of Stock"
-                          ? "https://schema.org/OutOfStock"
-                          : "https://schema.org/InStock",
+                  availability: "https://schema.org/InStock",
                   itemCondition: "https://schema.org/NewCondition",
                   seller: {
                       "@type": "Organization",

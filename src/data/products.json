@@ -29,7 +29,7 @@
         "form": "Vial",
         "description": "<p class=\"whitespace-normal break-words\">Looking for <strong>where can I buy Follistatin (FLGR242) (10mg) Subscription in USA</strong>? BioLongevity Labs lists this research SKU for qualified laboratory use, with fulfillment across the United States. High-purity Follistatin glycoprotein for muscle mass tissue research.</p><p class=\"whitespace-normal break-words\"><strong>How to buy Follistatin (FLGR242) (10mg) Subscription in New York, Illinois, or Arizona:</strong> choose your option on this page, complete research-use-only checkout, and we ship to research buyers nationwide. Labs in California, Texas, and Florida use the same catalog flow.</p><p class=\"whitespace-normal break-words\"><strong>How much for Follistatin (FLGR242) (10mg) Subscription in California?</strong> Pricing is listed on this page and updates with batch availability—compare options before you order. For research use only. Not for human consumption. Review the COA on the product page before procurement.</p>",
         "isSale": false,
-        "stockStatus": "Out of Stock",
+        "stockStatus": "In Stock",
         "isVariable": true,
         "variables": [
             {
@@ -49,7 +49,7 @@
                     "Quantity": "2-vials"
                 },
                 "price": 449.1,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             },
             {
                 "id": 239121,
@@ -57,7 +57,7 @@
                     "Quantity": "4-vials"
                 },
                 "price": 898.2,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             },
             {
                 "id": 239122,
@@ -65,7 +65,7 @@
                     "Quantity": "6-vials"
                 },
                 "price": 1347.3,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             },
             {
                 "id": 239123,
@@ -73,7 +73,7 @@
                     "Quantity": "8-vials"
                 },
                 "price": 1796.4,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             }
         ],
         "slug": "follistatin-flgr242-10mg-subscription"
@@ -342,7 +342,7 @@
         "form": "Capsule",
         "description": "<p class=\"whitespace-normal break-words\">Looking for <strong>where can I buy BioScavenger (SkQ1) in USA</strong>? BioLongevity Labs lists this research SKU for qualified laboratory use, with fulfillment across the United States. BioScavenger (Visomitin, SkQ1 Bromide) is a mitochondria-targeted antioxidant that possesses a unique combination of high mitochondrion membrane penetrating property and potent antioxidant activity.</p><p class=\"whitespace-normal break-words\"><strong>How to buy BioScavenger (SkQ1) in Georgia, Washington, or Colorado:</strong> choose your option on this page, complete research-use-only checkout, and we ship to research buyers nationwide. Labs in Pennsylvania, Michigan, and Ohio use the same catalog flow.</p><p class=\"whitespace-normal break-words\"><strong>How much for BioScavenger (SkQ1) in Ohio?</strong> Pricing is listed on this page and updates with batch availability—compare options before you order. For research use only. Not for human consumption. Review the COA on the product page before procurement.</p>",
         "isSale": false,
-        "stockStatus": "Out of Stock",
+        "stockStatus": "In Stock",
         "isVariable": false,
         "variables": [],
         "variations": [],
@@ -382,7 +382,7 @@
         "form": "Vial",
         "description": "<p class=\"whitespace-normal break-words\">Looking for <strong>where can I buy Lepto3GR (50mcg) in USA</strong>? BioLongevity Labs lists this research SKU for qualified laboratory use, with fulfillment across the United States. Lepto3GR is an experimental peptide small molecule designed to act as a receptor agonist for three endogenous peptide hormones: Glucagon-like peptide-1 (GLP-1), glucose-dependent insulinotropic polypeptide (GIP), and glucagon (GCG).</p><p class=\"whitespace-normal break-words\"><strong>How to buy Lepto3GR (50mcg) in New York, Illinois, or Arizona:</strong> choose your option on this page, complete research-use-only checkout, and we ship to research buyers nationwide. Labs in Massachusetts, North Carolina, and Arizona use the same catalog flow.</p><p class=\"whitespace-normal break-words\"><strong>How much for Lepto3GR (50mcg) in Pennsylvania?</strong> Pricing is listed on this page and updates with batch availability—compare options before you order. For research use only. Not for human consumption. Review the COA on the product page before procurement.</p>",
         "isSale": false,
-        "stockStatus": "Out of Stock",
+        "stockStatus": "In Stock",
         "isVariable": false,
         "variables": [
             {
@@ -407,7 +407,7 @@
         "form": "Vial",
         "description": "<p class=\"whitespace-normal break-words\">Looking for <strong>where can I buy SlimAssist (FLGR 2MG / 250mcg B Complex) in USA</strong>? BioLongevity Labs lists this research SKU for qualified laboratory use, with fulfillment across the United States. High-purity Follistatin glycoprotein for muscle mass tissue research.</p><p class=\"whitespace-normal break-words\"><strong>How to buy SlimAssist (FLGR 2MG / 250mcg B Complex) in Ohio, Georgia, or Pennsylvania:</strong> choose your option on this page, complete research-use-only checkout, and we ship to research buyers nationwide. Labs in New York, Illinois, and Arizona use the same catalog flow.</p><p class=\"whitespace-normal break-words\"><strong>How much for SlimAssist (FLGR 2MG / 250mcg B Complex) in Washington?</strong> Pricing is listed on this page and updates with batch availability—compare options before you order. For research use only. Not for human consumption. Review the COA on the product page before procurement.</p>",
         "isSale": false,
-        "stockStatus": "Out of Stock",
+        "stockStatus": "In Stock",
         "isVariable": true,
         "variables": [
             {
@@ -427,7 +427,7 @@
                     "Quantity": "1-month-supply"
                 },
                 "price": 799,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             },
             {
                 "id": 155406,
@@ -435,7 +435,7 @@
                     "Quantity": "3-month-supply"
                 },
                 "price": 2397,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             },
             {
                 "id": 155407,
@@ -443,7 +443,7 @@
                     "Quantity": "6-month-supply"
                 },
                 "price": 4794,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             },
             {
                 "id": 155408,
@@ -451,7 +451,7 @@
                     "Quantity": "12-month-supply"
                 },
                 "price": 9588,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             }
         ],
         "slug": "slimassist-flgr-2mg-250mcg-b-complex"
@@ -486,7 +486,7 @@
         "form": "Vial",
         "description": "<p class=\"whitespace-normal break-words\">Looking for <strong>where can I buy FLGR242 (Single Vial) in USA</strong>? BioLongevity Labs lists this research SKU for qualified laboratory use, with fulfillment across the United States. FLGR242 (Single Vial) is a research-grade catalog SKU for qualified laboratory use.</p><p class=\"whitespace-normal break-words\"><strong>How to buy FLGR242 (Single Vial) in North Carolina, Massachusetts, or Texas:</strong> choose your option on this page, complete research-use-only checkout, and we ship to research buyers nationwide. Labs in Pennsylvania, Michigan, and Ohio use the same catalog flow.</p><p class=\"whitespace-normal break-words\"><strong>How much for FLGR242 (Single Vial) in Michigan?</strong> Pricing is listed on this page and updates with batch availability—compare options before you order. For research use only. Not for human consumption. Review the COA on the product page before procurement.</p>",
         "isSale": false,
-        "stockStatus": "Out of Stock",
+        "stockStatus": "In Stock",
         "isVariable": false,
         "variables": [],
         "variations": [],
@@ -504,7 +504,7 @@
         "form": "Vial",
         "description": "<p class=\"whitespace-normal break-words\">Looking for <strong>where can I buy Klotho (alphaKlothoLR) (Single Vial) in USA</strong>? BioLongevity Labs lists this research SKU for qualified laboratory use, with fulfillment across the United States. Klotho (alphaKlothoLR) (Single Vial) is a research-grade catalog SKU for qualified laboratory use.</p><p class=\"whitespace-normal break-words\"><strong>How to buy Klotho (alphaKlothoLR) (Single Vial) in California, Florida, or New York:</strong> choose your option on this page, complete research-use-only checkout, and we ship to research buyers nationwide. Labs in Colorado, Washington, and Georgia use the same catalog flow.</p><p class=\"whitespace-normal break-words\"><strong>How much for Klotho (alphaKlothoLR) (Single Vial) in North Carolina?</strong> Pricing is listed on this page and updates with batch availability—compare options before you order. For research use only. Not for human consumption. Review the COA on the product page before procurement.</p>",
         "isSale": false,
-        "stockStatus": "Out of Stock",
+        "stockStatus": "In Stock",
         "isVariable": false,
         "variables": [],
         "variations": [],
@@ -925,7 +925,7 @@
                     "Count": "60-capsules"
                 },
                 "price": 232,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             }
         ],
         "slug": "bioretina-a-11-retina-peptide-bioregulator-visoluten"
@@ -1019,7 +1019,7 @@
                     "Count": "60-capsules"
                 },
                 "price": 220,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             }
         ],
         "slug": "bioprostate-a-16-prostate-peptide-bioregulator-libidon"
@@ -1442,7 +1442,7 @@
                     "Count": "60-capsules"
                 },
                 "price": 216,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             }
         ],
         "slug": "biokidney-a-9-kidney-peptide-bioregulator-pielotax"
@@ -1600,7 +1600,7 @@
         "form": "Capsule",
         "description": "<p class=\"whitespace-normal break-words\">Looking for <strong>where can I buy BioBloodVessels – A-3 Blood Vessels Peptide Bioregulator (Ventfort) in USA</strong>? BioLongevity Labs lists this research SKU for qualified laboratory use, with fulfillment across the United States. BioBloodVessels is a natural peptide bioregulator complex derived from the blood vessels of young animals, formulated to support and help regulate the vascular system.</p><p class=\"whitespace-normal break-words\"><strong>How to buy BioBloodVessels – A-3 Blood Vessels Peptide Bioregulator (Ventfort) in New York, Illinois, or Arizona:</strong> choose your option on this page, complete research-use-only checkout, and we ship to research buyers nationwide. Labs in California, Texas, and Florida use the same catalog flow.</p><p class=\"whitespace-normal break-words\"><strong>How much for BioBloodVessels – A-3 Blood Vessels Peptide Bioregulator (Ventfort) in Colorado?</strong> Pricing is listed on this page and updates with batch availability—compare options before you order. For research use only. Not for human consumption. Review the COA on the product page before procurement.</p>",
         "isSale": false,
-        "stockStatus": "Out of Stock",
+        "stockStatus": "In Stock",
         "isVariable": true,
         "variables": [
             {
@@ -1622,7 +1622,7 @@
                     "Count": "20-capsules"
                 },
                 "price": 108.8,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             },
             {
                 "id": 52477,
@@ -1630,7 +1630,7 @@
                     "Count": "60-capsules"
                 },
                 "price": 236,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             }
         ],
         "slug": "biobloodvessels-a-3-blood-vessels-peptide-bioregulator-ventfort"
@@ -2339,7 +2339,7 @@
                     "Count": "60-capsules"
                 },
                 "price": 165,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             }
         ],
         "slug": "bonothyrk-a-21-parathyroid-peptide-bioregulator-capsules"
@@ -2501,7 +2501,7 @@
                     "Count": "60-capsules"
                 },
                 "price": 165,
-                "stockStatus": "Out of Stock"
+                "stockStatus": "In Stock"
             }
         ],
         "slug": "taxorest-a-19-lung-peptide-bioregulator-capsules"
@@ -2516,7 +2516,7 @@
         "category": "Peptide Capsules",
         "form": "Capsule",
         "description": "<p class=\"whitespace-normal break-words\">Looking for <strong>where can I buy Fat Loss Research Bundle in USA</strong>? BioLongevity Labs lists this research SKU for qualified laboratory use, with fulfillment across the United States. Fat Loss Research Bundle is a research-grade catalog SKU for qualified laboratory use.</p><p class=\"whitespace-normal break-words\"><strong>How to buy Fat Loss Research Bundle in New York, Illinois, or Arizona:</strong> choose your option on this page, complete research-use-only checkout, and we ship to research buyers nationwide. Labs in Colorado, Washington, and Georgia use the same catalog flow.</p><p class=\"whitespace-normal break-words\"><strong>How much for Fat Loss Research Bundle in North Carolina?</strong> Pricing is listed on this page and updates with batch availability—compare options before you order. For research use only. Not for human consumption. Review the COA on the product page before procurement.</p>",
-        "stockStatus": "Out of Stock",
+        "stockStatus": "In Stock",
         "isVariable": false,
         "isSale": false,
         "isBestseller": false,
@@ -2535,7 +2535,7 @@
         "category": "Peptide Capsules",
         "form": "Capsule",
         "description": "<p class=\"whitespace-normal break-words\">Looking for <strong>where can I buy Obesity Research Bundle in USA</strong>? BioLongevity Labs lists this research SKU for qualified laboratory use, with fulfillment across the United States. Obesity Research Bundle is a research-grade catalog SKU for qualified laboratory use.</p><p class=\"whitespace-normal break-words\"><strong>How to buy Obesity Research Bundle in Ohio, Georgia, or Pennsylvania:</strong> choose your option on this page, complete research-use-only checkout, and we ship to research buyers nationwide. Labs in Massachusetts, North Carolina, and Arizona use the same catalog flow.</p><p class=\"whitespace-normal break-words\"><strong>How much for Obesity Research Bundle in Massachusetts?</strong> Pricing is listed on this page and updates with batch availability—compare options before you order. For research use only. Not for human consumption. Review the COA on the product page before procurement.</p>",
-        "stockStatus": "Out of Stock",
+        "stockStatus": "In Stock",
         "isVariable": false,
         "isSale": false,
         "isBestseller": false,
@@ -2592,7 +2592,7 @@
         "category": "Peptide Capsules",
         "form": "Capsule",
         "description": "<p class=\"whitespace-normal break-words\">Looking for <strong>where can I buy Cardiovascular Heart Research Bundle in USA</strong>? BioLongevity Labs lists this research SKU for qualified laboratory use, with fulfillment across the United States. Cardiovascular Heart Research Bundle is a research-grade catalog SKU for qualified laboratory use.</p><p class=\"whitespace-normal break-words\"><strong>How to buy Cardiovascular Heart Research Bundle in California, Florida, or New York:</strong> choose your option on this page, complete research-use-only checkout, and we ship to research buyers nationwide. Labs in Pennsylvania, Michigan, and Ohio use the same catalog flow.</p><p class=\"whitespace-normal break-words\"><strong>How much for Cardiovascular Heart Research Bundle in Texas?</strong> Pricing is listed on this page and updates with batch availability—compare options before you order. For research use only. Not for human consumption. Review the COA on the product page before procurement.</p>",
-        "stockStatus": "Out of Stock",
+        "stockStatus": "In Stock",
         "isVariable": false,
         "isSale": false,
         "isBestseller": false,

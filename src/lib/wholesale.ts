@@ -313,26 +313,9 @@ function computeTierUnitPriceCents(baseCents: number, tier: WholesaleTier): numb
 }
 
 function checkStockLimit(
-    product: Pick<WholesaleProductInput, 'stockStatus' | 'stockQuantity'>,
-    qty: number
+    _product: Pick<WholesaleProductInput, 'stockStatus' | 'stockQuantity'>,
+    _qty: number
 ): { exceedsStock: boolean; stockMessage: string | null } {
-    if (product.stockStatus === 'Out of Stock') {
-        return { exceedsStock: true, stockMessage: 'Currently out of stock.' };
-    }
-    if (product.stockStatus === 'Coming Soon') {
-        return { exceedsStock: true, stockMessage: 'Coming soon — not yet available for order.' };
-    }
-    if (
-        typeof product.stockQuantity === 'number' &&
-        Number.isFinite(product.stockQuantity) &&
-        product.stockQuantity >= 0 &&
-        qty > product.stockQuantity
-    ) {
-        return {
-            exceedsStock: true,
-            stockMessage: `Only ${product.stockQuantity} units currently in stock.`,
-        };
-    }
     return { exceedsStock: false, stockMessage: null };
 }
 

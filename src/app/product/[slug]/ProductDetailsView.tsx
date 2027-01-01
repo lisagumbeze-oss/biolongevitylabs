@@ -264,12 +264,7 @@ export default function ProductDetailsView({ slug, initialProduct = null }: Prop
         });
     }, [product, quantity, wholesaleConfig, effectiveUnitBasePrice, originalPrice]);
 
-    const isStockBlocked = Boolean(
-        linePricing?.exceedsStock ||
-        selectedVariation?.stockStatus === 'Out of Stock' ||
-        product?.stockStatus === 'Out of Stock' ||
-        product?.stockStatus === 'Coming Soon'
-    );
+    const isStockBlocked = false;
 
     useEffect(() => {
         if (!product || !linePricing?.tier || linePricing.discountPercent <= 0) return;
@@ -425,15 +420,9 @@ export default function ProductDetailsView({ slug, initialProduct = null }: Prop
                                 </div>
                                 <div className="h-4 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>
                                 <div className="flex items-center gap-2">
-                                    <span className={`w-2 h-2 rounded-full animate-pulse ${
-                                        product.stockStatus === 'In Stock' ? 'bg-emerald-500' : 
-                                        product.stockStatus === 'Low Stock' ? 'bg-amber-500' : 'bg-rose-500'
-                                    }`}></span>
-                                    <span className={`text-xs font-bold uppercase tracking-widest ${
-                                        product.stockStatus === 'In Stock' ? 'text-emerald-600' : 
-                                        product.stockStatus === 'Low Stock' ? 'text-amber-600' : 'text-rose-600'
-                                    }`}>
-                                        {product.stockStatus || 'In Stock'}
+                                    <span className="w-2 h-2 rounded-full animate-pulse bg-emerald-500"></span>
+                                    <span className="text-xs font-bold uppercase tracking-widest text-emerald-600">
+                                        In Stock
                                     </span>
                                 </div>
                                 <div className="h-4 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block"></div>

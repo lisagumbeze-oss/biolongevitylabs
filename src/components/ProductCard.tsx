@@ -74,7 +74,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
     const tiers = getTiers({ id, category, stockStatus }, wholesaleConfig);
     const maxDiscount = getMaxDiscountPercent({ id, category, stockStatus }, wholesaleConfig);
     const hasWholesale = tiers.length > 0 && maxDiscount > 0;
-    const isInStock = stockStatus !== "Out of Stock" && stockStatus !== "Coming Soon";
+    const isInStock = true;
     const basePrice = isVariable && minPrice ? minPrice : price;
 
     const livePricing = getUnitPrice(
@@ -201,11 +201,6 @@ const ProductCard: React.FC<ProductCardProps> = ({
                         {isSale && (
                             <span className="bg-rose-500 text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-lg shadow-rose-500/20 w-fit">
                                 Sale
-                            </span>
-                        )}
-                        {stockStatus === 'Low Stock' && (
-                            <span className="bg-orange-500 text-white text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg shadow-lg shadow-orange-500/20 w-fit">
-                                Low Stock
                             </span>
                         )}
                         {isVariable && (

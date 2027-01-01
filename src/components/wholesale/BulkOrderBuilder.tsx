@@ -222,10 +222,6 @@ export default function BulkOrderBuilder({
                 warnings.push(`SKU or product not found: "${rawKey}"`);
                 continue;
             }
-            if (match.stockStatus === "Out of Stock" || match.stockStatus === "Coming Soon") {
-                warnings.push(`${match.name} is ${match.stockStatus} and was skipped.`);
-                continue;
-            }
             nextQuantities[match.id] = (nextQuantities[match.id] || 0) + parsedQty;
             matchedCount += 1;
         }
@@ -244,12 +240,6 @@ export default function BulkOrderBuilder({
     const handleAddAllToCart = () => {
         if (pricedSummary.lines.length === 0) {
             toast.error("Enter quantities for at least one compound first.");
-            return;
-        }
-
-        const blocked = pricedSummary.lines.find((l) => l.pricing.exceedsStock);
-        if (blocked) {
-            toast.error(`${blocked.item.name}: ${blocked.pricing.stockMessage}`);
             return;
         }
 
@@ -443,9 +433,7 @@ export default function BulkOrderBuilder({
                                             const displayUnitPrice = activeLine
                                                 ? formatMoney(activeLine.pricing.unitPriceCents, currency)
                                                 : formatMoney(Math.round(price * 100), currency);
-                                            const outOfStock =
-                                                product.stockStatus === "Out of Stock" ||
-                                                product.stockStatus === "Coming Soon";
+                                            const outOfStock = false;
 
                                             return (
                                                 <tr key={product.id} className={qty > 0 ? "bg-primary/[0.03]" : "hover:bg-slate-50/70"}>
@@ -580,9 +568,7 @@ export default function BulkOrderBuilder({
                                     const displayUnitPrice = activeLine
                                         ? formatMoney(activeLine.pricing.unitPriceCents, currency)
                                         : formatMoney(Math.round(price * 100), currency);
-                                    const outOfStock =
-                                        product.stockStatus === "Out of Stock" ||
-                                        product.stockStatus === "Coming Soon";
+                                    const outOfStock = false;
 
                                     return (
                                         <div

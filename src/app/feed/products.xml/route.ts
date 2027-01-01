@@ -41,7 +41,7 @@ export async function GET() {
             } as Pick<Product, "id" | "name" | "slug">)}`;
             const imageLink = (p.image_url || p.image || '').replace(/&/g, '&amp;');
             const price = `${p.price || 0} USD`;
-            const availability = p.stock_status === 'In Stock' ? 'in_stock' : 'out_of_stock';
+            const availability = 'in_stock';
             const brand = 'BioLongevity Labs';
             const condition = 'new';
 
