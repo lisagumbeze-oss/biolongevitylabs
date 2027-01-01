@@ -13,7 +13,7 @@ import { getServerWholesaleConfig } from "@/lib/wholesale-server";
 import { fromCents, getTiers, getUnitPrice } from "@/lib/wholesale";
 import ProductDetailsView from "./ProductDetailsView";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 interface Props {
     params: Promise<{ slug: string }>;

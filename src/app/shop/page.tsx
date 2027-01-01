@@ -4,7 +4,7 @@ import { getAllProducts } from "@/lib/catalog-product";
 import { assignSlugsToProducts, productPath } from "@/lib/product-slug";
 import { SITE_URL, WEBSITE_ID } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function ShopPage() {
   const products = await getAllProducts().catch(() => []);

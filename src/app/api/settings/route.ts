@@ -38,13 +38,17 @@ export async function GET() {
                 .single();
 
             if (!error && data?.config) {
-                return NextResponse.json(data.config);
+                return NextResponse.json(data.config, {
+                    headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600' },
+                });
             }
         }
 
         // Fallback to local
         const settings = readSettingsLocal();
-        return NextResponse.json(settings);
+        return NextResponse.json(settings, {
+            headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600' },
+        });
     } catch (error) {
         console.error('Settings GET Error:', error);
         return NextResponse.json({ error: 'Failed to fetch settings' }, { status: 500 });

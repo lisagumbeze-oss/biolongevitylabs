@@ -21,7 +21,7 @@ import WholesaleBuilderShell from "@/components/wholesale/WholesaleBuilderShell"
 import WholesaleInquiryForm from "@/components/wholesale/WholesaleInquiryForm";
 import WholesalePageTracker from "@/components/wholesale/WholesalePageTracker";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function WholesalePage() {
     const [products, settings, wholesaleConfig] = await Promise.all([

@@ -16,7 +16,9 @@ export async function GET(_request: Request, context: RouteContext) {
             return NextResponse.json({ error: "Product not found" }, { status: 404 });
         }
 
-        return NextResponse.json(product);
+        return NextResponse.json(product, {
+            headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600" },
+        });
     } catch (error: unknown) {
         console.error("API Error (GET product):", error instanceof Error ? error.message : String(error));
         return NextResponse.json({ error: "Failed to fetch product" }, { status: 500 });

@@ -4,7 +4,7 @@ import HomeLcpPreload from "@/components/HomeLcpPreload";
 import { getAllProducts } from "@/lib/catalog-product";
 import { SITE_URL, OG_IMAGE } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "How to Buy Research Peptides in USA | BioLongevity Labs",

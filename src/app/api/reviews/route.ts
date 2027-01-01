@@ -90,11 +90,18 @@ export async function GET(request: Request) {
                 .order('created_at', { ascending: false });
 
             if (error) throw error;
-            return NextResponse.json(data);
+            return NextResponse.json(data, {
+                headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600' },
+            });
         } else {
             const reviews = readLocal(REVIEWS_JSON);
             const filtered = reviews.filter((r: any) => r.product_id === productId && r.status === 'approved');
-            return NextResponse.json(filtered.sort((a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()));
+            return NextResponse.json(
+                filtered.sort((a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()),
+                {
+                    headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600' },
+                }
+            );
         }
     } catch (error) {
         console.error('Reviews API Error (GET):', error);

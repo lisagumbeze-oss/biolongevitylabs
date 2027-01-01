@@ -8,7 +8,7 @@ import { getPublishedResearchPosts, slugifyCategory } from "@/lib/research-posts
 import { canonicalPath } from "@/lib/seo";
 import { SITE_URL, OG_IMAGE } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata({
   params,

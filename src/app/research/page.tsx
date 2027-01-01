@@ -6,7 +6,7 @@ import { getPublishedResearchPosts, slugifyCategory } from "@/lib/research-posts
 import ResearchSearchBar from "@/components/research/ResearchSearchBar";
 import { SITE_URL } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const POSTS_PER_PAGE = 12;
 

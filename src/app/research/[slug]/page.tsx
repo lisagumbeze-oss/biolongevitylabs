@@ -23,7 +23,7 @@ import { estimateReadingTime, extractTocHeadings, renderMarkdown } from "@/lib/m
 import { SITE_URL } from "@/lib/site";
 import { ORG_ID, WEBSITE_ID } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 function toAbsoluteUrl(url: string): string {
   if (!url) return `${SITE_URL}/og-image.png`;

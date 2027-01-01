@@ -55,7 +55,9 @@ interface VariationRow {
 export async function GET() {
     try {
         const products = await getAllProducts();
-        return NextResponse.json(products);
+        return NextResponse.json(products, {
+            headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600' },
+        });
     } catch (error: unknown) {
         console.error('API Error (GET):', error instanceof Error ? error.message : String(error));
         return NextResponse.json({ error: 'Failed to fetch products' }, { status: 500 });

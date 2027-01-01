@@ -12,7 +12,12 @@ export async function GET(request: Request) {
 
     try {
         const quotes = await getCryptoQuotes(usd);
-        return NextResponse.json({ usd: usd.toFixed(2), quotes });
+        return NextResponse.json(
+            { usd: usd.toFixed(2), quotes },
+            {
+                headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300' },
+            }
+        );
     } catch (error) {
         console.error('Crypto quote error:', error);
         return NextResponse.json({ error: 'Could not calculate cryptocurrency amounts' }, { status: 502 });
