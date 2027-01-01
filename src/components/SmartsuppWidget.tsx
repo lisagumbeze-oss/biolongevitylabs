@@ -38,13 +38,18 @@ window.smartsupp||(function(d) {
 })(document);
 `;
 
+function isExcludedRoute(pathname: string | null): boolean {
+  if (!pathname) return false;
+  return (
+    /^\/(admin|dashboard|emails-preview)(?:\/|$)/i.test(pathname) ||
+    /\/(admin|dashboard)(?:\/|$)/i.test(pathname)
+  );
+}
+
 export default function SmartsuppWidget() {
   const pathname = usePathname();
 
-  const isAdminPage =
-    pathname?.startsWith("/admin") ||
-    pathname?.startsWith("/dashboard") ||
-    pathname?.startsWith("/emails-preview");
+  const isAdminPage = isExcludedRoute(pathname);
 
   const shouldLoad = !isAdminPage;
 
@@ -91,31 +96,22 @@ export default function SmartsuppWidget() {
   }, [shouldLoad]);
 
   useEffect(() => {
-    const forceHideWidget = () => {
-      if (typeof document === "undefined") return;
-      document
-        .querySelectorAll<HTMLElement>(
-          'iframe[src*="smartsuppchat"], [id*="smartsupp"], [class*="smartsupp"]'
-        )
-        .forEach((node) => {
-          node.style.setProperty("display", "none", "important");
-          node.style.setProperty("visibility", "hidden", "important");
-          node.style.setProperty("opacity", "0", "important");
-          node.style.setProperty("pointer-events", "none", "important");
-        });
-    };
+    if (typeof document === "undefined") return;
 
     if (isAdminPage) {
+      document.documentElement.setAttribute("data-hide-smartsupp", "true");
       if (typeof window.smartsupp === "function") {
         try {
+          window.smartsupp("chat:close");
           window.smartsupp("chat:hide");
         } catch {
           /* not initialized */
         }
       }
-      forceHideWidget();
       return;
     }
+
+    document.documentElement.removeAttribute("data-hide-smartsupp");
 
     const showChat = () => {
       if (typeof window.smartsupp === "function") {
