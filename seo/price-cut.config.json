@@ -1,0 +1,25 @@
+{
+  "mode": "permanent",
+  "minPercent": 10,
+  "maxPercent": 15,
+  "stepPercent": 0.5,
+  "distribution": "uniform",
+  "seed": "biolongevity-labs-2027-01-01-cut-v1",
+  "marginFloorPercent": 10,
+  "rounding": {
+    "strategy": "storeDefault",
+    "endings": [".97", ".00"],
+    "increment": 0
+  },
+  "onSaleProducts": "adjustBoth",
+  "groupBy": "familyKey",
+  "excludeCategories": [],
+  "excludeProducts": [],
+  "minimumPrice": 100,
+  "showPriceDropBadge": true,
+  "showStrikethrough": false,
+  "scheduled": {
+    "start": null,
+    "end": null
+  }
+}

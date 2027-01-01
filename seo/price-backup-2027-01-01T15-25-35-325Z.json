@@ -1,0 +1,3016 @@
+{
+  "adjustmentId": "adj-2027-01-01T15-25-35-325Z",
+  "createdAt": "2027-01-01T15:25:35.325Z",
+  "seed": "biolongevity-labs-2027-01-01-cut-v1",
+  "mode": "permanent",
+  "supabase": {
+    "products": [
+      {
+        "id": "prod_104135",
+        "price": 599.91,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_104136",
+        "price": 1199.82,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_104156",
+        "price": 399.94,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_104157",
+        "price": 799.88,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_105629",
+        "price": 499,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_105646",
+        "price": 499,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_105727",
+        "price": 279.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_113121",
+        "price": 799,
+        "min_price": 799,
+        "max_price": 9588
+      },
+      {
+        "id": "prod_113124",
+        "price": 799,
+        "min_price": 799,
+        "max_price": 9588
+      },
+      {
+        "id": "prod_113645",
+        "price": 1199,
+        "min_price": 1199,
+        "max_price": 14388
+      },
+      {
+        "id": "prod_11929",
+        "price": 179.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_11933",
+        "price": 349.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_121566",
+        "price": 1799,
+        "min_price": 1799,
+        "max_price": 10794
+      },
+      {
+        "id": "prod_12461",
+        "price": 170,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_12462",
+        "price": 115,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_14074",
+        "price": 299.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_15284",
+        "price": 249,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_15321",
+        "price": 474.88,
+        "min_price": 474.88,
+        "max_price": 474.88
+      },
+      {
+        "id": "prod_15337",
+        "price": 454.91,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_15347",
+        "price": 194.94,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_15357",
+        "price": 329.91,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_15358",
+        "price": 264.91,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_15359",
+        "price": 379.88,
+        "min_price": 379.88,
+        "max_price": 379.88
+      },
+      {
+        "id": "prod_15361",
+        "price": 344.91,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_15364",
+        "price": 344.91,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_15365",
+        "price": 489.85,
+        "min_price": 489.85,
+        "max_price": 489.85
+      },
+      {
+        "id": "prod_153676",
+        "price": 2397,
+        "min_price": 2397,
+        "max_price": 28764
+      },
+      {
+        "id": "prod_15368",
+        "price": 444.88,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_153681",
+        "price": 7194,
+        "min_price": 7194,
+        "max_price": 14388
+      },
+      {
+        "id": "prod_153686",
+        "price": 5397,
+        "min_price": 5397,
+        "max_price": 10794
+      },
+      {
+        "id": "prod_15370",
+        "price": 489.88,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_15372",
+        "price": 194.94,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_155404",
+        "price": 799,
+        "min_price": 799,
+        "max_price": 9588
+      },
+      {
+        "id": "prod_155411",
+        "price": 249.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_18915",
+        "price": 259.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_18918",
+        "price": 94.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_18919",
+        "price": 74.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_19200",
+        "price": 279.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_19202",
+        "price": 64.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_201099",
+        "price": 64.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_20948",
+        "price": 395.91,
+        "min_price": 395.91,
+        "max_price": 395.91
+      },
+      {
+        "id": "prod_209938",
+        "price": 89,
+        "min_price": 89,
+        "max_price": 89
+      },
+      {
+        "id": "prod_213944",
+        "price": 719.2,
+        "min_price": 719.2,
+        "max_price": 1199.2
+      },
+      {
+        "id": "prod_219498",
+        "price": 199.97,
+        "min_price": 199.97,
+        "max_price": 199.97
+      },
+      {
+        "id": "prod_219499",
+        "price": 209.98,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_219500",
+        "price": 269.98,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_229417",
+        "price": 499,
+        "min_price": 499,
+        "max_price": 10179.6
+      },
+      {
+        "id": "prod_230039",
+        "price": 499,
+        "min_price": 499,
+        "max_price": 19161.6
+      },
+      {
+        "id": "prod_237365",
+        "price": 15000,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_26958",
+        "price": 64.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_26960",
+        "price": 74.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_26962",
+        "price": 79.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_26963",
+        "price": 79.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_26964",
+        "price": 79.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_26966",
+        "price": 94.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_26969",
+        "price": 79.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_26970",
+        "price": 79.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_26972",
+        "price": 79.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_26973",
+        "price": 84.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_26974",
+        "price": 84.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_31519",
+        "price": 199.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_31520",
+        "price": 169.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_36718",
+        "price": 299,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_36719",
+        "price": 450,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_3886",
+        "price": 69.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_39039",
+        "price": 249.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_39041",
+        "price": 199.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_39042",
+        "price": 199.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_39043",
+        "price": 249.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_39044",
+        "price": 199.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_4101",
+        "price": 69.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_4102",
+        "price": 69.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_4103",
+        "price": 69.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_4104",
+        "price": 69.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_4105",
+        "price": 69.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_421",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_422",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_423",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_424",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_425",
+        "price": 149,
+        "min_price": 149,
+        "max_price": 249
+      },
+      {
+        "id": "prod_426",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_427",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_428",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_429",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_430",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_431",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_432",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_433",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_434",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_435",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_436",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_437",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_438",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_439",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_440",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 199
+      },
+      {
+        "id": "prod_441",
+        "price": 85,
+        "min_price": 85,
+        "max_price": 165
+      },
+      {
+        "id": "prod_442",
+        "price": 75,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_443",
+        "price": 325.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_444",
+        "price": 325.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_44436",
+        "price": 449.97,
+        "min_price": 449.97,
+        "max_price": 449.97
+      },
+      {
+        "id": "prod_455",
+        "price": 279.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_4817",
+        "price": 199.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_4818",
+        "price": 179.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_52426",
+        "price": 106,
+        "min_price": 106,
+        "max_price": 226
+      },
+      {
+        "id": "prod_52429",
+        "price": 104,
+        "min_price": 104,
+        "max_price": 216
+      },
+      {
+        "id": "prod_52432",
+        "price": 100,
+        "min_price": 100,
+        "max_price": 208
+      },
+      {
+        "id": "prod_52435",
+        "price": 106,
+        "min_price": 106,
+        "max_price": 220
+      },
+      {
+        "id": "prod_52438",
+        "price": 223.5,
+        "min_price": 223.5,
+        "max_price": 373.5
+      },
+      {
+        "id": "prod_52441",
+        "price": 94,
+        "min_price": 94,
+        "max_price": 186
+      },
+      {
+        "id": "prod_52447",
+        "price": 104,
+        "min_price": 104,
+        "max_price": 220
+      },
+      {
+        "id": "prod_52450",
+        "price": 104,
+        "min_price": 104,
+        "max_price": 216
+      },
+      {
+        "id": "prod_52453",
+        "price": 108,
+        "min_price": 108,
+        "max_price": 232
+      },
+      {
+        "id": "prod_52456",
+        "price": 114,
+        "min_price": 114,
+        "max_price": 247.5
+      },
+      {
+        "id": "prod_52459",
+        "price": 104,
+        "min_price": 104,
+        "max_price": 220
+      },
+      {
+        "id": "prod_52462",
+        "price": 104,
+        "min_price": 104,
+        "max_price": 216
+      },
+      {
+        "id": "prod_52465",
+        "price": 104,
+        "min_price": 104,
+        "max_price": 220
+      },
+      {
+        "id": "prod_52468",
+        "price": 104,
+        "min_price": 104,
+        "max_price": 216
+      },
+      {
+        "id": "prod_52471",
+        "price": 108,
+        "min_price": 108,
+        "max_price": 228
+      },
+      {
+        "id": "prod_52475",
+        "price": 108.8,
+        "min_price": 108.8,
+        "max_price": 236
+      },
+      {
+        "id": "prod_52478",
+        "price": 108,
+        "min_price": 108,
+        "max_price": 232
+      },
+      {
+        "id": "prod_52481",
+        "price": 114,
+        "min_price": 114,
+        "max_price": 247.5
+      },
+      {
+        "id": "prod_52484",
+        "price": 106,
+        "min_price": 106,
+        "max_price": 220
+      },
+      {
+        "id": "prod_52487",
+        "price": 127.5,
+        "min_price": 127.5,
+        "max_price": 298.5
+      },
+      {
+        "id": "prod_52490",
+        "price": 127.5,
+        "min_price": 127.5,
+        "max_price": 247.5
+      },
+      {
+        "id": "prod_52493",
+        "price": 442,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_52494",
+        "price": 454.4,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_53884",
+        "price": 9.99,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_65888",
+        "price": 399.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_65890",
+        "price": 249.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_74390",
+        "price": 299.99,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_75058",
+        "price": 274.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_75060",
+        "price": 99.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_76864",
+        "price": 349.97,
+        "min_price": 349.97,
+        "max_price": 799.97
+      },
+      {
+        "id": "prod_mk677_10mg_50tab",
+        "price": 100,
+        "min_price": 100,
+        "max_price": 100
+      },
+      {
+        "id": "prod_zybio_5_amino_1mq_965790b6",
+        "price": 35.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_5_amino_nad_11bc1fe6",
+        "price": 35.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_ace_031_1mg_4dd37e9b",
+        "price": 82.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_acetic_acid_3ml_a6a86930",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 29.97
+      },
+      {
+        "id": "prod_zybio_acth_1_39_5mg_d050bae2",
+        "price": 51.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_adamax_10mg_17db6d27",
+        "price": 51.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_adipotide_fttp_10mg_cc69e314",
+        "price": 42.97,
+        "min_price": 42.97,
+        "max_price": 102.97
+      },
+      {
+        "id": "prod_zybio_ahk_cu_50mg_8533ba2e",
+        "price": 31.97,
+        "min_price": 31.97,
+        "max_price": 43.97
+      },
+      {
+        "id": "prod_zybio_aicar_50mg_b7494cdf",
+        "price": 40.97,
+        "min_price": 40.97,
+        "max_price": 69.97
+      },
+      {
+        "id": "prod_zybio_aod9604_10mg_41a8e7cf",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 87.97
+      },
+      {
+        "id": "prod_zybio_ara_290_cibinetide_10mg_71729d7f",
+        "price": 45.97,
+        "min_price": 45.97,
+        "max_price": 65.97
+      },
+      {
+        "id": "prod_zybio_b12_10mg_fbd16564",
+        "price": 29.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_b7_33_10mg_2724f18b",
+        "price": 110.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_bac_water_3ml_6ce70fbe",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 29.97
+      },
+      {
+        "id": "prod_zybio_bam15_slu_pp_332_06058bb5",
+        "price": 57.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_bpc_157_2cbfa83c",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 32.97
+      },
+      {
+        "id": "prod_zybio_cagri_sema_10mg_9ced8ccc",
+        "price": 55.97,
+        "min_price": 55.97,
+        "max_price": 123.97
+      },
+      {
+        "id": "prod_zybio_cerebrolysin_60mg_3d41fd6f",
+        "price": 47.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_cjc_1295_no_dac_ipamorelin_10mg_8084a549",
+        "price": 57.97,
+        "min_price": 57.97,
+        "max_price": 90.97
+      },
+      {
+        "id": "prod_zybio_cjc_1295_with_dac_10mg_2cdf6c52",
+        "price": 42.97,
+        "min_price": 42.97,
+        "max_price": 120.97
+      },
+      {
+        "id": "prod_zybio_dermorphin_10mg_405727c9",
+        "price": 46.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_dsip_10mg_502df201",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 58.97
+      },
+      {
+        "id": "prod_zybio_epithalon_10mg_48cf7775",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 80.97
+      },
+      {
+        "id": "prod_zybio_foxo4_dri_10mg_c10c6c0e",
+        "price": 64.97,
+        "min_price": 64.97,
+        "max_price": 234.97
+      },
+      {
+        "id": "prod_zybio_frag_17_23_10mg_9ab8c704",
+        "price": 43.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_gdf_8_1mg_6a23f916",
+        "price": 120.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_ghrp_2_10mg_a2d9cee4",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 42.97
+      },
+      {
+        "id": "prod_zybio_ghrp_6_10mg_6465eb33",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 29.97
+      },
+      {
+        "id": "prod_zybio_glutathione_600mg_88badae6",
+        "price": 35.97,
+        "min_price": 35.97,
+        "max_price": 53.97
+      },
+      {
+        "id": "prod_zybio_gonadorelin_acetate_5mg_af780b57",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 43.97
+      },
+      {
+        "id": "prod_zybio_hexarelin_acetate_5mg_902964b8",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 39.97
+      },
+      {
+        "id": "prod_zybio_hgh_fragment_176_191_10mg_b5087013",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 86.97
+      },
+      {
+        "id": "prod_zybio_humanin_10mg_50b175e7",
+        "price": 76.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_igf_1_lr3_1mg_3ce0b2e7",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 98.97
+      },
+      {
+        "id": "prod_zybio_kpv_d25cfc9e",
+        "price": 29.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_l_carnitine_60mg_ml_d2e6d603",
+        "price": 36.97,
+        "min_price": 36.97,
+        "max_price": 53.97
+      },
+      {
+        "id": "prod_zybio_liraglutide_10mg_eea22ee3",
+        "price": 76.97,
+        "min_price": 76.97,
+        "max_price": 121.97
+      },
+      {
+        "id": "prod_zybio_ll_37_10mg_eef50280",
+        "price": 51.97,
+        "min_price": 51.97,
+        "max_price": 91.97
+      },
+      {
+        "id": "prod_zybio_matrixyl_10mg_3c89dfd1",
+        "price": 29.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_mazdutide_10mg_a5c29cf6",
+        "price": 120.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_melanotan_i_10mg_db5c1ecf",
+        "price": 29.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_melanotan_ii_10mg_813b5585",
+        "price": 29.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_na_selank_10mg_53458924",
+        "price": 47.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_na_semax_10mg_71986285",
+        "price": 47.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_nad_iv_injection_1000mg_e52238c4",
+        "price": 98.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_orexin_b_5mg_be9e57dd",
+        "price": 80.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_orforglipron_b1a3ffa3",
+        "price": 49.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_p21_p021_5mg_2f69b242",
+        "price": 164.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_pe_22_28_10mg_d0908dc7",
+        "price": 39.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_retatrutide_10mg_757f13b8",
+        "price": 36.97,
+        "min_price": 36.97,
+        "max_price": 230.97
+      },
+      {
+        "id": "prod_zybio_retatrutide_tesamorelin_20mg_f4537646",
+        "price": 156.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_selank_10mg_f63c52bc",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 91.97
+      },
+      {
+        "id": "prod_zybio_selank_semax_10mg_1e9c5a86",
+        "price": 47.97,
+        "min_price": 47.97,
+        "max_price": 79.97
+      },
+      {
+        "id": "prod_zybio_semaglutide_10mg_c894320d",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 120.97
+      },
+      {
+        "id": "prod_zybio_semax_10mg_ce552f77",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 91.97
+      },
+      {
+        "id": "prod_zybio_sermorelin_10mg_b8eeafc2",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 82.97
+      },
+      {
+        "id": "prod_zybio_ss_31_10mg_71064332",
+        "price": 51.97,
+        "min_price": 51.97,
+        "max_price": 167.97
+      },
+      {
+        "id": "prod_zybio_survodutide_10mg_dc148bf5",
+        "price": 137.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_tesofensine_a8d11072",
+        "price": 29.97,
+        "min_price": null,
+        "max_price": null
+      },
+      {
+        "id": "prod_zybio_tirzepatide_10mg_97b73d9e",
+        "price": 29.97,
+        "min_price": 29.97,
+        "max_price": 230.97
+      },
+      {
+        "id": "prod_zybio_triptorelin_acetate_2mg_a0b0def2",
+        "price": 29.97,
+        "min_price": null,
+        "max_price": null
+      }
+    ],
+    "variations": [
+      {
+        "id": 901,
+        "product_id": "prod_433",
+        "price": 85
+      },
+      {
+        "id": 902,
+        "product_id": "prod_433",
+        "price": 165
+      },
+      {
+        "id": 918,
+        "product_id": "prod_439",
+        "price": 85
+      },
+      {
+        "id": 919,
+        "product_id": "prod_439",
+        "price": 165
+      },
+      {
+        "id": 923,
+        "product_id": "prod_440",
+        "price": 85
+      },
+      {
+        "id": 925,
+        "product_id": "prod_440",
+        "price": 199
+      },
+      {
+        "id": 926,
+        "product_id": "prod_441",
+        "price": 85
+      },
+      {
+        "id": 927,
+        "product_id": "prod_441",
+        "price": 165
+      },
+      {
+        "id": 52427,
+        "product_id": "prod_52426",
+        "price": 106
+      },
+      {
+        "id": 52428,
+        "product_id": "prod_52426",
+        "price": 226
+      },
+      {
+        "id": 52430,
+        "product_id": "prod_52429",
+        "price": 216
+      },
+      {
+        "id": 52431,
+        "product_id": "prod_52429",
+        "price": 104
+      },
+      {
+        "id": 52433,
+        "product_id": "prod_52432",
+        "price": 100
+      },
+      {
+        "id": 52434,
+        "product_id": "prod_52432",
+        "price": 208
+      },
+      {
+        "id": 52436,
+        "product_id": "prod_52435",
+        "price": 106
+      },
+      {
+        "id": 52437,
+        "product_id": "prod_52435",
+        "price": 220
+      },
+      {
+        "id": 52439,
+        "product_id": "prod_52438",
+        "price": 223.5
+      },
+      {
+        "id": 52440,
+        "product_id": "prod_52438",
+        "price": 373.5
+      },
+      {
+        "id": 52442,
+        "product_id": "prod_52441",
+        "price": 94
+      },
+      {
+        "id": 52443,
+        "product_id": "prod_52441",
+        "price": 186
+      },
+      {
+        "id": 52448,
+        "product_id": "prod_52447",
+        "price": 104
+      },
+      {
+        "id": 52449,
+        "product_id": "prod_52447",
+        "price": 220
+      },
+      {
+        "id": 52451,
+        "product_id": "prod_52450",
+        "price": 104
+      },
+      {
+        "id": 52452,
+        "product_id": "prod_52450",
+        "price": 216
+      },
+      {
+        "id": 52454,
+        "product_id": "prod_52453",
+        "price": 108
+      },
+      {
+        "id": 52455,
+        "product_id": "prod_52453",
+        "price": 232
+      },
+      {
+        "id": 52457,
+        "product_id": "prod_52456",
+        "price": 114
+      },
+      {
+        "id": 52458,
+        "product_id": "prod_52456",
+        "price": 247.5
+      },
+      {
+        "id": 52460,
+        "product_id": "prod_52459",
+        "price": 104
+      },
+      {
+        "id": 52461,
+        "product_id": "prod_52459",
+        "price": 220
+      },
+      {
+        "id": 52463,
+        "product_id": "prod_52462",
+        "price": 104
+      },
+      {
+        "id": 52464,
+        "product_id": "prod_52462",
+        "price": 216
+      },
+      {
+        "id": 52466,
+        "product_id": "prod_52465",
+        "price": 104
+      },
+      {
+        "id": 52467,
+        "product_id": "prod_52465",
+        "price": 220
+      },
+      {
+        "id": 52469,
+        "product_id": "prod_52468",
+        "price": 104
+      },
+      {
+        "id": 52470,
+        "product_id": "prod_52468",
+        "price": 216
+      },
+      {
+        "id": 52472,
+        "product_id": "prod_52471",
+        "price": 108
+      },
+      {
+        "id": 52473,
+        "product_id": "prod_52471",
+        "price": 228
+      },
+      {
+        "id": 52476,
+        "product_id": "prod_52475",
+        "price": 108.8
+      },
+      {
+        "id": 52477,
+        "product_id": "prod_52475",
+        "price": 236
+      },
+      {
+        "id": 52479,
+        "product_id": "prod_52478",
+        "price": 108
+      },
+      {
+        "id": 52480,
+        "product_id": "prod_52478",
+        "price": 232
+      },
+      {
+        "id": 52482,
+        "product_id": "prod_52481",
+        "price": 114
+      },
+      {
+        "id": 52483,
+        "product_id": "prod_52481",
+        "price": 247.5
+      },
+      {
+        "id": 52485,
+        "product_id": "prod_52484",
+        "price": 106
+      },
+      {
+        "id": 52486,
+        "product_id": "prod_52484",
+        "price": 220
+      },
+      {
+        "id": 52488,
+        "product_id": "prod_52487",
+        "price": 127.5
+      },
+      {
+        "id": 52489,
+        "product_id": "prod_52487",
+        "price": 298.5
+      },
+      {
+        "id": 52491,
+        "product_id": "prod_52490",
+        "price": 127.5
+      },
+      {
+        "id": 52492,
+        "product_id": "prod_52490",
+        "price": 247.5
+      },
+      {
+        "id": 76865,
+        "product_id": "prod_76864",
+        "price": 799.97
+      },
+      {
+        "id": 76866,
+        "product_id": "prod_76864",
+        "price": 349.97
+      },
+      {
+        "id": 120993,
+        "product_id": "prod_113645",
+        "price": 1199
+      },
+      {
+        "id": 120994,
+        "product_id": "prod_113645",
+        "price": 1199
+      },
+      {
+        "id": 120995,
+        "product_id": "prod_113645",
+        "price": 1199
+      },
+      {
+        "id": 120996,
+        "product_id": "prod_113645",
+        "price": 1199
+      },
+      {
+        "id": 121010,
+        "product_id": "prod_113121",
+        "price": 799
+      },
+      {
+        "id": 121011,
+        "product_id": "prod_113121",
+        "price": 799
+      },
+      {
+        "id": 121012,
+        "product_id": "prod_113121",
+        "price": 799
+      },
+      {
+        "id": 121013,
+        "product_id": "prod_113121",
+        "price": 799
+      },
+      {
+        "id": 121018,
+        "product_id": "prod_113124",
+        "price": 799
+      },
+      {
+        "id": 121019,
+        "product_id": "prod_113124",
+        "price": 799
+      },
+      {
+        "id": 121020,
+        "product_id": "prod_113124",
+        "price": 799
+      },
+      {
+        "id": 121021,
+        "product_id": "prod_113124",
+        "price": 799
+      },
+      {
+        "id": 121567,
+        "product_id": "prod_121566",
+        "price": 1799
+      },
+      {
+        "id": 121568,
+        "product_id": "prod_121566",
+        "price": 1799
+      },
+      {
+        "id": 121569,
+        "product_id": "prod_121566",
+        "price": 1799
+      },
+      {
+        "id": 121570,
+        "product_id": "prod_121566",
+        "price": 1799
+      },
+      {
+        "id": 153684,
+        "product_id": "prod_153681",
+        "price": 7194
+      },
+      {
+        "id": 153685,
+        "product_id": "prod_153681",
+        "price": 7194
+      },
+      {
+        "id": 153689,
+        "product_id": "prod_153686",
+        "price": 5397
+      },
+      {
+        "id": 153690,
+        "product_id": "prod_153686",
+        "price": 5397
+      },
+      {
+        "id": 155405,
+        "product_id": "prod_155404",
+        "price": 799
+      },
+      {
+        "id": 155406,
+        "product_id": "prod_155404",
+        "price": 2397
+      },
+      {
+        "id": 155407,
+        "product_id": "prod_155404",
+        "price": 4794
+      },
+      {
+        "id": 155408,
+        "product_id": "prod_155404",
+        "price": 9588
+      },
+      {
+        "id": 229123,
+        "product_id": "prod_153676",
+        "price": 9588
+      },
+      {
+        "id": 229124,
+        "product_id": "prod_153676",
+        "price": 14382
+      },
+      {
+        "id": 229125,
+        "product_id": "prod_153676",
+        "price": 19176
+      },
+      {
+        "id": 229126,
+        "product_id": "prod_153676",
+        "price": 2397
+      },
+      {
+        "id": 229127,
+        "product_id": "prod_153676",
+        "price": 28764
+      },
+      {
+        "id": 229128,
+        "product_id": "prod_153676",
+        "price": 4794
+      },
+      {
+        "id": 229435,
+        "product_id": "prod_229417",
+        "price": 10179.6
+      },
+      {
+        "id": 229436,
+        "product_id": "prod_229417",
+        "price": 5389.2
+      },
+      {
+        "id": 229437,
+        "product_id": "prod_229417",
+        "price": 2844.3
+      },
+      {
+        "id": 229438,
+        "product_id": "prod_229417",
+        "price": 2397
+      },
+      {
+        "id": 230040,
+        "product_id": "prod_230039",
+        "price": 2397
+      },
+      {
+        "id": 230041,
+        "product_id": "prod_230039",
+        "price": 2844.3
+      },
+      {
+        "id": 230042,
+        "product_id": "prod_230039",
+        "price": 5389.2
+      },
+      {
+        "id": 230043,
+        "product_id": "prod_230039",
+        "price": 2397
+      },
+      {
+        "id": 230044,
+        "product_id": "prod_230039",
+        "price": 10179.6
+      },
+      {
+        "id": 230045,
+        "product_id": "prod_230039",
+        "price": 19161.6
+      },
+      {
+        "id": 232824,
+        "product_id": "prod_213944",
+        "price": 1199.2
+      },
+      {
+        "id": 232825,
+        "product_id": "prod_213944",
+        "price": 719.2
+      },
+      {
+        "id": 268185,
+        "product_id": "prod_230039",
+        "price": 499
+      },
+      {
+        "id": 268198,
+        "product_id": "prod_229417",
+        "price": 499
+      },
+      {
+        "id": 386838540,
+        "product_id": "prod_zybio_acetic_acid_3ml_a6a86930",
+        "price": 29.97
+      },
+      {
+        "id": 386838541,
+        "product_id": "prod_zybio_acetic_acid_3ml_a6a86930",
+        "price": 29.97
+      },
+      {
+        "id": 386840632,
+        "product_id": "prod_zybio_adipotide_fttp_10mg_cc69e314",
+        "price": 42.97
+      },
+      {
+        "id": 386840633,
+        "product_id": "prod_zybio_adipotide_fttp_10mg_cc69e314",
+        "price": 69.97
+      },
+      {
+        "id": 386840634,
+        "product_id": "prod_zybio_adipotide_fttp_10mg_cc69e314",
+        "price": 102.97
+      },
+      {
+        "id": 386841554,
+        "product_id": "prod_zybio_ahk_cu_50mg_8533ba2e",
+        "price": 31.97
+      },
+      {
+        "id": 386841555,
+        "product_id": "prod_zybio_ahk_cu_50mg_8533ba2e",
+        "price": 43.97
+      },
+      {
+        "id": 386842758,
+        "product_id": "prod_zybio_aicar_50mg_b7494cdf",
+        "price": 40.97
+      },
+      {
+        "id": 386842759,
+        "product_id": "prod_zybio_aicar_50mg_b7494cdf",
+        "price": 69.97
+      },
+      {
+        "id": 386843620,
+        "product_id": "prod_zybio_aod9604_10mg_41a8e7cf",
+        "price": 29.97
+      },
+      {
+        "id": 386843621,
+        "product_id": "prod_zybio_aod9604_10mg_41a8e7cf",
+        "price": 54.97
+      },
+      {
+        "id": 386843622,
+        "product_id": "prod_zybio_aod9604_10mg_41a8e7cf",
+        "price": 87.97
+      },
+      {
+        "id": 386844525,
+        "product_id": "prod_zybio_ara_290_cibinetide_10mg_71729d7f",
+        "price": 45.97
+      },
+      {
+        "id": 386844526,
+        "product_id": "prod_zybio_ara_290_cibinetide_10mg_71729d7f",
+        "price": 65.97
+      },
+      {
+        "id": 386846348,
+        "product_id": "prod_zybio_bac_water_3ml_6ce70fbe",
+        "price": 29.97
+      },
+      {
+        "id": 386846349,
+        "product_id": "prod_zybio_bac_water_3ml_6ce70fbe",
+        "price": 29.97
+      },
+      {
+        "id": 386847433,
+        "product_id": "prod_zybio_cagri_sema_10mg_9ced8ccc",
+        "price": 55.97
+      },
+      {
+        "id": 386847434,
+        "product_id": "prod_zybio_cagri_sema_10mg_9ced8ccc",
+        "price": 87.97
+      },
+      {
+        "id": 386847435,
+        "product_id": "prod_zybio_cagri_sema_10mg_9ced8ccc",
+        "price": 123.97
+      },
+      {
+        "id": 386848841,
+        "product_id": "prod_zybio_cjc_1295_no_dac_ipamorelin_10mg_8084a549",
+        "price": 57.97
+      },
+      {
+        "id": 386848842,
+        "product_id": "prod_zybio_cjc_1295_no_dac_ipamorelin_10mg_8084a549",
+        "price": 90.97
+      },
+      {
+        "id": 386849707,
+        "product_id": "prod_zybio_cjc_1295_with_dac_10mg_2cdf6c52",
+        "price": 42.97
+      },
+      {
+        "id": 386849708,
+        "product_id": "prod_zybio_cjc_1295_with_dac_10mg_2cdf6c52",
+        "price": 78.97
+      },
+      {
+        "id": 386849709,
+        "product_id": "prod_zybio_cjc_1295_with_dac_10mg_2cdf6c52",
+        "price": 120.97
+      },
+      {
+        "id": 386851028,
+        "product_id": "prod_zybio_dsip_10mg_502df201",
+        "price": 29.97
+      },
+      {
+        "id": 386851029,
+        "product_id": "prod_zybio_dsip_10mg_502df201",
+        "price": 33.97
+      },
+      {
+        "id": 386851030,
+        "product_id": "prod_zybio_dsip_10mg_502df201",
+        "price": 58.97
+      },
+      {
+        "id": 386851920,
+        "product_id": "prod_zybio_epithalon_10mg_48cf7775",
+        "price": 29.97
+      },
+      {
+        "id": 386851921,
+        "product_id": "prod_zybio_epithalon_10mg_48cf7775",
+        "price": 80.97
+      },
+      {
+        "id": 386852723,
+        "product_id": "prod_zybio_foxo4_dri_10mg_c10c6c0e",
+        "price": 64.97
+      },
+      {
+        "id": 386852724,
+        "product_id": "prod_zybio_foxo4_dri_10mg_c10c6c0e",
+        "price": 177.97
+      },
+      {
+        "id": 386852725,
+        "product_id": "prod_zybio_foxo4_dri_10mg_c10c6c0e",
+        "price": 234.97
+      },
+      {
+        "id": 386854482,
+        "product_id": "prod_zybio_ghrp_2_10mg_a2d9cee4",
+        "price": 29.97
+      },
+      {
+        "id": 386854483,
+        "product_id": "prod_zybio_ghrp_2_10mg_a2d9cee4",
+        "price": 29.97
+      },
+      {
+        "id": 386854484,
+        "product_id": "prod_zybio_ghrp_2_10mg_a2d9cee4",
+        "price": 42.97
+      },
+      {
+        "id": 386855466,
+        "product_id": "prod_zybio_ghrp_6_10mg_6465eb33",
+        "price": 29.97
+      },
+      {
+        "id": 386855467,
+        "product_id": "prod_zybio_ghrp_6_10mg_6465eb33",
+        "price": 29.97
+      },
+      {
+        "id": 386856444,
+        "product_id": "prod_zybio_glutathione_600mg_88badae6",
+        "price": 35.97
+      },
+      {
+        "id": 386856445,
+        "product_id": "prod_zybio_glutathione_600mg_88badae6",
+        "price": 53.97
+      },
+      {
+        "id": 386857240,
+        "product_id": "prod_zybio_gonadorelin_acetate_5mg_af780b57",
+        "price": 29.97
+      },
+      {
+        "id": 386857241,
+        "product_id": "prod_zybio_gonadorelin_acetate_5mg_af780b57",
+        "price": 43.97
+      },
+      {
+        "id": 386858084,
+        "product_id": "prod_zybio_hexarelin_acetate_5mg_902964b8",
+        "price": 29.97
+      },
+      {
+        "id": 386858085,
+        "product_id": "prod_zybio_hexarelin_acetate_5mg_902964b8",
+        "price": 39.97
+      },
+      {
+        "id": 386858954,
+        "product_id": "prod_zybio_hgh_fragment_176_191_10mg_b5087013",
+        "price": 29.97
+      },
+      {
+        "id": 386858955,
+        "product_id": "prod_zybio_hgh_fragment_176_191_10mg_b5087013",
+        "price": 29.97
+      },
+      {
+        "id": 386858956,
+        "product_id": "prod_zybio_hgh_fragment_176_191_10mg_b5087013",
+        "price": 49.97
+      },
+      {
+        "id": 386858957,
+        "product_id": "prod_zybio_hgh_fragment_176_191_10mg_b5087013",
+        "price": 86.97
+      },
+      {
+        "id": 386860360,
+        "product_id": "prod_zybio_igf_1_lr3_1mg_3ce0b2e7",
+        "price": 29.97
+      },
+      {
+        "id": 386860361,
+        "product_id": "prod_zybio_igf_1_lr3_1mg_3ce0b2e7",
+        "price": 98.97
+      },
+      {
+        "id": 386861362,
+        "product_id": "prod_zybio_l_carnitine_60mg_ml_d2e6d603",
+        "price": 36.97
+      },
+      {
+        "id": 386861363,
+        "product_id": "prod_zybio_l_carnitine_60mg_ml_d2e6d603",
+        "price": 42.97
+      },
+      {
+        "id": 386861364,
+        "product_id": "prod_zybio_l_carnitine_60mg_ml_d2e6d603",
+        "price": 53.97
+      },
+      {
+        "id": 386862249,
+        "product_id": "prod_zybio_liraglutide_10mg_eea22ee3",
+        "price": 76.97
+      },
+      {
+        "id": 386862250,
+        "product_id": "prod_zybio_liraglutide_10mg_eea22ee3",
+        "price": 121.97
+      },
+      {
+        "id": 386863050,
+        "product_id": "prod_zybio_ll_37_10mg_eef50280",
+        "price": 51.97
+      },
+      {
+        "id": 386863051,
+        "product_id": "prod_zybio_ll_37_10mg_eef50280",
+        "price": 91.97
+      },
+      {
+        "id": 386868824,
+        "product_id": "prod_zybio_retatrutide_10mg_757f13b8",
+        "price": 36.97
+      },
+      {
+        "id": 386868825,
+        "product_id": "prod_zybio_retatrutide_10mg_757f13b8",
+        "price": 54.97
+      },
+      {
+        "id": 386868826,
+        "product_id": "prod_zybio_retatrutide_10mg_757f13b8",
+        "price": 76.97
+      },
+      {
+        "id": 386868827,
+        "product_id": "prod_zybio_retatrutide_10mg_757f13b8",
+        "price": 98.97
+      },
+      {
+        "id": 386868828,
+        "product_id": "prod_zybio_retatrutide_10mg_757f13b8",
+        "price": 131.97
+      },
+      {
+        "id": 386868829,
+        "product_id": "prod_zybio_retatrutide_10mg_757f13b8",
+        "price": 164.97
+      },
+      {
+        "id": 386868830,
+        "product_id": "prod_zybio_retatrutide_10mg_757f13b8",
+        "price": 197.97
+      },
+      {
+        "id": 386868831,
+        "product_id": "prod_zybio_retatrutide_10mg_757f13b8",
+        "price": 230.97
+      },
+      {
+        "id": 386870163,
+        "product_id": "prod_zybio_selank_10mg_f63c52bc",
+        "price": 29.97
+      },
+      {
+        "id": 386870164,
+        "product_id": "prod_zybio_selank_10mg_f63c52bc",
+        "price": 39.97
+      },
+      {
+        "id": 386870165,
+        "product_id": "prod_zybio_selank_10mg_f63c52bc",
+        "price": 91.97
+      },
+      {
+        "id": 386871034,
+        "product_id": "prod_zybio_selank_semax_10mg_1e9c5a86",
+        "price": 47.97
+      },
+      {
+        "id": 386871035,
+        "product_id": "prod_zybio_selank_semax_10mg_1e9c5a86",
+        "price": 79.97
+      },
+      {
+        "id": 386871858,
+        "product_id": "prod_zybio_semaglutide_10mg_c894320d",
+        "price": 29.97
+      },
+      {
+        "id": 386871859,
+        "product_id": "prod_zybio_semaglutide_10mg_c894320d",
+        "price": 29.97
+      },
+      {
+        "id": 386871860,
+        "product_id": "prod_zybio_semaglutide_10mg_c894320d",
+        "price": 49.97
+      },
+      {
+        "id": 386871861,
+        "product_id": "prod_zybio_semaglutide_10mg_c894320d",
+        "price": 60.97
+      },
+      {
+        "id": 386871862,
+        "product_id": "prod_zybio_semaglutide_10mg_c894320d",
+        "price": 71.97
+      },
+      {
+        "id": 386871863,
+        "product_id": "prod_zybio_semaglutide_10mg_c894320d",
+        "price": 87.97
+      },
+      {
+        "id": 386871864,
+        "product_id": "prod_zybio_semaglutide_10mg_c894320d",
+        "price": 120.97
+      },
+      {
+        "id": 386873030,
+        "product_id": "prod_zybio_semax_10mg_ce552f77",
+        "price": 29.97
+      },
+      {
+        "id": 386873031,
+        "product_id": "prod_zybio_semax_10mg_ce552f77",
+        "price": 39.97
+      },
+      {
+        "id": 386873032,
+        "product_id": "prod_zybio_semax_10mg_ce552f77",
+        "price": 91.97
+      },
+      {
+        "id": 386873920,
+        "product_id": "prod_zybio_sermorelin_10mg_b8eeafc2",
+        "price": 29.97
+      },
+      {
+        "id": 386873921,
+        "product_id": "prod_zybio_sermorelin_10mg_b8eeafc2",
+        "price": 38.97
+      },
+      {
+        "id": 386873922,
+        "product_id": "prod_zybio_sermorelin_10mg_b8eeafc2",
+        "price": 60.97
+      },
+      {
+        "id": 386873923,
+        "product_id": "prod_zybio_sermorelin_10mg_b8eeafc2",
+        "price": 82.97
+      },
+      {
+        "id": 386874724,
+        "product_id": "prod_zybio_ss_31_10mg_71064332",
+        "price": 51.97
+      },
+      {
+        "id": 386874725,
+        "product_id": "prod_zybio_ss_31_10mg_71064332",
+        "price": 167.97
+      },
+      {
+        "id": 386876187,
+        "product_id": "prod_zybio_tirzepatide_10mg_97b73d9e",
+        "price": 29.97
+      },
+      {
+        "id": 386876188,
+        "product_id": "prod_zybio_tirzepatide_10mg_97b73d9e",
+        "price": 38.97
+      },
+      {
+        "id": 386876189,
+        "product_id": "prod_zybio_tirzepatide_10mg_97b73d9e",
+        "price": 49.97
+      },
+      {
+        "id": 386876190,
+        "product_id": "prod_zybio_tirzepatide_10mg_97b73d9e",
+        "price": 71.97
+      },
+      {
+        "id": 386876191,
+        "product_id": "prod_zybio_tirzepatide_10mg_97b73d9e",
+        "price": 93.97
+      },
+      {
+        "id": 386876192,
+        "product_id": "prod_zybio_tirzepatide_10mg_97b73d9e",
+        "price": 115.97
+      },
+      {
+        "id": 386876193,
+        "product_id": "prod_zybio_tirzepatide_10mg_97b73d9e",
+        "price": 137.97
+      },
+      {
+        "id": 386876194,
+        "product_id": "prod_zybio_tirzepatide_10mg_97b73d9e",
+        "price": 159.97
+      },
+      {
+        "id": 386876195,
+        "product_id": "prod_zybio_tirzepatide_10mg_97b73d9e",
+        "price": 203.97
+      },
+      {
+        "id": 386876196,
+        "product_id": "prod_zybio_tirzepatide_10mg_97b73d9e",
+        "price": 230.97
+      }
+    ]
+  },
+  "localJson": [
+    {
+      "id": "prod_mk677_10mg_50tab",
+      "price": 100,
+      "minPrice": 100,
+      "maxPrice": 100,
+      "variations": []
+    },
+    {
+      "id": "prod_239119",
+      "price": 449.1,
+      "minPrice": 449.1,
+      "maxPrice": 1796.4,
+      "variations": [
+        {
+          "id": 239120,
+          "price": 449.1
+        },
+        {
+          "id": 239121,
+          "price": 898.2
+        },
+        {
+          "id": 239122,
+          "price": 1347.3
+        },
+        {
+          "id": 239123,
+          "price": 1796.4
+        }
+      ]
+    },
+    {
+      "id": "prod_230039",
+      "price": 499,
+      "minPrice": 499,
+      "maxPrice": 19161.6,
+      "variations": [
+        {
+          "id": 268185,
+          "price": 499
+        },
+        {
+          "id": 230041,
+          "price": 2844.3
+        },
+        {
+          "id": 230042,
+          "price": 5389.2
+        },
+        {
+          "id": 230044,
+          "price": 10179.6
+        },
+        {
+          "id": 230045,
+          "price": 19161.6
+        }
+      ]
+    },
+    {
+      "id": "prod_153676",
+      "price": 2397,
+      "minPrice": 2397,
+      "maxPrice": 28764,
+      "variations": [
+        {
+          "id": 229126,
+          "price": 2397
+        },
+        {
+          "id": 229128,
+          "price": 4794
+        },
+        {
+          "id": 229123,
+          "price": 9588
+        },
+        {
+          "id": 229124,
+          "price": 14382
+        },
+        {
+          "id": 229125,
+          "price": 19176
+        },
+        {
+          "id": 229127,
+          "price": 28764
+        }
+      ]
+    },
+    {
+      "id": "prod_229417",
+      "price": 499,
+      "minPrice": 499,
+      "maxPrice": 10179.6,
+      "variations": [
+        {
+          "id": 268198,
+          "price": 499
+        },
+        {
+          "id": 229437,
+          "price": 2844.3
+        },
+        {
+          "id": 229436,
+          "price": 5389.2
+        },
+        {
+          "id": 229435,
+          "price": 10179.6
+        }
+      ]
+    },
+    {
+      "id": "prod_219500",
+      "price": 0,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_219499",
+      "price": 0,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_219498",
+      "price": 199.97,
+      "minPrice": 199.97,
+      "maxPrice": 199.97,
+      "variations": []
+    },
+    {
+      "id": "prod_201099",
+      "price": 64.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_155411",
+      "price": 249.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_155404",
+      "price": 799,
+      "minPrice": 799,
+      "maxPrice": 9588,
+      "variations": [
+        {
+          "id": 155405,
+          "price": 799
+        },
+        {
+          "id": 155406,
+          "price": 2397
+        },
+        {
+          "id": 155407,
+          "price": 4794
+        },
+        {
+          "id": 155408,
+          "price": 9588
+        }
+      ]
+    },
+    {
+      "id": "prod_105727",
+      "price": 279.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_105646",
+      "price": 249.5,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_105629",
+      "price": 499,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_104157",
+      "price": 799.88,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_104156",
+      "price": 399.94,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_104136",
+      "price": 1199.82,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_104135",
+      "price": 599.91,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_76864",
+      "price": 349.97,
+      "minPrice": 349.97,
+      "maxPrice": 799.97,
+      "variations": [
+        {
+          "id": 76865,
+          "price": 799.97
+        },
+        {
+          "id": 76866,
+          "price": 349.97
+        }
+      ]
+    },
+    {
+      "id": "prod_65890",
+      "price": 249.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_65888",
+      "price": 399.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_52493",
+      "price": 442,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_52494",
+      "price": 454.4,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_52471",
+      "price": 108,
+      "minPrice": 108,
+      "maxPrice": 228,
+      "variations": [
+        {
+          "id": 52472,
+          "price": 108
+        },
+        {
+          "id": 52473,
+          "price": 228
+        }
+      ]
+    },
+    {
+      "id": "prod_52481",
+      "price": 114,
+      "minPrice": 114,
+      "maxPrice": 247.5,
+      "variations": [
+        {
+          "id": 52482,
+          "price": 114
+        },
+        {
+          "id": 52483,
+          "price": 247.5
+        }
+      ]
+    },
+    {
+      "id": "prod_52468",
+      "price": 104,
+      "minPrice": 104,
+      "maxPrice": 216,
+      "variations": [
+        {
+          "id": 52469,
+          "price": 104
+        },
+        {
+          "id": 52470,
+          "price": 216
+        }
+      ]
+    },
+    {
+      "id": "prod_52478",
+      "price": 108,
+      "minPrice": 108,
+      "maxPrice": 232,
+      "variations": [
+        {
+          "id": 52479,
+          "price": 108
+        },
+        {
+          "id": 52480,
+          "price": 232
+        }
+      ]
+    },
+    {
+      "id": "prod_52456",
+      "price": 114,
+      "minPrice": 114,
+      "maxPrice": 247.5,
+      "variations": [
+        {
+          "id": 52457,
+          "price": 114
+        },
+        {
+          "id": 52458,
+          "price": 247.5
+        }
+      ]
+    },
+    {
+      "id": "prod_52447",
+      "price": 104,
+      "minPrice": 104,
+      "maxPrice": 220,
+      "variations": [
+        {
+          "id": 52448,
+          "price": 104
+        },
+        {
+          "id": 52449,
+          "price": 220
+        }
+      ]
+    },
+    {
+      "id": "prod_52438",
+      "price": 223.5,
+      "minPrice": 223.5,
+      "maxPrice": 373.5,
+      "variations": [
+        {
+          "id": 52439,
+          "price": 223.5
+        },
+        {
+          "id": 52440,
+          "price": 373.5
+        }
+      ]
+    },
+    {
+      "id": "prod_52490",
+      "price": 127.5,
+      "minPrice": 127.5,
+      "maxPrice": 247.5,
+      "variations": [
+        {
+          "id": 52491,
+          "price": 127.5
+        },
+        {
+          "id": 52492,
+          "price": 247.5
+        }
+      ]
+    },
+    {
+      "id": "prod_52459",
+      "price": 104,
+      "minPrice": 104,
+      "maxPrice": 220,
+      "variations": [
+        {
+          "id": 52460,
+          "price": 104
+        },
+        {
+          "id": 52461,
+          "price": 220
+        }
+      ]
+    },
+    {
+      "id": "prod_52484",
+      "price": 106,
+      "minPrice": 106,
+      "maxPrice": 220,
+      "variations": [
+        {
+          "id": 52485,
+          "price": 106
+        },
+        {
+          "id": 52486,
+          "price": 220
+        }
+      ]
+    },
+    {
+      "id": "prod_52426",
+      "price": 106,
+      "minPrice": 106,
+      "maxPrice": 226,
+      "variations": [
+        {
+          "id": 52427,
+          "price": 106
+        },
+        {
+          "id": 52428,
+          "price": 226
+        }
+      ]
+    },
+    {
+      "id": "prod_52441",
+      "price": 94,
+      "minPrice": 94,
+      "maxPrice": 186,
+      "variations": [
+        {
+          "id": 52442,
+          "price": 94
+        },
+        {
+          "id": 52443,
+          "price": 186
+        }
+      ]
+    },
+    {
+      "id": "prod_52465",
+      "price": 104,
+      "minPrice": 104,
+      "maxPrice": 220,
+      "variations": [
+        {
+          "id": 52466,
+          "price": 104
+        },
+        {
+          "id": 52467,
+          "price": 220
+        }
+      ]
+    },
+    {
+      "id": "prod_52462",
+      "price": 104,
+      "minPrice": 104,
+      "maxPrice": 216,
+      "variations": [
+        {
+          "id": 52463,
+          "price": 104
+        },
+        {
+          "id": 52464,
+          "price": 216
+        }
+      ]
+    },
+    {
+      "id": "prod_52450",
+      "price": 104,
+      "minPrice": 104,
+      "maxPrice": 216,
+      "variations": [
+        {
+          "id": 52451,
+          "price": 104
+        },
+        {
+          "id": 52452,
+          "price": 216
+        }
+      ]
+    },
+    {
+      "id": "prod_52429",
+      "price": 104,
+      "minPrice": 104,
+      "maxPrice": 216,
+      "variations": [
+        {
+          "id": 52430,
+          "price": 216
+        },
+        {
+          "id": 52431,
+          "price": 104
+        }
+      ]
+    },
+    {
+      "id": "prod_52453",
+      "price": 108,
+      "minPrice": 108,
+      "maxPrice": 232,
+      "variations": [
+        {
+          "id": 52454,
+          "price": 108
+        },
+        {
+          "id": 52455,
+          "price": 232
+        }
+      ]
+    },
+    {
+      "id": "prod_52487",
+      "price": 127.5,
+      "minPrice": 127.5,
+      "maxPrice": 298.5,
+      "variations": [
+        {
+          "id": 52488,
+          "price": 127.5
+        },
+        {
+          "id": 52489,
+          "price": 298.5
+        }
+      ]
+    },
+    {
+      "id": "prod_52475",
+      "price": 108.8,
+      "minPrice": 108.8,
+      "maxPrice": 236,
+      "variations": [
+        {
+          "id": 52476,
+          "price": 108.8
+        },
+        {
+          "id": 52477,
+          "price": 236
+        }
+      ]
+    },
+    {
+      "id": "prod_52432",
+      "price": 100,
+      "minPrice": 100,
+      "maxPrice": 208,
+      "variations": [
+        {
+          "id": 52433,
+          "price": 100
+        },
+        {
+          "id": 52434,
+          "price": 208
+        }
+      ]
+    },
+    {
+      "id": "prod_52435",
+      "price": 106,
+      "minPrice": 106,
+      "maxPrice": 220,
+      "variations": [
+        {
+          "id": 52436,
+          "price": 106
+        },
+        {
+          "id": 52437,
+          "price": 220
+        }
+      ]
+    },
+    {
+      "id": "prod_36719",
+      "price": 450,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_36718",
+      "price": 299,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_31520",
+      "price": 169.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_31519",
+      "price": 199.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_26974",
+      "price": 84.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_26973",
+      "price": 84.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_26972",
+      "price": 79.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_26970",
+      "price": 79.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_26969",
+      "price": 79.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_26966",
+      "price": 94.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_26964",
+      "price": 79.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_26963",
+      "price": 79.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_26962",
+      "price": 79.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_14074",
+      "price": 299.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_11933",
+      "price": 349.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_11929",
+      "price": 179.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_4818",
+      "price": 179.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_4817",
+      "price": 199.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_3886",
+      "price": 69.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_4101",
+      "price": 69.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_4102",
+      "price": 69.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_4103",
+      "price": 69.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_4104",
+      "price": 69.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_4105",
+      "price": 69.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_455",
+      "price": 279.97,
+      "minPrice": null,
+      "maxPrice": null,
+      "variations": []
+    },
+    {
+      "id": "prod_441",
+      "price": 85,
+      "minPrice": 85,
+      "maxPrice": 165,
+      "variations": [
+        {
+          "id": 926,
+          "price": 85
+        },
+        {
+          "id": 927,
+          "price": 165
+        }
+      ]
+    },
+    {
+      "id": "prod_440",
+      "price": 85,
+      "minPrice": 85,
+      "maxPrice": 199,
+      "variations": [
+        {
+          "id": 923,
+          "price": 85
+        },
+        {
+          "id": 925,
+          "price": 199
+        }
+      ]
+    },
+    {
+      "id": "prod_439",
+      "price": 85,
+      "minPrice": 85,
+      "maxPrice": 165,
+      "variations": [
+        {
+          "id": 918,
+          "price": 85
+        },
+        {
+          "id": 919,
+          "price": 165
+        }
+      ]
+    },
+    {
+      "id": "prod_433",
+      "price": 85,
+      "minPrice": 85,
+      "maxPrice": 165,
+      "variations": [
+        {
+          "id": 901,
+          "price": 85
+        },
+        {
+          "id": 902,
+          "price": 165
+        }
+      ]
+    },
+    {
+      "id": "prod_20948",
+      "price": 395.91,
+      "minPrice": 395.91,
+      "maxPrice": 395.91,
+      "variations": []
+    },
+    {
+      "id": "prod_44436",
+      "price": 449.97,
+      "minPrice": 449.97,
+      "maxPrice": 449.97,
+      "variations": []
+    },
+    {
+      "id": "prod_15365",
+      "price": 489.85,
+      "minPrice": 489.85,
+      "maxPrice": 489.85,
+      "variations": []
+    },
+    {
+      "id": "prod_15359",
+      "price": 379.88,
+      "minPrice": 379.88,
+      "maxPrice": 379.88,
+      "variations": []
+    },
+    {
+      "id": "prod_15321",
+      "price": 474.88,
+      "minPrice": 474.88,
+      "maxPrice": 474.88,
+      "variations": []
+    }
+  ]
+}
