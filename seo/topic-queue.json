@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T12:44:08.819Z",
+  "updatedAt": "2027-01-01T21:10:00.000Z",
   "totalTopics": 90,
   "topics": [
     {
@@ -21,10 +21,11 @@
       ],
       "targetPage": "/wholesale",
       "priority": "high",
-      "status": "scheduled",
+      "status": "published",
       "publishAt": "2026-12-28T09:00:00",
       "url": "/research/bulk-research-peptides-wholesale-buying-guide",
-      "createdAt": "2026-12-11T16:54:43.887Z"
+      "createdAt": "2026-12-11T16:54:43.887Z",
+      "publishedAt": "2026-12-28T09:00:00"
     },
     {
       "id": "topic_bf892c088e",
@@ -189,10 +190,11 @@
       ],
       "targetPage": "/shop/bioregulators",
       "priority": "high",
-      "status": "scheduled",
+      "status": "published",
       "publishAt": "2026-12-30T09:00:00",
       "url": "/research/bioregulator-peptides-guide-how-to",
-      "createdAt": "2026-12-11T16:54:43.904Z"
+      "createdAt": "2026-12-11T16:54:43.904Z",
+      "publishedAt": "2026-12-30T09:00:00"
     },
     {
       "id": "topic_aa104816b6",
@@ -357,10 +359,11 @@
       ],
       "targetPage": "/about",
       "priority": "high",
-      "status": "scheduled",
+      "status": "published",
       "publishAt": "2027-01-01T09:00:00",
       "url": "/research/hplc-mass-spectrometry-peptide-coa-comparison",
-      "createdAt": "2026-12-11T16:54:43.917Z"
+      "createdAt": "2026-12-11T16:54:43.917Z",
+      "publishedAt": "2027-01-01T09:00:00"
     },
     {
       "id": "topic_c5632ac7e8",

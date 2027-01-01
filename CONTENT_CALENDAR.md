@@ -3,13 +3,13 @@
 - **Automation Status:** PAUSED (kill switch off)
 - **Approval Mode:** Automatic (10 Quality Gates Enforced)
 - **Cadence:** 3 posts/week (Monday, Wednesday, Friday at 09:00 America/New_York)
-- **Updated:** 2026-12-27T12:44:08.826Z
+- **Updated:** 2027-01-01T21:10:00.000Z
 
 | Week | Publish Date | Status | Type | Topic / Title | Primary Keyword | Target Page |
 | --- | --- | --- | --- | --- | --- | --- |
-| Week 1 | 2026-12-28 | `planned` | buying-guide | Bulk Research Peptides Wholesale: Lab Sourcing & Procurement Guide | `bulk research peptides wholesale` | `/wholesale` |
-| Week 1 | 2026-12-30 | `planned` | how-to | How to Evaluate Bioregulator Peptides Guide in Laboratory Studies | `bioregulator peptides guide` | `/shop/bioregulators` |
-| Week 1 | 2027-01-01 | `planned` | comparison | HPLC Mass Spectrometry Peptide COA Comparison: Standards, Purity & Formats | `hplc mass spectrometry peptide coa` | `/about` |
+| Week 1 | 2026-12-28 | `published` | buying-guide | Bulk Research Peptides Wholesale: Lab Sourcing & Procurement Guide | `bulk research peptides wholesale` | `/wholesale` |
+| Week 1 | 2026-12-30 | `published` | how-to | How to Evaluate Bioregulator Peptides in Laboratory Studies | `bioregulator peptides guide` | `/shop/bioregulators` |
+| Week 1 | 2027-01-01 | `published` | comparison | HPLC vs. Mass Spectrometry on Peptide COAs: Standards, Purity & Verification Compared | `hplc mass spectrometry peptide coa` | `/about` |
 | Week 2 | 2027-01-04 | `planned` | how-to | How to Evaluate Bulk Research Peptides Wholesale in Laboratory Studies | `bulk research peptides wholesale` | `/wholesale` |
 | Week 2 | 2027-01-06 | `planned` | faq-myths | Bioregulator Peptides Guide: Key Research Questions & Verified Facts | `bioregulator peptides guide` | `/shop/bioregulators` |
 | Week 2 | 2027-01-08 | `planned` | comparison | Lyophilized Peptide Storage Stability Comparison: Standards, Purity & Formats | `lyophilized peptide storage stability` | `/resources/peptide-calculator` |

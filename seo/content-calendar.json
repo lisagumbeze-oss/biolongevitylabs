@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T12:44:08.819Z",
+  "updatedAt": "2027-01-01T21:10:00.000Z",
   "timezone": "America/New_York",
   "cadence": "3 posts/week",
   "totalPlannedWeeks": 12,
@@ -144,11 +144,13 @@
       "contentType": "buying-guide",
       "intent": "commercial",
       "targetPage": "/wholesale",
-      "status": "planned",
+      "status": "published",
       "url": "/research/bulk-research-peptides-wholesale-buying-guide",
-      "wordCount": null,
+      "wordCount": 928,
       "gateResults": null,
-      "imageLinks": [],
+      "imageLinks": [
+        "https://pcphezslywxavphlcdon.supabase.co/storage/v1/object/public/media/content/research/72fc7a9df6e9adc9-laboratory-vials.webp"
+      ],
       "promotionChecklist": [
         {
           "channel": "Social (X / LinkedIn)",
@@ -169,17 +171,19 @@
       "week": 1,
       "date": "2026-12-30",
       "publishAt": "2026-12-30T09:00:00",
-      "topic": "How to Evaluate Bioregulator Peptides Guide in Laboratory Studies",
+      "topic": "How to Evaluate Bioregulator Peptides in Laboratory Studies",
       "slug": "bioregulator-peptides-guide-how-to",
       "primaryKeyword": "bioregulator peptides guide",
       "contentType": "how-to",
       "intent": "informational",
       "targetPage": "/shop/bioregulators",
-      "status": "planned",
+      "status": "published",
       "url": "/research/bioregulator-peptides-guide-how-to",
-      "wordCount": null,
+      "wordCount": 865,
       "gateResults": null,
-      "imageLinks": [],
+      "imageLinks": [
+        "https://pcphezslywxavphlcdon.supabase.co/storage/v1/object/public/media/content/research/01c881b130daadc8-Why-Some-Vials-Arent-Vacuum-Sealed.webp"
+      ],
       "promotionChecklist": [
         {
           "channel": "Social (X / LinkedIn)",
@@ -200,17 +204,19 @@
       "week": 1,
       "date": "2027-01-01",
       "publishAt": "2027-01-01T09:00:00",
-      "topic": "HPLC Mass Spectrometry Peptide COA Comparison: Standards, Purity & Formats",
+      "topic": "HPLC vs. Mass Spectrometry on Peptide COAs: Standards, Purity & Verification Compared",
       "slug": "hplc-mass-spectrometry-peptide-coa-comparison",
       "primaryKeyword": "hplc mass spectrometry peptide coa",
       "contentType": "comparison",
       "intent": "informational",
       "targetPage": "/about",
-      "status": "planned",
+      "status": "published",
       "url": "/research/hplc-mass-spectrometry-peptide-coa-comparison",
-      "wordCount": null,
+      "wordCount": 874,
       "gateResults": null,
-      "imageLinks": [],
+      "imageLinks": [
+        "https://pcphezslywxavphlcdon.supabase.co/storage/v1/object/public/media/content/research/1a36e2a4782b280c-quality-control.webp"
+      ],
       "promotionChecklist": [
         {
           "channel": "Social (X / LinkedIn)",
